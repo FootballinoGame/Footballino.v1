@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06111f">
+<meta name="description" content="FOOTBALLINO — Football Management">
+<title>FOOTBALLINO | Football Management</title>
+<style>
+:root{color-scheme:dark;--bg:#06111f;--panel:rgba(11,31,49,.72);--cyan:#37e6df;--gold:#e7bd69;--ice:#eaf5fb;--muted:#91a9ba}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Tahoma,"Segoe UI",sans-serif;background:var(--bg);color:var(--ice)}
+body{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#123b50 0,#091b2b 38%,#040b14 82%)}
+button{font:inherit}
+.scene{position:relative;min-height:100svh;display:grid;place-items:center;isolation:isolate;overflow:hidden;padding:28px 18px}
+.sky{position:absolute;inset:0;z-index:-4;background:linear-gradient(180deg,#071321 0%,#102b40 52%,#07111d 100%)}
+.glow{position:absolute;width:70vw;height:34vw;min-width:340px;min-height:190px;top:5%;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(49,214,220,.13),transparent 68%);filter:blur(20px);z-index:-3}
+.stadium{position:absolute;inset:0;z-index:-2;overflow:hidden;perspective:700px}
+.roof{position:absolute;left:-15%;right:-15%;top:-23%;height:62%;border:2px solid rgba(133,201,220,.16);border-bottom:0;border-radius:50% 50% 0 0/65% 65% 0 0;box-shadow:0 0 50px #173a53,inset 0 -25px 55px rgba(0,0,0,.7)}
+.roof:after{content:"";position:absolute;left:8%;right:8%;top:24%;height:3px;background:linear-gradient(90deg,transparent,#a5faff,transparent);box-shadow:0 0 18px #65eaff}
+.light{position:absolute;top:12%;width:30%;height:55%;background:linear-gradient(180deg,rgba(207,249,255,.2),transparent 75%);filter:blur(17px);opacity:.8}
+.light.l{left:-3%;transform:rotate(22deg);transform-origin:top}.light.r{right:-3%;transform:rotate(-22deg);transform-origin:top}
+.lamp{position:absolute;top:8%;width:5px;height:5px;border-radius:50%;background:#e8ffff;box-shadow:0 0 8px 4px #b4f7ff,0 0 32px 13px rgba(74,222,238,.55)}
+.lamp.l{left:10%}.lamp.r{right:10%}
+.stands{position:absolute;left:-10%;right:-10%;bottom:21%;height:34%;background:repeating-linear-gradient(0deg,rgba(65,126,150,.13) 0 2px,transparent 2px 9px),linear-gradient(180deg,#18364a,#081725);clip-path:polygon(0 12%,50% 0,100% 12%,100% 100%,0 100%);opacity:.9}
+.pitch{position:absolute;bottom:-24%;left:-20%;width:140%;height:52%;transform:rotateX(58deg);transform-origin:top;background:repeating-linear-gradient(90deg,rgba(30,151,117,.14) 0 9%,rgba(16,91,78,.14) 9% 18%),linear-gradient(180deg,#0d584b,#052a2c);border-top:2px solid rgba(104,244,218,.35);box-shadow:0 -10px 60px rgba(31,215,196,.12)}
+.pitch:before{content:"";position:absolute;left:25%;right:25%;top:10%;height:85%;border:2px solid rgba(190,255,242,.24);border-radius:50%}
+.pitch:after{content:"";position:absolute;left:50%;top:10%;bottom:0;border-left:2px solid rgba(190,255,242,.2)}
+.particles{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 35%,#a7faff 50%,transparent 100%),radial-gradient(1px 1px at 76% 22%,#eacb87 50%,transparent 100%),radial-gradient(2px 2px at 88% 57%,#a7faff 50%,transparent 100%),radial-gradient(1px 1px at 23% 68%,#fff 50%,transparent 100%);opacity:.55;animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:translateY(-8px)}}
+.content{width:min(100%,520px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 22px 26px;border:1px solid rgba(125,220,232,.16);border-radius:28px;background:linear-gradient(145deg,rgba(13,38,57,.74),rgba(4,16,29,.7));box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+.emblem{width:128px;height:128px;position:relative;display:grid;place-items:center;filter:drop-shadow(0 10px 24px rgba(42,220,222,.2))}
+.orbit{position:absolute;inset:4px;border:1px solid rgba(66,231,225,.55);border-radius:50%;box-shadow:0 0 22px rgba(55,230,223,.2),inset 0 0 18px rgba(55,230,223,.12);animation:orbit 12s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:9px;border:1px dashed rgba(231,189,105,.55);border-radius:50%}
+.orbit:after{inset:-5px;border-color:rgba(83,198,219,.22);transform:rotateX(68deg)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.ball{width:78px;height:78px;border-radius:50%;position:relative;background:radial-gradient(circle at 30% 25%,#fff 0 4%,#b7c8ce 10%,#526c7c 28%,#142938 67%,#06111a 100%);box-shadow:inset -9px -10px 17px rgba(0,0,0,.75),inset 5px 5px 12px rgba(255,255,255,.65),0 0 26px rgba(63,224,225,.25);animation:spin 5s linear infinite}
+.ball:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 18deg,transparent 0 12%,rgba(5,16,25,.92) 12% 18%,transparent 18% 32%,rgba(5,16,25,.92) 32% 38%,transparent 38% 52%,rgba(5,16,25,.92) 52% 58%,transparent 58% 72%,rgba(5,16,25,.92) 72% 78%,transparent 78%);clip-path:circle(48%)}
+.ball:after{content:"";position:absolute;inset:17px;border:2px solid rgba(255,255,255,.3);border-radius:42% 58% 48% 52%;transform:rotate(28deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.brand{font-size:clamp(28px,7vw,42px);font-weight:900;letter-spacing:3px;line-height:1.15;background:linear-gradient(180deg,#fff3cf 0%,#e7bd69 40%,#9c6c2d 72%,#f8dfa2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 5px 20px rgba(229,183,96,.15)}
+.sub{font-size:11px;letter-spacing:4px;color:#b9d1dc;margin-top:-10px;direction:ltr}
+.rule{height:1px;width:72%;background:linear-gradient(90deg,transparent,rgba(231,189,105,.7),rgba(55,230,223,.7),transparent)}
+.tagline{font-size:13px;color:#d9e8ef;letter-spacing:.5px}
+.status{min-height:24px;color:#b8d0dc;font-size:13px}
+.progress-wrap{width:100%;display:flex;align-items:center;gap:12px}
+.track{height:7px;flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.45)}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#1c9eaa,#47eee0 58%,#e7bd69);border-radius:20px;box-shadow:0 0 15px rgba(55,230,223,.7);transition:width .22s ease}
+.percent{min-width:42px;text-align:left;font-size:12px;color:#e8d19b;font-variant-numeric:tabular-nums;direction:ltr}
+.foot{font-size:10px;color:#7995a6;letter-spacing:1.5px;direction:ltr}
+.retry{display:none;border:1px solid rgba(231,189,105,.55);color:#f4d89b;background:rgba(231,189,105,.1);padding:11px 22px;border-radius:14px;cursor:pointer}
+.retry:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.ready{display:none;position:fixed;inset:0;place-items:center;padding:20px;background:rgba(3,10,18,.84);backdrop-filter:blur(18px);z-index:5}
+.ready-card{width:min(100%,430px);padding:32px 24px;text-align:center;border-radius:26px;border:1px solid rgba(55,230,223,.3);background:linear-gradient(145deg,rgba(13,39,57,.96),rgba(4,17,29,.96));box-shadow:0 25px 80px #0009}
+.ready-card h1{font-size:25px;color:#f1d59a;margin:8px 0 12px}.ready-card p{color:#b7cbd7;line-height:2;font-size:14px;margin:0}
+.ready-mark{font-size:34px;color:var(--cyan);text-shadow:0 0 22px #37e6df88}
+.error{color:#ffb4a9!important}
+@media(max-width:420px){.content{padding:21px 17px;border-radius:23px}.emblem{width:112px;height:112px}.ball{width:70px;height:70px}.tagline{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="scene" id="loader" aria-live="polite">
+ <div class="sky"></div><div class="glow"></div>
+ <div class="stadium" aria-hidden="true"><div class="roof"></div><div class="light l"></div><div class="light r"></div><div class="lamp l"></div><div class="lamp r"></div><div class="stands"></div><div class="pitch"></div></div>
+ <div class="particles"></div>
+ <section class="content" aria-label="بارگذاری فوتبالینو">
+  <div class="emblem"><div class="orbit"></div><div class="ball"></div></div>
+  <div class="brand">FOOTBALLINO</div>
+  <div class="sub">FOOTBALL MANAGEMENT</div>
+  <div class="rule"></div>
+  <div class="tagline">هر باشگاه، یک رؤیا؛ هر مسابقه، یک میراث</div>
+  <div class="status" id="status">در حال آماده‌سازی استادیوم...</div>
+  <div class="progress-wrap"><div class="track" role="progressbar" aria-label="پیشرفت بارگذاری" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="fill" id="fill"></div></div><div class="percent" id="percent">0%</div></div>
+  <div class="foot">BUILD YOUR LEGACY</div>
+  <button class="retry" id="retry" type="button">تلاش دوباره</button>
+ </section>
+</main>
+<section class="ready" id="ready" aria-live="polite">
+ <div class="ready-card"><div class="ready-mark">✦</div><h1>استادیوم آماده است</h1><p>به فوتبالینو خوش آمدید.<br>زیرساخت نمایشی این بخش با موفقیت بارگذاری شد.<br>اتصال ورود و داشبورد در مرحله بعدی توسعه تکمیل می‌شود.</p></div>
+</section>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const fill=$('fill'),percent=$('percent'),bar=$('progress'),status=$('status'),retry=$('retry'),ready=$('ready');
+ let failed=false,done=false;
+ const setProgress=n=>{const v=Math.max(0,Math.min(100,Math.round(n)));fill.style.width=v+'%';percent.textContent=v+'%';bar.setAttribute('aria-valuenow',String(v));};
+ const fail=()=>{if(done)return;failed=true;status.textContent='بارگذاری با خطا روبه‌رو شد. دوباره تلاش کنید.';status.classList.add('error');retry.style.display='inline-block';};
+ const load=async()=>{
+  failed=false;done=false;retry.style.display='none';status.classList.remove('error');status.textContent='در حال آماده‌سازی استادیوم...';setProgress(0);ready.style.display='none';
+  try{
+   const tasks=[
+    {label:'در حال آماده‌سازی استادیوم...',run:()=>new Promise(r=>requestAnimationFrame(()=>r()))},
+    {label:'در حال آماده‌سازی رابط کاربری...',run:()=>document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()},
+    {label:'در حال بررسی اجزای صفحه...',run:()=>Promise.all(Array.from(document.images).map(img=>img.complete?Promise.resolve():new Promise((res,rej)=>{img.addEventListener('load',res,{once:true});img.addEventListener('error',rej,{once:true});})))}
+   ];
+   for(let i=0;i<tasks.length;i++){status.textContent=tasks[i].label;await tasks[i].run();setProgress((i+1)/tasks.length*100);}
+   await new Promise(r=>setTimeout(r,450));done=true;status.textContent='خوش آمدید به فوتبالینو!';ready.style.display='grid';
+   window.dispatchEvent(new CustomEvent('footballino:ready'));
+  }catch(e){fail();}
+ };
+ window.addEventListener('error',fail);window.addEventListener('unhandledrejection',fail);
+ retry.addEventListener('click',load);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();
+})();
+</script>
+</body>
+</html>
