@@ -210,7 +210,7 @@ function loadSupabaseSdk(){
  });
 }
 async function startLoading(){
- if(loadBusy)return;loadBusy=true;$('loadError')?.remove();$('loading').classList.remove('out');$('loadfill').style.width='0%';$('loadpct').textContent='۰٪';
+ if(loadBusy)return;const loadStartedAt=Date.now();loadBusy=true;$('loadError')?.remove();$('loading').classList.remove('out');$('loadfill').style.width='0%';$('loadpct').textContent='۰٪';
  try{
   if(!navigator.onLine)throw new Error('offline');
   $('loadstage').textContent='در حال اتصال به سرور فوتبالینو...';
@@ -242,7 +242,7 @@ async function startLoading(){
    else{authMode('register');$('auth').style.display='block';$('game').style.display='none';$('bottom').style.display='none';$('regEmail').value=session.user.email||'';$('regMsg').textContent='حسابت تأیید شده؛ نام باشگاه و نشانت را تکمیل کن.'}
   }else{$('auth').style.display='block';$('game').style.display='none';$('bottom').style.display='none';authMode('login')}
   $('loadfill').style.width='100%';$('loadpct').textContent='۱۰۰٪';$('loadstage').textContent='آماده ورود به زمین مسابقه';$('loadtext').textContent='همه‌چیز آماده است؛ خوش آمدی!';
-  await new Promise(r=>setTimeout(r,350));$('loading').classList.add('out');
+  const minimumWait=Math.max(0,5000-(Date.now()-loadStartedAt));if(minimumWait>0){$('loadstage').textContent='در حال آماده‌سازی نهایی زمین مسابقه...';await new Promise(r=>setTimeout(r,minimumWait))}$('loading').classList.add('out');
  }catch(err){
   const offline=!navigator.onLine||err.message==='offline'||err.name==='AbortError';
   loadingError(offline?'ارتباط با دنیای فوتبال قطع شده!':'آماده‌سازی بازی کامل نشد؛ دوباره تلاش کن.',offline?'اینترنت یا دسترسی به سرور را بررسی کن و دوباره تلاش کن.':'یکی از سرویس‌ها یا فایل‌های ضروری پاسخ نداد. چند لحظه دیگر دوباره تلاش کن.');
