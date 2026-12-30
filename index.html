@@ -261,6 +261,6 @@ async function startLoading(){
 }
 window.addEventListener('online',()=>{if($('loadError'))startLoading()});
 window.addEventListener('offline',()=>{if(!$('loading').classList.contains('out'))loadingError('ارتباط با دنیای فوتبال قطع شده!','اینترنتت را بررسی کن تا دوباره به فوتبالینو متصل شویم.')});
-renderBadges();startLoading();
+startLoading();try{renderBadges()}catch(err){console.error('badge-render-error',err)}
 setInterval(()=>{secs=Math.max(0,secs-1);let h=String(Math.floor(secs/3600)).padStart(2,'0'),m=String(Math.floor(secs%3600/60)).padStart(2,'0'),s=String(secs%60).padStart(2,'0');$('timer').textContent=`${h}:${m}:${s}`},1000);
 </script></body></html>
