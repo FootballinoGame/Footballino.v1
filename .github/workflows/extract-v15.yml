@@ -1,0 +1,41 @@
+name: Extract Footballino V15 for review
+
+on:
+  push:
+    branches:
+      - inspect-v15
+    paths:
+      - ".github/workflows/extract-v15.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout inspection branch
+        uses: actions/checkout@v4
+        with:
+          ref: inspect-v15
+      - name: Extract archive
+        run: |
+          set -euo pipefail
+          ARCHIVE="FOOTBALLINO_V15_CINEMATIC_DASHBOARD.zip"
+          test -f "$ARCHIVE" || { echo "Archive not found: $ARCHIVE"; exit 1; }
+          mkdir -p /tmp/footballino-v15 extracted-v15
+          unzip -q "$ARCHIVE" -d /tmp/footballino-v15
+          cp -R /tmp/footballino-v15/. extracted-v15/
+          find extracted-v15 -maxdepth 3 -type f -print
+      - name: Commit extracted files to inspection branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add extracted-v15
+          if git diff --cached --quiet; then
+            echo "No extracted files to commit."
+          else
+            git commit -m "Extract V15 archive for review"
+            git push origin HEAD:inspect-v15
+          fi
