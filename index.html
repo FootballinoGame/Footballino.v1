@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f"><meta name="description" content="فوتبالینو؛ مدیریت باشگاه فوتبال خودت را شروع کن">
+<title>فوتبالینو | مدیریت باشگاه</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2b;--panel2:#11243a;--line:#233951;--muted:#91a5bb;--text:#f4f8fc;--green:#29d98b;--green2:#13a96a;--gold:#f5c75e;--red:#ff6c79}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}body{min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#183c4a 0,transparent 48%),linear-gradient(145deg,#07111f,#0a1828 60%,#08131f)}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+#loader{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#153c45,#07111f 68%);padding:24px;transition:opacity .45s ease}.load-card{text-align:center;width:min(360px,100%)}.brand-mark{width:82px;height:82px;margin:0 auto 18px;border-radius:25px;display:grid;place-items:center;background:linear-gradient(145deg,#2be396,#087c56);box-shadow:0 14px 45px #20d58a33, inset 0 1px #ffffff55;font-size:43px}.brand-title{font-size:34px;font-weight:900;letter-spacing:-1px}.brand-title span{color:var(--green)}.load-sub{color:#a8bdc9;margin:10px 0 28px;font-size:13px}.progress-track{height:7px;border-radius:20px;background:#1b3044;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#0ebc76,#70f5b7);border-radius:20px;transition:width .25s}.load-meta{display:flex;justify-content:space-between;color:#90a9b9;font-size:11px;margin-top:10px}.load-error{color:#ffc1c6;font-size:12px;line-height:1.9;margin-top:18px}
+.shell{width:min(1120px,100%);margin:auto;padding:24px 20px 48px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 28px}.mini-brand{display:flex;align-items:center;gap:11px;font-size:22px;font-weight:900}.mini-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#2be396,#087c56);font-size:23px}.status-pill{border:1px solid #234637;background:#102c26;color:#8ff0bd;border-radius:30px;padding:8px 12px;font-size:11px}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center;margin:18px 0 26px}.hero-copy{padding:14px 0}.eyebrow{color:var(--green);font-size:12px;font-weight:700;letter-spacing:.3px}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.35;margin:14px 0 12px;font-weight:900}.hero h1 em{font-style:normal;color:var(--green)}.hero p{color:#9db0c4;line-height:2;font-size:14px;max-width:490px;margin:0}.pitch{position:relative;min-height:250px;border:1px solid #23465a;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#123e3d,#0b2834 55%,#0c1b2a);box-shadow:0 22px 65px #0005}.pitch:before,.pitch:after{content:"";position:absolute;border:1px solid #75e9b44d;inset:18px;border-radius:16px}.pitch:after{inset:50% 18px auto;height:1px;border:0;background:#75e9b44d}.pitch-circle{position:absolute;width:92px;height:92px;border:1px solid #75e9b44d;border-radius:50%;top:calc(50% - 46px);left:calc(50% - 46px)}.pitch-box{position:absolute;width:90px;height:55px;border:1px solid #75e9b44d;top:18px;left:calc(50% - 45px);border-top:0}.pitch-box.bottom{top:auto;bottom:18px;border:1px solid #75e9b44d;border-bottom:0}.ball{position:absolute;top:43%;left:48%;font-size:40px;filter:drop-shadow(0 8px 12px #0008);animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-12px) rotate(14deg)}}
+.content-grid{display:grid;grid-template-columns:1fr .78fr;gap:22px;align-items:start}.card{border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,#102238f5,#0c1a2af5);box-shadow:0 20px 60px #0003;padding:26px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.card h2{font-size:21px;margin:0 0 7px}.card-head p,.muted{font-size:12px;color:var(--muted);line-height:1.8;margin:0}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;border:1px solid #263d54;background:#091625;border-radius:13px;margin-bottom:22px}.tab{border:0;background:transparent;color:#8fa5bb;padding:11px 8px;border-radius:9px;font-size:13px}.tab.active{background:#173b38;color:#a5f6cb;font-weight:700;box-shadow:inset 0 0 0 1px #27664d}
+.field{margin-bottom:15px}.field label{display:block;font-size:12px;color:#c0cfdd;margin-bottom:8px}.field input{width:100%;height:49px;border-radius:12px;border:1px solid #2b4259;background:#081625;color:#fff;padding:0 14px;outline:none;transition:.2s}.field input:focus{border-color:#31ce8b;box-shadow:0 0 0 3px #24d18a19}.field input::placeholder{color:#5f7489}.field small{display:block;color:#758ca2;font-size:10px;margin-top:7px;line-height:1.7}.password-wrap{position:relative}.password-wrap input{padding-left:52px}.toggle-pass{position:absolute;left:8px;top:7px;border:0;background:#162b40;color:#a9bbca;border-radius:8px;height:35px;width:38px}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:3px 0 17px}.text-btn{border:0;background:none;color:#8ce8b7;font-size:11px;padding:4px}.primary{width:100%;min-height:50px;border:0;border-radius:12px;background:linear-gradient(100deg,#20d88a,#0eaa70);color:#062017;font-weight:900;font-size:14px;box-shadow:0 10px 24px #0ebd7730;transition:transform .15s,filter .15s}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.primary:disabled{opacity:.55;cursor:wait;transform:none}.notice{padding:12px 13px;border-radius:11px;font-size:11px;line-height:1.9;margin:12px 0;background:#112d29;border:1px solid #225943;color:#a4edc5}.notice.error{background:#351c27;border-color:#663241;color:#ffc1c6}.notice.info{background:#182a3c;border-color:#2d4b68;color:#b9d6f1}.fineprint{font-size:10px;line-height:1.9;color:#6f8499;text-align:center;margin:16px 0 0}
+.side-card{padding:22px}.feature{display:flex;gap:13px;align-items:flex-start;padding:15px 0;border-bottom:1px solid #20364c}.feature:last-child{border:0;padding-bottom:0}.feature-icon{width:38px;height:38px;flex:none;border-radius:12px;background:#15372f;display:grid;place-items:center;font-size:18px}.feature b{display:block;font-size:12px;margin:1px 0 6px}.feature span{font-size:11px;color:#91a7bc;line-height:1.8}
+.code-input{direction:ltr;text-align:center;letter-spacing:12px;font-size:22px!important;font-weight:800}.badge-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:10px 0 20px}.badge-choice{height:48px;border-radius:12px;border:1px solid #2a4258;background:#0a1928;font-size:22px}.badge-choice.selected{border-color:var(--green);background:#153b32;box-shadow:0 0 0 2px #2bdc8d22}
+.club-head{text-align:center;padding:8px 0 18px}.club-emblem{width:90px;height:90px;margin:0 auto 12px;border-radius:25px;display:grid;place-items:center;background:linear-gradient(145deg,#1c674d,#12392f);font-size:45px;border:1px solid #3a8a67}.club-title{font-size:25px;font-weight:900}.club-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.stat{background:#0a1928;border:1px solid #243b52;border-radius:13px;padding:14px;text-align:center}.stat b{display:block;font-size:18px;color:var(--gold);margin-bottom:5px}.stat span{font-size:10px;color:#91a6bb}
+footer{text-align:center;color:#60758a;font-size:10px;padding:26px 0 0}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:16px}.pitch{min-height:170px}.content-grid{grid-template-columns:1fr}.hero-copy{padding:0}.hero h1{font-size:36px}.side-card{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.side-card .card-head{grid-column:1/-1}.feature:nth-last-child(2){border-bottom:0}}
+@media(max-width:480px){.shell{padding:14px 13px 32px}.topbar{padding-bottom:16px}.hero h1{font-size:31px}.card{padding:19px;border-radius:18px}.side-card{display:block}.feature:nth-last-child(2){border-bottom:1px solid #20364c}.status-pill{font-size:10px}.badge-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div id="loader">
+ <div class="load-card">
+  <div class="brand-mark">⚽</div><div class="brand-title">فوتبال<span>ینو</span></div>
+  <div class="load-sub" id="loadText">در حال آماده‌سازی ورزشگاه...</div>
+  <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+  <div class="load-meta"><span id="loadStatus">اتصال امن</span><b id="percent">۰٪</b></div>
+  <div class="load-error hidden" id="loadError"></div>
+ </div>
+</div>
+<div class="shell hidden" id="app">
+ <header class="topbar"><div class="mini-brand"><div class="mini-icon">⚽</div>فوتبالینو</div><div class="status-pill">● سامانه مدیریت باشگاه</div></header>
+ <section class="hero">
+  <div class="hero-copy"><div class="eyebrow">مدیر باشگاه، وقتشه وارد زمین بشی</div><h1>از اینجا، <em>امپراتوری فوتبالی</em> تو شروع می‌شه.</h1><p>باشگاهت رو بساز، تیم خودت رو مدیریت کن و برای رسیدن به قهرمانی آماده شو. شروع مسیر فقط چند قدم فاصله داره.</p></div>
+  <div class="pitch"><div class="pitch-circle"></div><div class="pitch-box"></div><div class="pitch-box bottom"></div><div class="ball">⚽</div></div>
+ </section>
+ <main class="content-grid">
+  <section class="card" id="authCard">
+   <div class="card-head"><div><h2 id="formTitle">ورود به فوتبالینو</h2><p id="formSubtitle">به حساب کاربری خودت وارد شو و ادامه بده.</p></div></div>
+   <div class="tabs"><button class="tab active" id="loginTab" type="button">ورود</button><button class="tab" id="signupTab" type="button">ساخت حساب</button></div>
+   <form id="authForm" novalidate>
+    <div class="field"><label for="email">ایمیل</label><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required></div>
+    <div class="field"><label for="password">رمز عبور</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور" required><button class="toggle-pass" type="button" data-toggle="password">◉</button></div><small id="passwordHint">رمز عبور به بزرگی و کوچکی حروف حساس است.</small></div>
+    <div class="rowline" id="authOptions"><span class="muted">حساب امن با تأیید ایمیل</span><button class="text-btn" id="forgotBtn" type="button">فراموشی رمز؟</button></div>
+    <button class="primary" id="authSubmit" type="submit">ورود به حساب</button>
+   </form>
+   <div id="authMessage" class="hidden" role="status"></div>
+   <form id="verifyForm" class="hidden" novalidate><div class="notice info">کد تأیید به ایمیلت ارسال شد. صندوق ورودی و پوشه هرزنامه را بررسی کن.</div><div class="field"><label for="otp">کد ۶ رقمی ایمیل</label><input id="otp" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" required></div><button class="primary" type="submit" id="verifySubmit">تأیید ایمیل و ادامه</button><button class="text-btn" id="backToAuth" type="button" style="width:100%;margin-top:12px">بازگشت</button></form>
+   <form id="resetForm" class="hidden" novalidate><div class="notice info">ایمیل حسابت را وارد کن تا لینک بازیابی رمز برایت ارسال شود.</div><div class="field"><label for="resetEmail">ایمیل</label><input id="resetEmail" type="email" placeholder="name@example.com" required></div><button class="primary" type="submit">ارسال لینک بازیابی</button><button class="text-btn" id="backFromReset" type="button" style="width:100%;margin-top:12px">بازگشت به ورود</button></form>
+  </section>
+  <section class="card hidden" id="clubCard">
+   <div class="card-head"><div><h2>ساخت باشگاه جدید</h2><p>نام و نشان اختصاصی باشگاهت را انتخاب کن.</p></div></div>
+   <form id="clubForm" novalidate><div class="field"><label for="clubName">نام باشگاه (فقط حروف فارسی)</label><input id="clubName" maxlength="24" placeholder="مثلاً: ستارگان تهران" required><small>۳ تا ۲۴ نویسه؛ نام هر باشگاه فقط یک‌بار قابل ثبت است.</small></div><label class="muted">نشان باشگاه را انتخاب کن</label><div class="badge-grid" id="badgeGrid"></div><button class="primary" type="submit" id="clubSubmit">ثبت باشگاه و شروع بازی</button></form><div id="clubMessage" class="hidden" role="status"></div>
+  </section>
+  <section class="card hidden" id="welcomeCard">
+   <div class="club-head"><div class="club-emblem" id="welcomeBadge">⚽</div><div class="club-title" id="welcomeName">باشگاه من</div><p class="muted">مدیر باشگاه، خوش برگشتی!</p></div>
+   <div class="club-stats"><div class="stat"><b id="diamonds">۱۵۰</b><span>الماس باشگاه</span></div><div class="stat"><b id="renames">۰</b><span>تعداد تغییر نام</span></div></div>
+   <div class="notice">حساب و باشگاهت با موفقیت بارگذاری شدند. بخش‌های بعدی بازی از همین نقطه به پروژه اضافه می‌شوند.</div>
+   <button class="primary" id="renameBtn" type="button">تغییر نام باشگاه · ۱۵ الماس</button><button class="text-btn" id="signOutBtn" type="button" style="width:100%;margin-top:14px">خروج از حساب</button>
+   <form id="renameForm" class="hidden" style="margin-top:18px"><div class="field"><label for="newClubName">نام جدید فارسی</label><input id="newClubName" maxlength="24" placeholder="نام جدید باشگاه"></div><button class="primary" type="submit">تأیید و پرداخت ۱۵ الماس</button></form><div id="welcomeMessage" class="hidden" role="status"></div>
+  </section>
+  <aside class="card side-card"><div class="card-head"><div><h2>شروع حرفه‌ای</h2><p>همه‌چیز برای ساخت تیم آماده است.</p></div></div>
+   <div class="feature"><div class="feature-icon">🛡️</div><div><b>حساب اختصاصی</b><span>هر ایمیل فقط برای یک حساب کاربری قابل استفاده است.</span></div></div>
+   <div class="feature"><div class="feature-icon">✉️</div><div><b>تأیید ایمیل</b><span>کد تأیید برای فعال‌سازی حساب و امنیت بیشتر.</span></div></div>
+   <div class="feature"><div class="feature-icon">🏟️</div><div><b>باشگاه منحصربه‌فرد</b><span>نام فارسی، نشان اختصاصی و مدیریت دارایی باشگاه.</span></div></div>
+   <div class="feature"><div class="feature-icon">💎</div><div><b>اقتصاد داخل بازی</b><span>۱۵۰ الماس شروع؛ تغییر نام باشگاه ۱۵ الماس.</span></div></div>
+  </aside>
+ </main>
+ <footer>فوتبالینو · نسخه آغازین مدیریت باشگاه · ساخته‌شده برای فوتبال‌دوست‌ها</footer>
+</div>
+<script>
+(function(){
+'use strict';
+const SUPABASE_URL='https://mstifsraunfsnuxyhgpi.supabase.co';
+const SUPABASE_KEY='sb_publishable_W5ndTOeNJYI3PfSKk81Sgw_CVYuG3l4';
+const $=id=>document.getElementById(id);
+let client=null, mode='login', currentUser=null, selectedBadge=0, clubData=null;
+const badges=['⚽','🏆','🦁','🐯','🦅','🐺','👑','🔥','⭐','🐉','🛡️','💎'];
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function showMessage(id,msg,type='info'){const el=$(id);el.textContent=msg;el.className='notice '+type;el.classList.remove('hidden')}
+function clearMessage(id){$(id).classList.add('hidden')}
+function setBusy(btn,busy,label){btn.disabled=busy;if(busy){btn.dataset.old=btn.textContent;btn.textContent=label||'در حال انجام...'}else{btn.textContent=btn.dataset.old||btn.textContent}}
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+function validClub(v){return /^[آ-یءۀ‌ ]{3,24}$/.test(v.trim())}
+function showLoaderError(msg){$('loadError').textContent=msg;$('loadError').classList.remove('hidden');$('loadStatus').textContent='نیاز به بررسی'}
+async function loadSdk(){
+ const urls=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js','https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js'];
+ for(const src of urls){try{await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.head.appendChild(s)});if(window.supabase?.createClient)return true}catch(e){}}
+ throw new Error('کتابخانه اتصال بارگذاری نشد. اتصال اینترنت را بررسی و دوباره تلاش کن.');
+}
+async function boot(){
+ let progress=0,done=false;
+ const tick=setInterval(()=>{if(!done&&progress<94){progress=Math.min(94,progress+(progress<50?3:progress<80?1.7:.6));$('progress').style.width=progress+'%';$('percent').textContent=fa(Math.floor(progress))+'٪';$('loadText').textContent=progress<35?'در حال آماده‌سازی ورزشگاه...':progress<65?'در حال برقراری ارتباط امن...':'در حال بررسی وضعیت حساب...'}},130);
+ const start=Date.now();
+ try{await loadSdk();client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const {data,error}=await client.auth.getSession();if(error)throw error;currentUser=data.session?.user||null}
+ catch(e){done=true;clearInterval(tick);await sleep(Math.max(0,5000-(Date.now()-start)));showLoaderError(e.message||'اتصال برقرار نشد.');$('loadText').textContent='آماده‌سازی کامل نشد';$('progress').style.width='100%';$('percent').textContent='۱۰۰٪';return}
+ await sleep(Math.max(0,5000-(Date.now()-start)));done=true;clearInterval(tick);$('progress').style.width='100%';$('percent').textContent='۱۰۰٪';$('loadText').textContent='آماده‌ایم؛ به زمین خوش آمدی';$('loadStatus').textContent='آماده';
+ await sleep(300);$('loader').style.opacity='0';setTimeout(()=>$('loader').classList.add('hidden'),450);$('app').classList.remove('hidden');
+ bindEvents();renderBadges();
+ if(currentUser)await routeUser();
+}
+function switchMode(next){mode=next;$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('formTitle').textContent=mode==='login'?'ورود به فوتبالینو':'ساخت حساب کاربری';$('formSubtitle').textContent=mode==='login'?'به حساب کاربری خودت وارد شو و ادامه بده.':'حساب بساز تا باشگاه اختصاصی خودت را راه‌اندازی کنی.';$('authSubmit').textContent=mode==='login'?'ورود به حساب':'ثبت‌نام و ارسال کد تأیید';$('password').autocomplete=mode==='login'?'current-password':'new-password';$('passwordHint').textContent=mode==='login'?'رمز عبور به بزرگی و کوچکی حروف حساس است.':'حداقل ۸ نویسه؛ حروف بزرگ و کوچک، اعداد و نمادهایی مثل # و @ مجازند.';clearMessage('authMessage')}
+function showPanel(id){['authCard','clubCard','welcomeCard'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden')}
+async function routeUser(){if(!currentUser){showPanel('authCard');return}showPanel('clubCard');$('clubMessage').classList.add('hidden');const {data,error}=await client.from('club_profiles').select('club_name,badge_id,diamonds,rename_count').eq('user_id',currentUser.id).maybeSingle();if(error){showMessage('clubMessage','خطا در دریافت اطلاعات باشگاه: '+error.message,'error');return}if(data){clubData=data;renderWelcome(data)}else{showPanel('clubCard')}}
+function renderWelcome(data){clubData=data;showPanel('welcomeCard');$('welcomeName').textContent=data.club_name;$('welcomeBadge').textContent=badges[data.badge_id]||'⚽';$('diamonds').textContent=fa(data.diamonds);$('renames').textContent=fa(data.rename_count)}
+function renderBadges(){const grid=$('badgeGrid');grid.innerHTML='';badges.forEach((b,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='badge-choice'+(i===selectedBadge?' selected':'');btn.textContent=b;btn.setAttribute('aria-label','نشان '+(i+1));btn.addEventListener('click',()=>{selectedBadge=i;renderBadges()});grid.appendChild(btn)})}
+function bindEvents(){
+ $('loginTab').onclick=()=>switchMode('login');$('signupTab').onclick=()=>switchMode('signup');
+ document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.toggle);i.type=i.type==='password'?'text':'password'});
+ $('authForm').onsubmit=async e=>{e.preventDefault();clearMessage('authMessage');const email=$('email').value.trim().toLowerCase(),password=$('password').value;if(!validEmail(email)){showMessage('authMessage','ایمیل معتبر وارد کن.','error');return}if(password.length<8){showMessage('authMessage','رمز عبور باید حداقل ۸ نویسه باشد.','error');return}const btn=$('authSubmit');setBusy(btn,true,'در حال اتصال...');try{if(mode==='login'){const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;await routeUser()}else{const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:'مدیر باشگاه'}}});if(error)throw error;if(data.session){currentUser=data.user;await routeUser()}else{$('authForm').classList.add('hidden');$('authOptions').classList.add('hidden');$('verifyForm').classList.remove('hidden');showMessage('authMessage','کد تأیید به ایمیل '+email+' ارسال شد.','info');$('authMessage').classList.remove('hidden')}}}catch(err){showMessage('authMessage',friendlyError(err),'error')}finally{setBusy(btn,false)}};
+ $('verifyForm').onsubmit=async e=>{e.preventDefault();const token=$('otp').value.replace(/\s/g,'');if(!/^\d{6}$/.test(token)){showMessage('authMessage','کد باید ۶ رقم باشد.','error');return}const btn=$('verifySubmit');setBusy(btn,true,'در حال تأیید...');try{const email=$('email').value.trim().toLowerCase();const {data,error}=await client.auth.verifyOtp({email,token,type:'signup'});if(error)throw error;currentUser=data.user;await routeUser()}catch(err){showMessage('authMessage',friendlyError(err),'error')}finally{setBusy(btn,false)}};
+ $('backToAuth').onclick=()=>{$('verifyForm').classList.add('hidden');$('authForm').classList.remove('hidden');$('authOptions').classList.remove('hidden')};
+ $('forgotBtn').onclick=()=>{$('authForm').classList.add('hidden');$('authOptions').classList.add('hidden');$('resetForm').classList.remove('hidden');$('resetEmail').value=$('email').value};
+ $('backFromReset').onclick=()=>{$('resetForm').classList.add('hidden');$('authForm').classList.remove('hidden');$('authOptions').classList.remove('hidden')};
+ $('resetForm').onsubmit=async e=>{e.preventDefault();const email=$('resetEmail').value.trim().toLowerCase();if(!validEmail(email)){showMessage('authMessage','ایمیل معتبر وارد کن.','error');return}try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;showMessage('authMessage','اگر حسابی با این ایمیل وجود داشته باشد، لینک بازیابی ارسال می‌شود.','info')}catch(err){showMessage('authMessage',friendlyError(err),'error')}};
+ $('clubForm').onsubmit=async e=>{e.preventDefault();const name=$('clubName').value.trim();if(!validClub(name)){showMessage('clubMessage','نام باشگاه باید ۳ تا ۲۴ نویسه و فقط شامل حروف فارسی و فاصله باشد.','error');return}const btn=$('clubSubmit');setBusy(btn,true,'در حال ثبت باشگاه...');try{const {data,error}=await client.rpc('create_club',{p_club_name:name,p_badge_id:selectedBadge});if(error)throw error;const {data:profile,error:readError}=await client.from('club_profiles').select('club_name,badge_id,diamonds,rename_count').eq('user_id',currentUser.id).single();if(readError)throw readError;renderWelcome(profile)}catch(err){showMessage('clubMessage',friendlyError(err),'error')}finally{setBusy(btn,false)}};
+ $('renameBtn').onclick=()=>{$('renameForm').classList.toggle('hidden');$('newClubName').focus()};
+ $('renameForm').onsubmit=async e=>{e.preventDefault();const name=$('newClubName').value.trim();if(!validClub(name)){showMessage('welcomeMessage','نام جدید باید فقط فارسی و بین ۳ تا ۲۴ نویسه باشد.','error');return}try{const {data,error}=await client.rpc('rename_club',{p_new_name:name});if(error)throw error;const {data:profile,error:readError}=await client.from('club_profiles').select('club_name,badge_id,diamonds,rename_count').eq('user_id',currentUser.id).single();if(readError)throw readError;renderWelcome(profile);$('renameForm').classList.add('hidden');showMessage('welcomeMessage','نام باشگاه با موفقیت تغییر کرد. ۱۵ الماس کسر شد.','info')}catch(err){showMessage('welcomeMessage',friendlyError(err),'error')}};
+ $('signOutBtn').onclick=async()=>{await client.auth.signOut();currentUser=null;clubData=null;showPanel('authCard');switchMode('login')};
+ client.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null});
+}
+function friendlyError(err){const m=(err?.message||String(err)).toLowerCase();if(m.includes('invalid login credentials'))return'ایمیل یا رمز عبور اشتباه است.';if(m.includes('email not confirmed'))return'ابتدا ایمیلت را با کد تأیید فعال کن.';if(m.includes('user already registered')||m.includes('already been registered'))return'این ایمیل قبلاً حساب دارد؛ وارد شو.';if(m.includes('club_name_taken'))return'این نام باشگاه قبلاً ثبت شده است؛ نام دیگری انتخاب کن.';if(m.includes('club_already_exists'))return'برای این حساب قبلاً باشگاه ساخته شده است.';if(m.includes('club_name_invalid'))return'نام باشگاه باید فقط فارسی و بین ۳ تا ۲۴ نویسه باشد.';if(m.includes('not_enough_diamonds'))return'الماس کافی برای تغییر نام نداری.';if(m.includes('club_not_found'))return'باشگاه برای این حساب پیدا نشد.';if(m.includes('duplicate key')||m.includes('unique constraint'))return'این اطلاعات قبلاً ثبت شده است.';if(m.includes('network')||m.includes('fetch'))return'ارتباط با سرور برقرار نشد؛ اینترنت را بررسی کن.';return err?.message||'خطای نامشخص رخ داد. دوباره تلاش کن.'}
+boot();
+})();
+</script>
+</body></html>
