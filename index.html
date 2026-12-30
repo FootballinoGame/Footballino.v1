@@ -122,7 +122,7 @@ button{font:inherit}
  const $=id=>document.getElementById(id);
  let mode='login';
  const message=(text,error=false)=>{const el=$('auth-message');el.textContent=text;el.className='auth-message'+(error?' error':'');};
- const busy(on)=>{$('auth-submit').disabled=on;$('auth-submit').textContent=on?'لطفاً صبر کنید...':(mode==='login'?'ورود به حساب':'ساخت حساب');};
+ const busy=(on)=>{$('auth-submit').disabled=on;$('auth-submit').textContent=on?'لطفاً صبر کنید...':(mode==='login'?'ورود به حساب':'ساخت حساب');};
  function setMode(next){
   mode=next;
   $('tab-login').classList.toggle('active',mode==='login');
