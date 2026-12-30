@@ -4,7 +4,9 @@
 
 ## فایل‌ها
 - `index.html`: برنامه تک‌صفحه‌ای و واکنش‌گرا؛ بدون فرایند build.
-- `supabase/migrations/20261231000100_club_creation.sql`: محدودیت نام فارسی و توابع امن ساخت/تغییر نام باشگاه.
+- `supabase/migrations/20261231000100_club_creation.sql`: ساختار اولیه و توابع باشگاه.
+- `supabase/migrations/20261231000150_secure_club_registration_flow.sql`: محدودکردن ساخت باشگاه به RPC امن و نام فارسی.
+- `supabase/migrations/20261231000200_protect_club_edits_and_rename.sql`: جلوگیری از دور زدن هزینه تغییر نام.
 
 ## راه‌اندازی رایگان
 1. این فایل به صورت یک سایت استاتیک قابل میزبانی روی GitHub Pages است.
