@@ -8,7 +8,9 @@
 
 ## راه‌اندازی رایگان
 1. این فایل به صورت یک سایت استاتیک قابل میزبانی روی GitHub Pages است.
-لینک سایت: https://footballinogame.github.io/Footballino.v1/\n\n2. پروژه Supabase مورد استفاده: `mstifsraunfsnuxyhgpi`.
+لینک سایت: https://footballinogame.github.io/Footballino.v1/ 
+
+2. پروژه Supabase مورد استفاده: `mstifsraunfsnuxyhgpi`.
 3. برای ارسال کد عددی ایمیل، در Supabase Dashboard به Authentication → Email Templates → Confirm signup بروید و قالب را طوری تنظیم کنید که متغیر `{{ .Token }}` را نمایش دهد. نمونه:
    `<h2>کد تأیید فوتبالینو</h2><p>کد شما: <strong>{{ .Token }}</strong></p>`
 4. در Authentication → URL Configuration، آدرس دامنه سایت را به Site URL و Redirect URLs اضافه کنید.
