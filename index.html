@@ -85,10 +85,10 @@ function showMessage(id,msg,type='info'){const el=$(id);el.textContent=msg;el.cl
 function clearMessage(id){$(id).classList.add('hidden')}
 function setBusy(btn,busy,label){btn.disabled=busy;if(busy){btn.dataset.old=btn.textContent;btn.textContent=label||'در حال انجام...'}else{btn.textContent=btn.dataset.old||btn.textContent}}
 function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
-function validClub(v){return /^[آ-یءۀ‌ ]{3,24}$/.test(v.trim())}
+function validClub(v){return /^[اآبپتثجچحخدذرزژسشصضطظعغفقکگلمنوهیءئؤإأۀ‌ ]{3,24}$/.test(v.trim())}
 function showLoaderError(msg){$('loadError').textContent=msg;$('loadError').classList.remove('hidden');$('loadStatus').textContent='نیاز به بررسی'}
 async function loadSdk(){
- const urls=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js','https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js'];
+ const urls=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js','https://unpkg.com/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js'];
  for(const src of urls){try{await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.head.appendChild(s)});if(window.supabase?.createClient)return true}catch(e){}}
  throw new Error('کتابخانه اتصال بارگذاری نشد. اتصال اینترنت را بررسی و دوباره تلاش کن.');
 }
