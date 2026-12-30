@@ -247,9 +247,9 @@ async function startLoading(){
   const session=q.data.session;
   $('loadfill').style.width='90%';$('loadpct').textContent='۹۰٪';
   if(session&&session.user){
-   const p=await Promise.race([sb.from('club_profiles').select('club_name,badge_id').eq('user_id',session.user.id).maybeSingle(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('profile-timeout')),12000))]);
+   const p=await Promise.race([sb.from('club_profiles').select('club_name,badge_id,rename_count,diamonds').eq('user_id',session.user.id).maybeSingle(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('profile-timeout')),12000))]);
    if(p.error)throw p.error;
-   if(p.data){setClub(p.data.club_name);showGame()}
+   if(p.data){currentUser=session.user;currentProfile=p.data;setClub(p.data.club_name);showGame()}
    else{authMode('register');$('auth').style.display='block';$('game').style.display='none';$('bottom').style.display='none';$('regEmail').value=session.user.email||'';$('regMsg').textContent='حسابت تأیید شده؛ نام باشگاه و نشانت را تکمیل کن.'}
   }else{$('auth').style.display='block';$('game').style.display='none';$('bottom').style.display='none';authMode('login')}
   $('loadfill').style.width='100%';$('loadpct').textContent='۱۰۰٪';$('loadstage').textContent='آماده ورود به زمین مسابقه';$('loadtext').textContent='همه‌چیز آماده است؛ خوش آمدی!';
