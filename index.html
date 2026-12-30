@@ -131,7 +131,7 @@ const SUPABASE_URL='https://mstifsraunfsnuxyhgpi.supabase.co';
 const SUPABASE_KEY='sb_publishable_W5ndTOeNJYI3PfSKk81Sgw_CVYuG3l4';
 const $=id=>document.getElementById(id);
 let client=null, mode='login', currentUser=null, selectedBadge=0, clubData=null;
-const badges=['⚽','🏆','🦁','🐯','🦅','🐺','👑','🔥','⭐','🐉','🛡️','💎'];
+const badges=['⚽','🏆','🦁','🐯','🦅','🐺','👑','🔥','⭐','🐉','🛡️'];
 const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function showMessage(id,msg,type='info'){const el=$(id);el.textContent=msg;el.className='notice '+type;el.classList.remove('hidden')}
