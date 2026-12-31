@@ -57,7 +57,7 @@ main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:cent
   <div class="tabs"><button class="tab active" id="loginTab" type="button">ورود</button><button class="tab" id="registerTab" type="button">ساخت تیم</button></div>
   <form id="authForm" novalidate>
    <div class="field" id="teamNameField" style="display:none"><label for="teamName">نام باشگاه (فقط فارسی)</label><input id="teamName" type="text" autocomplete="organization" maxlength="24" placeholder="نام اختصاصی باشگاه"></div><div id="emblemArea" style="display:none;margin:0 0 15px"><label style="display:block;font-size:11px;margin-bottom:8px">نشان باشگاه</label><div style="display:flex;align-items:center;gap:10px"><span id="emblemPreview" style="font-size:28px;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:#17232a">⚽</span><button type="button" id="openEmblems" class="text-btn">انتخاب از ۲۰۰ نماد</button></div><div id="emblemGrid" style="display:none;grid-template-columns:repeat(8,1fr);gap:6px;max-height:210px;overflow:auto;margin-top:9px;padding:8px;border:1px solid var(--line);border-radius:10px"></div></div><div class="field"><label for="email">آدرس ایمیل</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></div>
-   <div class="field"><label for="password">رمز عبور</label><div class="input-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور خود را وارد کن" required minlength="8"><button class="toggle-pass" id="togglePass" type="button">نمایش</button></div></div>
+   <div class="field"><label for="password">رمز عبور</label><div class="input-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور خود را وارد کن" required minlength="8"><button class="toggle-pass" id="togglePass" type="button">نمایش</button></div></div><div id="passwordStrength" style="display:none;margin:-7px 0 14px"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:6px"><span>قدرت رمز عبور</span><strong id="strengthLabel">—</strong></div><div style="height:5px;border-radius:9px;background:#26343b;overflow:hidden"><div id="strengthBar" style="height:100%;width:0;background:#df7777;transition:width .2s"></div></div><div id="strengthHints" style="font-size:10px;color:var(--muted);margin-top:6px">حداقل ۸ کاراکتر؛ ترکیب حروف انگلیسی، عدد و نماد، رمز را قوی‌تر می‌کند.</div></div>
    
    <div class="field" id="confirmField" style="display:none"><label for="confirmPassword">تأیید رمز عبور</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="رمز عبور را دوباره وارد کن"></div><div class="row-between" id="loginOptions"><label class="check"><input type="checkbox" id="remember"> مرا به خاطر بسپار</label><button class="text-btn" type="button" id="forgot">فراموشی رمز عبور</button></div>
    <button class="submit" id="submitBtn" type="submit">ورود به فوتبالینو <span aria-hidden="true">←</span></button>
@@ -144,11 +144,23 @@ let selectedEmblem='⚽|0';
 emblemBases.forEach((symbol,i)=>emblemColors.forEach((color,j)=>{const b=document.createElement('button');b.type='button';b.textContent=symbol;b.title='نشان '+(i*10+j+1);b.style.cssText='aspect-ratio:1;border:1px solid '+color+'66;border-radius:8px;background:'+color+'20;color:white;font-size:22px';b.addEventListener('click',()=>{selectedEmblem=symbol+'|'+j;emblemPreview.textContent=symbol;emblemPreview.style.color=color;emblemGrid.style.display='none'});emblemGrid.appendChild(b)}));
 document.getElementById('openEmblems').addEventListener('click',()=>{emblemGrid.style.display=emblemGrid.style.display==='grid'?'none':'grid'});
 
+
+const strengthWrap=document.getElementById('passwordStrength'),strengthLabel=document.getElementById('strengthLabel'),strengthBar=document.getElementById('strengthBar'),strengthHints=document.getElementById('strengthHints');
+function updatePasswordStrength(){
+ const p=password.value;let score=0;
+ if(p.length>=8)score++;if(/[A-Za-z]/.test(p))score++;if(/[0-9]/.test(p))score++;if(/[^A-Za-z0-9]/.test(p))score++;
+ const levels=['خیلی ضعیف','ضعیف','متوسط','خوب','قوی'];
+ strengthLabel.textContent=p?levels[score]:'—';strengthBar.style.width=(score*25)+'%';
+ strengthBar.style.background=score<=1?'#df7777':score===2?'#e6b75f':score===3?'#8bcf7a':'#b9e769';
+ strengthHints.textContent=p.length<8?'حداقل ۸ کاراکتر لازم است.':'برای رمز قوی‌تر از حروف انگلیسی، عدد و نماد استفاده کن.';
+}
+password.addEventListener('input',updatePasswordStrength);
+
 const verifyPanel=document.getElementById('emailVerify'),emailCode=document.getElementById('emailCode'),verifyBtn=document.getElementById('verifyEmailBtn'),resendBtn=document.getElementById('resendEmailBtn');
 const SUPABASE_URL='https://mstifsraunfsnuxyhgpi.supabase.co';
 const SUPABASE_KEY='sb_publishable_W5ndTOeNJYI3PfSKk81Sgw_CVYuG3l4';
 const authHeaders={'apikey':SUPABASE_KEY,'Content-Type':'application/json'};
-let pendingEmail='',activeAccessToken='',activeUser=null;
+let pendingEmail='',activeAccessToken='',activeUser=null,recoveryMode=false;
 const msg=t=>{message.textContent=t};
 async function api(path,body,token){
  const res=await fetch(SUPABASE_URL+path,{method:body?'POST':'GET',headers:{...authHeaders,...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})});
@@ -163,7 +175,7 @@ function setMode(next){
  title.textContent=login?'ورود':'ساخت تیم';
  subtitle.textContent=login?'برای ادامه، اطلاعات حساب خود را وارد کن.':'ایمیل، رمز عبور و نام فارسی باشگاهت را وارد کن.';
  submit.innerHTML=login?'ورود به فوتبالینو <span aria-hidden="true">←</span>':'ساخت تیم <span aria-hidden="true">←</span>';
- options.style.display=login?'flex':'none';teamNameField.style.display=login?'none':'block';emblemArea.style.display=login?'none':'block';confirmField.style.display=login?'none':'block';teamName.required=!login;confirmPassword.required=!login;
+ options.style.display=login?'flex':'none';teamNameField.style.display=login?'none':'block';emblemArea.style.display=login?'none':'block';confirmField.style.display=login?'none':'block';teamName.required=!login;confirmPassword.required=!login;strengthWrap.style.display=login?'none':'block';
  password.autocomplete=login?'current-password':'new-password';verifyPanel.style.display='none';msg('');
 }
 loginTab.addEventListener('click',()=>setMode('login'));
@@ -172,7 +184,7 @@ document.getElementById('togglePass').addEventListener('click',e=>{const show=pa
 document.getElementById('forgot').addEventListener('click',async()=>{
  const email=document.getElementById('email').value.trim();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg('ابتدا ایمیل معتبرت را وارد کن.');return}
- try{await api('/auth/v1/recover',{email});msg('اگر این ایمیل حساب داشته باشد، لینک بازیابی رمز برایش ارسال می‌شود.')}
+ try{await api('/auth/v1/recover',{email,redirect_to:location.origin+location.pathname});msg('اگر این ایمیل حساب داشته باشد، لینک بازنشانی رمز برایش ارسال می‌شود. ایمیلت را بررسی کن.')}
  catch(e){msg(e.message)}
 });
 function pendingStore(){return {email:pendingEmail,club:teamName.value.trim()}}
@@ -192,9 +204,14 @@ document.getElementById('authForm').addEventListener('submit',async e=>{
  const pass=password.value;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg('لطفاً یک آدرس ایمیل معتبر وارد کن.');return}
  if(pass.length<8){msg('رمز عبور باید حداقل ۸ کاراکتر باشد.');return}
- if(mode==='finish'){
+ if(mode==='register' && !/[A-Za-z0-9]/.test(pass)){msg('رمز عبور باید دست‌کم یک حرف انگلیسی یا عدد انگلیسی داشته باشد.');return}
+ if(mode==='reset'){
+  if(pass!==confirmPassword.value){msg('رمز جدید و تکرار آن یکسان نیستند.');return}
+  setBusy(true,'در حال تغییر رمز...');
+  try{const res=await fetch(SUPABASE_URL+'/auth/v1/user',{method:'PUT',headers:{...authHeaders,Authorization:'Bearer '+activeAccessToken},body:JSON.stringify({password:pass})});const d=await res.json().catch(()=>({}));if(!res.ok)throw new Error(d.msg||d.message||'تغییر رمز انجام نشد.');recoveryMode=false;history.replaceState(null,'',location.pathname+location.search);setMode('login');msg('رمز عبور با موفقیت تغییر کرد. اکنون وارد شو.');password.value='';confirmPassword.value=''}catch(err){msg(err.message)}finally{setBusy(false)}
+ }else if(mode==='finish'){
   const name=teamName.value.trim();
-  if(!/^[\\u0600-\\u06FF\\u200c\\s]{3,32}$/.test(name)){msg('نام باشگاه باید ۳ تا ۳۲ نویسه و فقط شامل حروف فارسی باشد.');return}
+  if(!/^[\u0600-\u06FF\u200c\s]{3,32}$/.test(name)){msg('نام باشگاه باید ۳ تا ۳۲ نویسه و فقط شامل حروف فارسی باشد.');return}
   localStorage.setItem('footballino_pending_club',name);setBusy(true,'در حال ساخت باشگاه...');
   try{await createClub(activeAccessToken,activeUser)}catch(err){msg(err.message)}finally{setBusy(false)}
  }else if(mode==='register'){
@@ -239,8 +256,11 @@ verifyBtn.addEventListener('click',async()=>{
 const baseShowAuth=showAuth;
 showAuth=function(){baseShowAuth();setTimeout(async()=>{
  const hash=new URLSearchParams(location.hash.slice(1));
- const token=hash.get('access_token');
+ const token=hash.get('access_token'),type=hash.get('type');
  if(!token)return;
+ if(type==='recovery'){
+  recoveryMode=true;activeAccessToken=token;mode='reset';title.textContent='بازنشانی رمز عبور';subtitle.textContent='رمز عبور جدیدت را وارد و تأیید کن.';options.style.display='none';teamNameField.style.display='none';emblemArea.style.display='none';confirmField.style.display='block';confirmPassword.required=true;strengthWrap.style.display='block';submit.textContent='ذخیره رمز جدید';msg('لینک بازیابی معتبر است. رمز جدید را تعیین کن.');history.replaceState(null,'',location.pathname+location.search);return;
+ }
  try{
   const user=await api('/auth/v1/user',null,token);
   activeAccessToken=token;activeUser=user;
