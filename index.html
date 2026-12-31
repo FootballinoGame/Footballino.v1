@@ -1108,7 +1108,27 @@ const SUPABASE_URL='https://mstifsraunfsnuxyhgpi.supabase.co';
 const SUPABASE_KEY='sb_publishable_W5ndTOeNJYI3PfSKk81Sgw_CVYuG3l4';
 const authHeaders={'apikey':SUPABASE_KEY,'Content-Type':'application/json'};
 let pendingEmail='',activeAccessToken='',activeUser=null,recoveryMode=false;
-const msg=t=>{const m=String(t||'').toLowerCase();message.textContent=(m.includes('could not find the table')||m.includes('schema cache')||m.includes('pgrst205'))?'ارتباط با اطلاعات باشگاه برقرار نشد. لطفاً دوباره تلاش کن؛ اگر مشکل ادامه داشت با پشتیبانی تماس بگیر.':m.includes('invalid login credentials')?'ایمیل یا رمز عبور درست نیست.':m.includes('email not confirmed')?'ابتدا ایمیلت را تأیید کن.':m.includes('already registered')?'این ایمیل قبلاً ثبت شده است؛ وارد حساب شو.':m.includes('network')||m.includes('failed to fetch')?'ارتباط با سرور برقرار نشد؛ اینترنت را بررسی کن.':m.includes('too many requests')?'تعداد تلاش‌ها زیاد است؛ کمی بعد دوباره امتحان کن.':(t||'عملیات انجام نشد؛ دوباره تلاش کن.')};
+function translateError(value){
+ const raw=String(value?.message||value||'').trim(),m=raw.toLowerCase();
+ if(!raw)return 'عملیات انجام نشد؛ دوباره تلاش کن.';
+ if(/could not find the table|schema cache|pgrst205|pgrst204|could not find the .* column/.test(m))return 'ارتباط با اطلاعات باشگاه برقرار نشد. لطفاً چند لحظه بعد دوباره تلاش کن؛ اگر مشکل ادامه داشت با پشتیبانی تماس بگیر.';
+ if(/invalid login credentials|invalid password|wrong password|user not found/.test(m))return 'ایمیل یا رمز عبور درست نیست.';
+ if(/email not confirmed|email_not_confirmed/.test(m))return 'ابتدا ایمیلت را تأیید کن؛ سپس دوباره وارد شو.';
+ if(/already registered|user already exists|already been registered/.test(m))return 'این ایمیل قبلاً ثبت شده است؛ از بخش ورود استفاده کن.';
+ if(/too many requests|rate limit|request rate/.test(m))return 'تعداد تلاش‌ها زیاد است؛ کمی بعد دوباره امتحان کن.';
+ if(/failed to fetch|network request failed|networkerror|load failed|internet disconnected|fetch failed/.test(m))return 'ارتباط با سرور برقرار نشد؛ اتصال اینترنت را بررسی کن و دوباره تلاش کن.';
+ if(/duplicate key|unique constraint|23505/.test(m))return 'این نام یا اطلاعات قبلاً ثبت شده است؛ مقدار دیگری انتخاب کن.';
+ if(/row-level security|\\brls\\b|permission denied|not allowed|unauthorized|forbidden|42501/.test(m))return 'اجازه انجام این عملیات وجود ندارد. لطفاً دوباره وارد حساب شو؛ اگر مشکل ادامه داشت با پشتیبانی تماس بگیر.';
+ if(/jwt expired|token is expired|invalid jwt|session.*expired/.test(m))return 'نشست شما منقضی شده است؛ دوباره وارد حساب شو.';
+ if(/password.*(weak|short)|weak password|password should/.test(m))return 'رمز عبور ضعیف است؛ یک رمز قوی‌تر با حداقل ۸ نویسه انتخاب کن.';
+ if(/invalid email|email.*invalid/.test(m))return 'فرمت ایمیل معتبر نیست؛ آدرس ایمیل را بررسی کن.';
+ if(/user.*(disabled|banned)|user_banned/.test(m))return 'دسترسی این حساب موقتاً غیرفعال شده است؛ با پشتیبانی تماس بگیر.';
+ if(/http 404|not found/.test(m))return 'اطلاعات یا صفحه درخواستی پیدا نشد.';
+ if(/http 5\\d\\d|internal server error|service unavailable|bad gateway/.test(m))return 'سرور موقتاً پاسخ‌گو نیست؛ کمی بعد دوباره تلاش کن.';
+ if(/[a-z]{3,}/i.test(raw))return 'در انجام عملیات مشکلی پیش آمد؛ لطفاً دوباره تلاش کن. اگر مشکل ادامه داشت با پشتیبانی تماس بگیر.';
+ return raw;
+}
+const msg=t=>{message.textContent=translateError(t)};
 async function api(path,body,token){
  const res=await fetch(SUPABASE_URL+path,{method:body?'POST':'GET',headers:{...authHeaders,...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})});
  const data=await res.json().catch(()=>({}));
