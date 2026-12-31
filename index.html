@@ -558,6 +558,103 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
 @media(max-height:650px){#loading .loadbox{top:51%;padding-top:18px;padding-bottom:17px}#loading .ball{width:54px;height:54px;font-size:30px;margin-bottom:8px}#loading #loadtext{margin-top:12px!important}#loading .loadsteps{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){#loading .loadbg,#loading .ball,#loading .loadbox{animation:none!important}}
 
+
+/* AUTH REDESIGN — FOOTBALLINO CLUB HOUSE */
+#auth{
+ background:
+  linear-gradient(90deg,rgba(2,12,20,.78),rgba(2,13,22,.55) 48%,rgba(2,12,20,.82)),
+  linear-gradient(0deg,rgba(2,9,15,.88),transparent 42%,rgba(2,9,15,.42)),
+  url('./assets/stadium.svg') center 46%/cover fixed,#061521;
+ padding:clamp(16px,4vh,42px) 14px 34px;
+}
+#auth:before{
+ background:
+  radial-gradient(ellipse at 50% 42%,rgba(41,210,220,.19),transparent 43%),
+  radial-gradient(ellipse at 14% 20%,rgba(208,247,255,.16),transparent 20%),
+  radial-gradient(ellipse at 86% 20%,rgba(208,247,255,.14),transparent 20%),
+  linear-gradient(90deg,transparent 49.8%,rgba(129,242,242,.12) 50%,transparent 50.2%);
+ animation:authLight 16s ease-in-out infinite alternate;
+}
+#auth .authcard{
+ width:min(100%,520px);margin:clamp(8px,2vh,22px) auto 18px;
+ padding:clamp(23px,4vw,36px);
+ border:1px solid rgba(133,231,236,.36);border-radius:24px;
+ background:
+  linear-gradient(145deg,rgba(9,39,54,.96),rgba(4,20,32,.97) 60%,rgba(3,15,26,.98));
+ box-shadow:0 36px 100px rgba(0,0,0,.68),0 0 0 6px rgba(87,222,229,.035),0 0 65px rgba(36,196,211,.13),inset 0 1px rgba(255,255,255,.17);
+ backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+}
+#auth .authcard:before{content:"";position:absolute;inset:8px;border:1px solid rgba(147,232,235,.10);border-radius:17px;pointer-events:none}
+#auth .authcard:after{content:"";position:absolute;top:0;left:18%;right:18%;height:2px;background:linear-gradient(90deg,transparent,#d8ffff,#64dce3,transparent);box-shadow:0 0 22px #55e5ed;pointer-events:none}
+#auth .authbrand{font-size:clamp(27px,7vw,35px);font-weight:900;letter-spacing:clamp(3px,1vw,6px);line-height:1.35;color:#f4d995;text-align:center;text-shadow:0 2px #fff5,0 5px 0 #75552c,0 12px 30px rgba(219,180,99,.3)}
+#auth .authsub{text-align:center;margin:3px 0 25px;color:#8fdce1;font-size:9px;letter-spacing:4px}
+#auth .form-head{text-align:center;margin:0 0 20px}
+#auth .form-head .small{display:inline-flex;align-items:center;gap:8px;color:#b8dadd;font-size:10px;letter-spacing:.3px}
+#auth .form-head .small:before,#auth .form-head .small:after{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,#b7e9e9)}
+#auth .form-head h1{margin:8px 0 4px;font-size:clamp(19px,5vw,24px);font-weight:900;color:#f3fbfc;letter-spacing:-.4px}
+#auth .form-head p{margin:0;color:#9bbdc5;font-size:11px;line-height:1.9}
+#auth .tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;margin:0 0 22px;border:1px solid rgba(129,220,226,.18);border-radius:14px;background:rgba(1,11,19,.68)}
+#auth .tabs button{position:relative;min-height:46px;border:1px solid transparent;border-radius:10px;background:transparent;color:#9cbac3;font-size:12px;font-weight:800;transition:all .22s}
+#auth .tabs button.active{border-color:rgba(183,250,250,.55);background:linear-gradient(115deg,#e1ffff,#83e6e9 58%,#42bdcb);color:#062431;box-shadow:0 5px 20px rgba(43,201,214,.2),inset 0 1px #fff}
+#auth #authForm{position:relative}
+#auth .field{margin:0 0 15px}
+#auth .field label,#auth .crest-picker-label{display:block;margin:0 0 7px;color:#d4edf0;font-size:11px;font-weight:800}
+#auth .field input,#auth .field select{
+ width:100%;min-height:49px;padding:0 14px;border:1px solid rgba(139,215,223,.22);border-radius:12px;
+ background:linear-gradient(100deg,rgba(255,255,255,.055),rgba(0,12,21,.78));
+ color:#f3fcff;font-size:12px;outline:none;box-shadow:inset 0 2px 8px rgba(0,0,0,.16);transition:border-color .2s,box-shadow .2s;
+}
+#auth .field input::placeholder,#auth .badge-tools input::placeholder{color:#718f99}
+#auth .field input:focus,#auth .field select:focus,#auth .badge-tools input:focus,#auth .badge-tools select:focus{border-color:#65dce4;box-shadow:0 0 0 3px rgba(66,207,218,.12),0 0 20px rgba(55,202,214,.08)}
+#auth .input-wrap{position:relative}
+#auth .input-wrap input{padding-left:70px}
+#auth .toggle-pass{position:absolute;left:8px;top:50%;transform:translateY(-50%);border:1px solid rgba(117,220,226,.22);border-radius:8px;padding:5px 9px;background:rgba(85,201,209,.08);color:#a9e8e9;font-size:10px}
+#auth .row-between{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:3px 0 18px}
+#auth .check{display:flex;align-items:center;gap:7px;color:#a8c6ce;font-size:10px}
+#auth .check input{accent-color:#65dce4}
+#auth .text-btn{border:0;background:none;color:#9de8e9;font-size:10px;font-weight:800;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(115,224,229,.5)}
+#auth .submit,#auth #submitBtn{
+ display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:53px;margin-top:8px;
+ border:1px solid rgba(226,255,255,.78);border-radius:12px;
+ background:linear-gradient(105deg,#e5ffff 0%,#a1f0ef 43%,#4bcbd6 100%);
+ color:#052632;font-size:13px;font-weight:900;letter-spacing:.1px;
+ box-shadow:inset 0 1px #fff,0 10px 28px rgba(29,190,204,.23);transition:transform .18s,filter .18s,box-shadow .18s;
+}
+#auth .submit:hover,#auth #submitBtn:hover{filter:brightness(1.06);box-shadow:inset 0 1px #fff,0 13px 34px rgba(29,190,204,.32);transform:translateY(-1px)}
+#auth .submit:active,#auth #submitBtn:active{transform:translateY(1px)}
+#auth .message{margin-top:10px;font-size:11px;line-height:1.8}
+#auth .fineprint{margin-top:21px;padding-top:15px;border-top:1px solid rgba(145,216,220,.12);color:#8eafb8;text-align:center;font-size:9px;line-height:2}
+#auth .auth-support-note{margin-top:12px;padding:11px 9px;border:1px solid rgba(112,211,219,.13);border-radius:10px;background:rgba(53,172,184,.055);color:#a7c7ce;font-size:10px;line-height:2}
+#auth .support-link{display:inline-block;margin:0 2px;color:#f0d48e;font-weight:900;text-decoration:none;border-bottom:1px solid rgba(240,212,142,.75);text-underline-offset:4px}
+#auth .crest-picker{padding:13px;margin:0 0 17px;border:1px solid rgba(116,214,222,.2);border-radius:15px;background:linear-gradient(130deg,rgba(68,192,201,.09),rgba(1,13,23,.5))}
+#auth .crest-selected{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid rgba(148,222,225,.16);border-radius:12px;background:rgba(0,12,20,.55)}
+#auth #emblemPreview{display:grid;place-items:center;flex:none;width:62px;height:67px;border:1px solid rgba(225,204,143,.3);border-radius:11px;background:radial-gradient(circle,rgba(217,190,119,.14),transparent 72%)}
+#auth #emblemPreview svg{width:53px;height:59px;filter:drop-shadow(0 5px 9px #0009)}
+#auth .crest-selected-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+#auth .crest-selected-copy strong{color:#f3e5bb;font-size:11px}
+#auth .crest-selected-copy small{color:#89b7c0;font-size:9px}
+#auth .badge-tools{display:grid;grid-template-columns:1fr 125px;gap:7px;margin:11px 0}
+#auth .badge-tools input,#auth .badge-tools select{width:100%;min-width:0;min-height:42px;padding:0 10px;border:1px solid rgba(121,214,222,.2);border-radius:10px;background:#071c29;color:#e7f8fa;font-size:10px}
+#auth .badgegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:300px;padding:7px;border:1px solid rgba(112,220,231,.14);border-radius:12px;background:rgba(0,9,16,.43);scrollbar-width:thin;scrollbar-color:#3abac5 #071b29}
+#auth .badgecard{min-height:100px;padding:8px 4px;border:1px solid rgba(138,208,216,.15);border-radius:11px;background:linear-gradient(145deg,rgba(30,77,91,.58),rgba(3,20,32,.94));color:#d8edef;font-size:9px;box-shadow:inset 0 1px #ffffff0c;transition:.18s}
+#auth .badgecard svg{width:55px;height:61px;filter:drop-shadow(0 5px 7px #0009)}
+#auth .badgecard.selected{border:1px solid #e6cc87;background:linear-gradient(145deg,rgba(197,167,94,.2),rgba(5,37,49,.96));box-shadow:0 0 0 2px rgba(230,204,135,.12),0 0 18px rgba(69,210,219,.18)}
+#auth #emailVerify{border:1px solid rgba(119,221,225,.24)!important;border-radius:14px!important;background:linear-gradient(145deg,rgba(37,131,142,.13),rgba(0,12,21,.64))!important}
+#auth #emailVerify input{background:#061a27!important;border-color:rgba(124,218,224,.3)!important}
+@media(min-width:760px){
+ #auth .authcard{width:min(100%,560px);padding:36px 42px}
+ #auth .badgegrid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:340px}
+}
+@media(max-width:420px){
+ #auth{padding:10px 8px 22px}
+ #auth .authcard{padding:22px 16px;border-radius:19px}
+ #auth .authsub{margin-bottom:20px}
+ #auth .badge-tools{grid-template-columns:1fr}
+ #auth .badgegrid{gap:6px;max-height:270px}
+ #auth .badgecard{min-height:92px}
+ #auth .badgecard svg{width:49px;height:55px}
+}
+
 </style>
 </head>
 <body>
