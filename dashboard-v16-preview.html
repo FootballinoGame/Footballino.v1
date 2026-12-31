@@ -381,6 +381,142 @@
  #profile .profile-section,#profile .profile-top,#profile .profile-union{border-radius:13px!important}
 }
 
+
+/* FOOTBALLINO NEXT-GEN VISUAL SYSTEM */
+#profile.profile-wrap{
+ display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;
+ padding:14px 10px 20px;border:1px solid #a8bdd22b;border-radius:26px;
+ background:
+  radial-gradient(ellipse at 8% 4%,#e3233b35 0,transparent 32%),
+  radial-gradient(ellipse at 92% 15%,#e6ad4730 0,transparent 28%),
+  radial-gradient(ellipse at 50% 100%,#143d6340 0,transparent 55%),
+  linear-gradient(160deg,#050912 0%,#0b1422 48%,#050811 100%);
+ box-shadow:0 24px 70px #0009,inset 0 1px #ffffff12;
+}
+#profile.profile-wrap:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.32;
+ background:
+  repeating-linear-gradient(0deg,transparent 0 39px,#b8d4ef09 40px),
+  repeating-linear-gradient(90deg,transparent 0 39px,#b8d4ef08 40px),
+  radial-gradient(ellipse at 50% -10%,#f5f8ff22,transparent 55%);
+ mask-image:linear-gradient(#000,transparent 85%);
+}
+#profile.profile-wrap:after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;
+ background:linear-gradient(115deg,transparent 0 42%,#ed26300b 50%,transparent 58%);
+}
+#profile>.profile-top{grid-column:1/-1;min-height:180px;padding:18px!important;
+ border:1px solid #d5b46c77!important;border-radius:22px!important;
+ background:
+  radial-gradient(ellipse at 15% 50%,#9d1e35a8,transparent 45%),
+  linear-gradient(110deg,#111a29f5,#080d17f5 65%,#20120ff2)!important;
+ box-shadow:inset 0 1px #fff3,0 18px 36px #0009,0 0 32px #b88b3822!important;
+}
+#profile>.profile-top:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.65;
+ background:linear-gradient(105deg,transparent 0 48%,#ffffff0b 49%,transparent 50% 100%),
+ repeating-linear-gradient(135deg,transparent 0 13px,#ffffff06 14px 15px);
+}
+#profile .profile-crest{width:104px;height:112px;display:grid;place-items:center;
+ border-radius:24px;position:relative;isolation:isolate;
+ background:radial-gradient(circle,#e5b94b2b,#971b3022 55%,transparent 72%);
+ filter:drop-shadow(0 0 18px #e6b54b77) drop-shadow(0 12px 16px #000b);
+}
+#profile .profile-identity{gap:16px}
+#profile .profile-name{font-size:clamp(22px,4vw,31px);font-weight:900;letter-spacing:-.6px;color:#fff;
+ text-shadow:0 3px 22px #fff4}
+#profile .profile-meta{font-size:11px;color:#b8c6d9;letter-spacing:.4px}
+#profile .profile-social{gap:8px;margin-top:13px}
+#profile .profile-social>div{min-width:104px;padding:9px 12px!important;border-radius:12px!important;
+ background:linear-gradient(145deg,#ffffff15,#070b14d9)!important;border:1px solid #ffffff24!important;
+ box-shadow:inset 0 1px #fff2,0 8px 18px #0006}
+#profile .profile-social b{font-size:18px;color:#f5d17d}
+#profile .profile-side{gap:8px;min-width:190px}
+#profile .profile-score{padding:12px 9px!important;border-radius:15px!important;
+ border:1px solid #e7bd6a88!important;
+ background:linear-gradient(145deg,#49351cdd,#15131af5 60%,#090d17)!important;
+ box-shadow:inset 0 1px #fff3,0 8px 20px #0007,0 0 20px #d69f3722!important}
+#profile .profile-score b{font-size:25px;color:#ffdc8b}
+#profile>.profile-union{grid-column:1/-1;padding:12px 16px!important;border-radius:16px!important;
+ background:linear-gradient(100deg,#12263a,#101827 60%,#21151a)!important;
+ border:1px solid #5b9db455!important;box-shadow:inset 0 1px #fff2,0 9px 24px #0007!important}
+#profile .profile-union-icon{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#e4b94d,#8f5b1b)!important;color:#170f07}
+#profile>.profile-section{min-width:0;padding:14px!important;border-radius:19px!important;
+ border:1px solid #a9bdd32e!important;
+ background:linear-gradient(145deg,#172235ed,#0a111df5 72%,#090d15)!important;
+ box-shadow:inset 0 1px #ffffff12,0 14px 28px #0008!important;backdrop-filter:blur(18px)}
+#profile>.profile-section:nth-of-type(3){grid-column:span 7}
+#profile>.profile-section:nth-of-type(4){grid-column:1/-1}
+#profile>.profile-section:nth-of-type(5){grid-column:span 5}
+#profile>.profile-section:nth-of-type(6){grid-column:span 7}
+#profile>.profile-section:nth-of-type(7){grid-column:1/-1}
+#profile .profile-section-title{font-size:14px;font-weight:900;color:#f8e5b6;margin-bottom:12px;
+ display:flex;align-items:center;justify-content:space-between;gap:8px}
+#profile .profile-section-title span{color:#f8e5b6}
+#profile .profile-honors{gap:8px}
+#profile .profile-honor{min-height:92px;padding:11px 5px!important;border-radius:14px!important;
+ border:1px solid #d5ae5c44!important;
+ background:linear-gradient(145deg,#392b1b88,#111a29 60%,#0b1019)!important;
+ box-shadow:inset 0 1px #fff2,0 8px 18px #0007!important}
+#profile .profile-honor i{font-size:25px;filter:drop-shadow(0 4px 8px #e5b94d77)}
+#profile .profile-honor b{font-size:20px;color:#f5d17d}
+#profile .profile-stats{gap:7px}
+#profile .profile-stat{padding:13px 6px!important;border-radius:13px!important;
+ border:1px solid #8caac42c!important;background:linear-gradient(145deg,#1a2a40,#0a111d)!important;
+ box-shadow:inset 0 1px #fff2,0 7px 16px #0006!important}
+#profile .profile-stat b{font-size:22px;color:#fff}
+#profile .profile-stat small{font-size:10px;color:#aebed0}
+#profile .profile-record{padding:12px 5px!important;border-radius:13px!important;
+ border:1px solid #e3b9583c!important;background:linear-gradient(145deg,#35261988,#101827)!important}
+#profile .profile-record i{font-size:24px}
+#profile .profile-record b{font-size:18px;color:#f5d17d}
+#profile .profile-kit{border-radius:15px!important;border:1px solid #a6bdd044!important;
+ background:radial-gradient(ellipse at 50% 30%,#ffffff16,transparent 65%),linear-gradient(145deg,#1c2c42,#080e18)!important}
+#profile .profile-kit svg{height:116px;filter:drop-shadow(0 12px 12px #0009)}
+#profile .profile-kit b{font-size:12px;color:#e9d7ad}
+#profile .profile-about{font-size:12px;line-height:2.1}
+#profile .profile-link{padding:9px 13px!important;border-radius:10px!important;font-size:10px;
+ background:linear-gradient(110deg,#f9df9b,#c48b35)!important;color:#201507!important;
+ border:1px solid #ffe8b1!important;box-shadow:0 5px 16px #c48b3544!important}
+#profile .profile-history-row{border-radius:12px!important;border:1px solid #ffffff1d!important;
+ background:linear-gradient(100deg,#1c2a3e,#0b111c)!important}
+@media(max-width:600px){
+ #profile.profile-wrap{gap:9px;padding:9px 7px 15px;border-radius:19px}
+ #profile>.profile-top{min-height:0;padding:12px!important;border-radius:16px!important}
+ #profile .profile-crest{width:67px;height:74px}
+ #profile .profile-identity{gap:9px}
+ #profile .profile-name{font-size:19px}
+ #profile .profile-social>div{min-width:0;padding:6px 8px!important}
+ #profile .profile-social b{font-size:15px}
+ #profile .profile-side{min-width:85px;grid-template-columns:1fr}
+ #profile .profile-score{padding:7px 5px!important}
+ #profile .profile-score b{font-size:18px}
+ #profile>.profile-section:nth-of-type(3),
+ #profile>.profile-section:nth-of-type(5),
+ #profile>.profile-section:nth-of-type(6){grid-column:1/-1}
+ #profile>.profile-section{padding:11px!important;border-radius:15px!important}
+ #profile .profile-section-title{font-size:12px}
+ #profile .profile-honor{min-height:78px;padding:8px 3px!important}
+ #profile .profile-honor i{font-size:21px}
+ #profile .profile-honor b{font-size:17px}
+ #profile .profile-honor small{font-size:8px}
+ #profile .profile-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #profile .profile-stat{padding:9px 2px!important}
+ #profile .profile-stat b{font-size:17px}
+ #profile .profile-stat small{font-size:8px}
+ #profile .profile-record{padding:9px 3px!important}
+ #profile .profile-record i{font-size:20px}
+ #profile .profile-record b{font-size:15px}
+ #profile .profile-record small{font-size:8px}
+ #profile .profile-kit svg{height:92px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #profile>.profile-top,#profile>.profile-union,#profile>.profile-section{animation:footballinoEntrance .5s cubic-bezier(.2,.8,.2,1) both}
+ #profile>.profile-section:nth-of-type(3){animation-delay:.04s}
+ #profile>.profile-section:nth-of-type(4){animation-delay:.08s}
+ #profile>.profile-section:nth-of-type(5){animation-delay:.12s}
+ @keyframes footballinoEntrance{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+}
+
 </style></head><body>
 <div id="loading"><div class="loadbg"></div><div class="beams"></div><div class="loadbox"><div class="ball">⚽</div><div class="brand">FOOTBALLINO</div><div class="brandtag">FOOTBALL MANAGEMENT</div><p id="loadtext" style="font-size:12px;color:#d9edf0;margin:20px 0 0">ورود به دنیای فوتبالینو...</p><div class="loadline"><div class="loadfill" id="loadfill"></div></div><div class="loadmeta"><span id="loadstage">آماده‌سازی استادیوم</span><b id="loadpct">۰٪</b></div><div class="loadsteps"><span>استادیوم</span><span>مدیریت باشگاه</span><span>شروع رقابت</span></div></div></div>
 <div id="auth"><div class="authcard"><div class="authbrand">FOOTBALLINO</div><div class="authsub">BUILD YOUR LEGACY</div><h2 id="authtitle" style="font-size:19px;margin:0">به فوتبالینو خوش آمدی</h2><p class="muted" id="authdesc">وارد حساب خودت شو یا باشگاهت را بساز.</p><div class="tabs"><button class="active" id="loginTab" onclick="authMode('login')">ورود</button><button id="registerTab" onclick="authMode('register')">ساخت باشگاه</button></div>
