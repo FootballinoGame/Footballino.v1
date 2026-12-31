@@ -278,6 +278,45 @@ body{background:radial-gradient(ellipse at 50% -10%,#14516a 0,transparent 42%),l
 .badgecard.selected{border:2px solid #f1cf7c;box-shadow:0 0 16px #e9c16a66;background:linear-gradient(145deg,#f1cf7c20,#061522)}
 .badgecard:active{transform:scale(.96)}
 @media(max-width:760px){main{padding:14px;align-items:center}.auth{max-width:500px;border-radius:25px}.visual{padding:25px 23px 0}.form-side{padding:23px 21px 27px}.mini-brand b{font-size:clamp(27px,7vw,39px)}.badgegrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Exact V15 ZIP authentication composition */
+#auth{position:fixed;inset:0;z-index:80;display:none;overflow:auto;padding:20px 12px 34px;background:linear-gradient(#04111ddd,#04111df2),url('assets/stadium.svg') center/cover;direction:rtl}
+.authcard{width:min(100%,540px);margin:4vh auto 20px;padding:22px;border-radius:26px;background:linear-gradient(145deg,#0e2b3bef,#06131fee);border:1px solid #a6f5f044;box-shadow:0 25px 80px #000a,inset 0 1px #fff2;backdrop-filter:blur(18px)}
+.authbrand{text-align:center;color:#f2d38c;font-weight:900;letter-spacing:5px;font-size:clamp(26px,7vw,34px);text-shadow:0 2px #fff3,0 7px 22px #eac66c55}
+.authsub{text-align:center;color:#91b6c4;font-size:9px;letter-spacing:3px;margin:2px 0 20px}
+.form-head{text-align:right;margin:0 0 12px}.form-head .small{font-size:11px;color:#62e8ef;font-weight:700}.form-head h1{font-size:19px;margin:7px 0;color:#e8fbff;font-weight:900}.form-head p{font-size:11px;color:#91aebc;margin:0;line-height:1.9}
+#auth .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#020d17;border:1px solid #a6f5f522;border-radius:15px;margin:16px 0}
+#auth .tabs button{padding:12px 10px;border:0;border-radius:11px;background:transparent;color:#9db9c5;font-size:11px;font-weight:700;box-shadow:none}
+#auth .tabs button.active{background:linear-gradient(110deg,#d9ffff,#6bdde4);color:#06202b;font-weight:900;box-shadow:inset 0 1px #fff,0 5px 18px #32cbd644}
+#auth .field{margin:12px 0}#auth .field label{display:block;color:#c6e1e8;font-size:10px;margin-bottom:7px}
+#auth .field input{width:100%;min-height:47px;border:1px solid #9deef033;border-radius:13px;background:linear-gradient(110deg,#ffffff10,#03111c);padding:12px;color:#efffff;outline:none;font-size:13px}
+#auth .field input:focus{border-color:#69e4eb;box-shadow:0 0 0 3px #54dce51c}#auth .field input::placeholder{color:#718f99}
+#auth .input-wrap{display:flex;gap:7px}#auth .input-wrap input{flex:1;min-width:0}
+#auth .toggle-pass{border:1px solid #9deef033;border-radius:12px;background:linear-gradient(145deg,#ffffff18,#0b3044aa);color:#bafaff;padding:0 13px;font-size:11px}
+#auth .row-between{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#9bb9c3;font-size:11px;margin:7px 0 17px}
+#auth .check{display:flex;align-items:center;gap:6px}#auth .check input{accent-color:#62e8ef}
+#auth .text-btn{border:0;background:none;color:#62e8ef;font-size:11px;font-weight:700}
+#auth .submit{width:100%;min-height:49px;padding:12px;border:1px solid #9df9f8aa;border-radius:14px;background:linear-gradient(100deg,#d9ffff,#70e8ed 48%,#36bccc);color:#082331;font-weight:900;font-size:12px;box-shadow:inset 0 1px #fff,0 7px 20px #26d3e544;transition:.2s}
+#auth .submit:active{transform:scale(.985)}#auth .message{font-size:10px;color:#f2c66d;min-height:18px;margin-top:7px}
+#auth .fineprint{text-align:center;border-top:1px solid #a6f5f022;padding-top:13px;margin-top:17px;color:#789aa8;font-size:9px;line-height:2}
+#auth .auth-support-note{text-align:center;font-size:10px;color:#91aebc;margin-top:13px;padding:12px;border:1px solid #a6f5f022;border-radius:13px;background:linear-gradient(135deg,#d9ffff0d,#03111c88)}
+#auth .support-link{color:#7df0f0;font-weight:900;text-decoration:none;border-bottom:1px solid #7df0f088}
+#auth .crest-picker{padding:11px;border:1px solid #a6f5f033;border-radius:14px;background:linear-gradient(135deg,#d9ffff0c,#061522aa);margin:0 0 15px}
+#auth .crest-picker-label{display:block;color:#c6e1e8;font-size:10px;margin-bottom:9px}
+#auth .crest-selected{display:flex;align-items:center;gap:9px;padding:8px;border:1px solid #a6f5f033;border-radius:12px;background:#ffffff08}
+#auth #emblemPreview{width:58px;height:62px;display:grid;place-items:center;flex:none;background:transparent;border:0;box-shadow:none}
+#auth #emblemPreview svg{width:100%;height:100%;filter:drop-shadow(0 4px 7px #0009)}
+#auth .crest-selected-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+#auth .crest-selected-copy strong{font-size:10px;color:#f2d38c}#auth .crest-selected-copy small{font-size:9px;color:#91aebc}
+#auth .crest-selected .text-btn{border:1px solid #9deef033;border-radius:9px;padding:8px;background:#ffffff0c}
+#auth .badge-tools{display:flex;gap:7px;margin:10px 0}
+#auth .badge-tools input,#auth .badge-tools select{min-width:0;flex:1;width:50%;height:39px;background:#061925;color:#dffaff;border:1px solid #a6f5f033;border-radius:11px;padding:0 9px;font-size:10px}
+#auth .badgegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-height:230px;overflow:auto;padding:3px}
+#auth .badgecard{min-width:0;border:1px solid #9deef02a;border-radius:13px;background:linear-gradient(145deg,#ffffff12,#061522);padding:7px 3px;text-align:center;color:#d8f6f7;font-size:8px;line-height:1.5}
+#auth .badgecard svg{width:49px;height:57px;display:block;margin:auto auto 4px}
+#auth .badgecard.selected{border:2px solid #f1cf7c;box-shadow:0 0 16px #e9c16a66}
+@media(min-width:650px){#auth .badgegrid{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:420px){#auth{padding:14px 11px 26px}.authcard{margin:2vh auto 16px;padding:19px 17px;border-radius:23px}}
 </style>
 </head>
 <body>
@@ -293,14 +332,11 @@ body{background:radial-gradient(ellipse at 50% -10%,#14516a 0,transparent 42%),l
   <div class="load-error" id="loadError" role="alert" aria-live="assertive"><strong id="loadErrorTitle">بارگذاری ناموفق بود</strong><p id="loadErrorText"></p><button class="retry-btn" id="retryLoad" type="button">تلاش مجدد</button></div>
  </div>
 </section>
-<section class="auth" id="auth" aria-label="ورود به فوتبالینو">
- <aside class="visual">
-  <div class="mini-brand"><div class="brand-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M8 20l15 11 9-20 9 20 15-11-6 31H14L8 20Z" stroke="#c8f36a" stroke-width="3" stroke-linejoin="round"/><path d="M17 42h30" stroke="#c8f36a" stroke-width="3"/></svg></div><b>FOOTBALL<span>INO</span></b></div>
-  <div class="visual-copy"><div class="eyebrow">فرماندهی از کنار زمین</div><h2>باشگاهت را بساز.<br>تاریخت را رقم بزن.</h2><p>از اولین تصمیم مدیریتی تا ساختن یک باشگاه پرافتخار؛ مسیر فوتبالینو از همین‌جا شروع می‌شود.</p></div>
-  <div class="visual-foot"><span><i class="dot"></i> مدیریت باشگاه</span><span><i class="dot"></i> رقابت واقعی</span><span><i class="dot"></i> مسیر افتخار</span></div>
- </aside>
- <div class="form-side">
-  <div class="form-head"><div class="small">به زمین بازی خوش آمدی</div><h1 id="formTitle">ورود به حساب کاربری</h1><p id="formSubtitle">برای ادامه، اطلاعات حساب خود را وارد کن.</p></div>
+<section id="auth" aria-label="ورود به فوتبالینو">
+ <div class="authcard">
+  <div class="authbrand">FOOTBALLINO</div>
+  <div class="authsub">BUILD YOUR LEGACY</div>
+  <div class="form-head"><div class="small">به فوتبالینو خوش آمدی</div><h1 id="formTitle">ورود به حساب کاربری</h1><p id="formSubtitle">برای ادامه، اطلاعات حساب خود را وارد کن.</p></div>
   <div class="tabs"><button class="tab active" id="loginTab" type="button">ورود</button><button class="tab" id="registerTab" type="button">ساخت تیم</button></div>
   <form id="authForm" novalidate>
    <div class="field" id="teamNameField" style="display:none"><label for="teamName">نام باشگاه (فقط فارسی)</label><input id="teamName" type="text" autocomplete="organization" maxlength="32" placeholder="نام اختصاصی باشگاه"></div><div id="emblemArea" class="crest-picker" style="display:none;margin:0 0 15px"><label class="crest-picker-label">نشان اختصاصی باشگاه</label><div class="crest-selected"><span id="emblemPreview" aria-label="نشان انتخاب‌شده"></span><div class="crest-selected-copy"><strong id="crestSelectedName">اژدهای آذرخش · ۰۰۱</strong><small>نشان منتخب باشگاه تو</small></div><button type="button" id="openEmblems" class="text-btn">تغییر نشان</button></div><div class="badge-tools"><input id="badgeSearch" type="search" placeholder="جست‌وجوی نام یا شماره نشان"><select id="badgeCat"><option value="all">همه دسته‌ها</option><option value="beast">جانوران افسانه‌ای</option><option value="football">فوتبالی</option><option value="royal">سلطنتی</option><option value="nature">طبیعت</option><option value="cosmic">کیهانی</option></select></div><div id="emblemGrid" class="badgegrid" style="display:none"></div></div><div class="field"><label for="email">آدرس ایمیل</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></div>
@@ -401,13 +437,7 @@ const categories=['beast','football','royal','nature','cosmic'];
 const names=['اژدهای آذرخش','شاهین سپیده','گرگ سایه','شیر آتشین','ققنوس زرین','عقاب توفان','گوزن کهکشانی','نگهبان دروازه','توپ ستاره‌ای','تاج آهنین','نیزه آبی','پلنگ شب'];
 const colors=[['#d9b45c','#8a421e','#25130e'],['#7de4ee','#14516d','#071d31'],['#e8e2d0','#8d263e','#24101a'],['#86c89c','#16563f','#08271e'],['#bd9cff','#483078','#160e2b'],['#f28a58','#852b22','#250c14']];
 let selectedEmblem=0;
-function crestSVG(i){
- const c=colors[i%colors.length],shape=i%5;
- const outer=shape===0?'M50 4 L88 17 L84 62 Q79 84 50 98 Q21 84 16 62 L12 17Z':shape===1?'M50 3 Q90 4 91 42 Q90 78 50 97 Q10 78 9 42 Q10 4 50 3Z':shape===2?'M50 4 L91 30 L78 83 L50 97 L22 83 L9 30Z':shape===3?'M50 4 L88 22 L78 70 L50 96 L22 70 L12 22Z':'M50 4 C90 5 95 25 85 61 L50 97 L15 61 C5 25 10 5 50 4Z';
- const sym=['♞','🦅','🐺','🦁','🔥','⚡','🦌','🛡️','⚽','♛','⚔','🐆'][i%12];
- return '<svg viewBox="0 0 100 105" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+badgeName(i)+'"><defs><linearGradient id="crestMetal'+i+'" x2="1" y2="1"><stop stop-color="'+c[0]+'"/><stop offset=".48" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></linearGradient><linearGradient id="crestInner'+i+'" x2="0" y2="1"><stop stop-color="#102b3b"/><stop offset="1" stop-color="#06121e"/></linearGradient><filter id="crestGlow'+i+'"><feGaussianBlur stdDeviation="2.2"/></filter></defs><path d="'+outer+'" fill="#000" opacity=".65" transform="translate(0 3)"/><path d="'+outer+'" fill="url(#crestMetal'+i+')" stroke="'+c[0]+'" stroke-width="4"/><path d="'+outer+'" fill="url(#crestInner'+i+')" stroke="#fff8" stroke-width="1.2" transform="translate(0 0) scale(.86) translate(8 8)"/><path d="M50 14 L80 29 L74 62 L50 85 L26 62 L20 29Z" fill="'+c[2]+'" stroke="'+c[0]+'" stroke-width="1.5"/><path d="M25 23L50 14 75 23" fill="none" stroke="#fff9" stroke-width="1.4"/><text x="50" y="61" text-anchor="middle" font-size="'+(i%3===0?37:33)+'" fill="'+c[0]+'" stroke="#fff6" stroke-width=".7" paint-order="stroke">'+sym+'</text><path d="M25 75 Q50 87 75 75" fill="none" stroke="'+c[0]+'" stroke-width="2"/><circle cx="50" cy="12" r="3" fill="#fff8"/></svg>';
-}
-function badgeName(i){return names[i%names.length]+' · '+String(i+1).padStart(3,'0')}
+function crestSVG(i){let c=colors[i%colors.length],shape=i%5;let outer=shape===0?'M50 4 L88 17 L84 62 Q79 84 50 98 Q21 84 16 62 L12 17Z':shape===1?'M50 3 Q90 4 91 42 Q90 78 50 97 Q10 78 9 42 Q10 4 50 3Z':shape===2?'M50 4 L91 30 L78 83 L50 97 L22 83 L9 30Z':shape===3?'M50 4 L88 22 L78 70 L50 96 L22 70 L12 22Z':'M50 4 C90 5 95 25 85 61 L50 97 L15 61 C5 25 10 5 50 4Z';let sym=['♞','🦅','🐺','🦁','🔥','⚡','🦌','🛡️','⚽','♛','⚔','🐆'][i%12];return `<svg viewBox="0 0 100 105" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="a${i}" x2="1" y2="1"><stop stop-color="${c[0]}"/><stop offset=".48" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient><filter id="s${i}"><feGaussianBlur stdDeviation="2"/></filter></defs><path d="${outer}" fill="#000" opacity=".6" transform="translate(0 3)"/><path d="${outer}" fill="url(#a${i})" stroke="${c[0]}" stroke-width="4"/><path d="${outer}" fill="none" stroke="#fff9" stroke-width="1.5" transform="translate(0 0) scale(.86) translate(8 8)"/><path d="M50 14 L80 29 L74 62 L50 85 L26 62 L20 29Z" fill="${c[2]}" stroke="${c[0]}" stroke-width="1.5"/><text x="50" y="61" text-anchor="middle" font-size="${i%3===0?37:33}" fill="${c[0]}" stroke="#fff6" stroke-width=".7">${sym}</text><path d="M25 75 Q50 87 75 75" fill="none" stroke="${c[0]}" stroke-width="2"/><circle cx="50" cy="12" r="3" fill="#fff5"/></svg>`}function badgeName(i){return names[i%names.length]+' · '+String(i+1).padStart(3,'0')}
 function badgeCat(i){return categories[i%5]}
 function renderSelectedCrest(i){emblemPreview.innerHTML=crestSVG(i);document.getElementById('crestSelectedName').textContent=badgeName(i)}
 function renderCrests(){
