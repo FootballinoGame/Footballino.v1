@@ -821,13 +821,13 @@ function messengerShow(view){$('messengerListView').classList.toggle('hidden',vi
 async function messengerInit(){
  if(!sb)return;
  const {data:{user},error}=await sb.auth.getUser();if(error)throw error;if(!user)return;
- messengerUserId=user.id;messengerIsAdmin=user.app_metadata?.role==='admin'||user.app_metadata?.is_admin===true;
+ messengerUserId=user.id;messengerIsAdmin=user.email?.toLowerCase()==='alireza84kurd@gmail.com'&&user.app_metadata?.role==='admin'&&user.app_metadata?.is_admin===true;
  const notifyBtn=$('messengerNotifyBtn');if(notifyBtn)notifyBtn.textContent=('Notification' in window&&Notification.permission==='granted')?'🔔 اعلان‌ها روشن':'🔔 فعال‌سازی اعلان گوشی';
  const adminBox=$('messengerAdminBroadcast');if(adminBox)adminBox.classList.toggle('hidden',!messengerIsAdmin);
  const channelAdmin=$('messengerChannelAdminComposer');if(channelAdmin)channelAdmin.classList.add('hidden');
  const {data:sys,error:sysErr}=await sb.from('messenger_conversations').select('id').eq('kind','system').eq('participant_a',user.id).maybeSingle();
  if(sysErr)throw sysErr;
- if(!sys){const made=await sb.from('messenger_conversations').insert({kind:'system',participant_a:user.id,title:'Footballino'}).select('id').single();if(made.error)throw made.error;await sb.from('messenger_messages').insert({conversation_id:made.data.id,sender_id:null,body:'به فوتبالینو خوش آمدی! ⚽ از اینجا پیام‌های سیستمی، اطلاعیه‌های مدیریت و خبرهای مهم را دریافت می‌کنی.'})}
+ if(!sys){const made=await sb.from('messenger_conversations').insert({kind:'system',participant_a:user.id,title:'Footballino'}).select('id').single();if(made.error)throw made.error;}
  // The official channel is one shared conversation owned by the support account.
  // It is visible to every authenticated club manager through RLS; never create per-user copies.
  const {data:off,error:offErr}=await sb.from('messenger_conversations').select('id').eq('kind','official').limit(1).maybeSingle();
@@ -885,7 +885,7 @@ async function messengerLoadList(){
  messengerClubCache=clubs;
  messengerRows=rows.map(r=>{const peer=r.participant_a===messengerUserId?r.participant_b:r.participant_a;const club=clubs.find(c=>c.owner_id===peer);return {...r,displayTitle:r.kind==='system'?'Footballino':r.kind==='official'?'کانال رسمی Footballino':club?.name||'مدیر باشگاه',avatar:r.kind==='system'?'⚙️':r.kind==='official'?'📣':club?.emblem||'⚽',last:latest.get(r.id),unread:unread.get(r.id)||0}}).sort((a,b)=>new Date(b.last?.created_at||b.last_message_at)-new Date(a.last?.created_at||a.last_message_at));
  messengerRenderList();
- if(messengerActiveId&&$('messengerChatView')&&!$('messengerChatView').classList.contains('hidden'))await messengerOpen(messengerActiveId,false);
+ if(messengerActiveId&&messengerRows.some(r=>r.id===messengerActiveId)&&$('messengerChatView')&&!$('messengerChatView').classList.contains('hidden'))await messengerOpen(messengerActiveId,false);
 }
 function messengerRenderList(){
  const box=$('messengerList');if(!box)return;
