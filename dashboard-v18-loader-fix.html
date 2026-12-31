@@ -794,7 +794,7 @@ function toast(m){let t=$('toast');t.textContent=m;t.classList.add('show');clear
 function showGame(){ $('auth').style.display='none';$('game').style.display='block';$('bottom').style.display='grid';openPage('dashboard');loadSettingsAccountEmail();}
 function openPage(id){
  if(id==='club') id='dashboard';
- if(id==='messages')setTimeout(()=>messengerInit().catch(e=>{console.error('messenger init',e);toast('بارگذاری پیام‌رسان ناموفق بود.')}),0);
+ if(id==='messages')setTimeout(()=>messengerInit().catch(e=>{console.error('messenger init failed',e);const box=$('messengerList');const count=$('messengerCount');if(count)count.textContent='خطا در اتصال';if(box)box.innerHTML='<div class="messenger-empty">اتصال به پیام‌رسان ناموفق بود.<br><small>'+messengerEscape(e?.message||e||'خطای نامشخص')+'</small><br><button class="messenger-new" style="margin-top:10px" onclick="messengerInit().catch(x=>toast(messengerEscape(x?.message||x)))">تلاش دوباره</button></div>';toast('خطای پیام‌رسان: '+(e?.message||'خطای نامشخص'))}),0);
  const target=$(id);
  if(!target||!target.classList.contains('page')){console.warn('صفحه پیدا نشد:',id);toast('این بخش هنوز آماده نیست.');return}
  document.querySelectorAll('#game>.page').forEach(p=>{
@@ -819,8 +819,8 @@ function messengerEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&a
 function messengerTime(v){if(!v)return '';return new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit'}).format(new Date(v))}
 function messengerShow(view){$('messengerListView').classList.toggle('hidden',view!=='list');$('messengerChatView').classList.toggle('hidden',view!=='chat');$('messengerNewView').classList.toggle('hidden',view!=='new')}
 async function messengerInit(){
- if(!sb)return;
- const {data:{user},error}=await sb.auth.getUser();if(error)throw error;if(!user)return;
+ if(!sb)throw new Error('اتصال Supabase آماده نیست');
+ const {data:{user},error}=await sb.auth.getUser();if(error)throw error;if(!user)throw new Error('نشست کاربری پیدا نشد؛ دوباره وارد حساب شو');
  messengerUserId=user.id;messengerIsAdmin=user.email?.toLowerCase()==='alireza84kurd@gmail.com'&&user.app_metadata?.role==='admin'&&user.app_metadata?.is_admin===true;
  const notifyBtn=$('messengerNotifyBtn');if(notifyBtn)notifyBtn.textContent=('Notification' in window&&Notification.permission==='granted')?'🔔 اعلان‌ها روشن':'🔔 فعال‌سازی اعلان گوشی';
  const {data:sys,error:sysErr}=await sb.from('messenger_conversations').select('id').eq('kind','system').eq('participant_a',user.id).maybeSingle();
@@ -856,7 +856,7 @@ async function messengerPublishChannelPost(){
  input.value='';$('messengerChannelPostMedia').value='';$('messengerChannelPostPin').checked=false;toast('پست در کانال رسمی منتشر شد.');await messengerLoadList();if(messengerActiveId)await messengerOpen(messengerActiveId,false);
 }
 async function messengerLoadList(){
- if(!messengerUserId)return;
+ if(!messengerUserId)throw new Error('شناسه کاربر برای دریافت گفتگوها موجود نیست');
  const q=await sb.from('messenger_conversations').select('id,kind,participant_a,participant_b,title,last_message_at').order('last_message_at',{ascending:false});
  if(q.error)throw q.error;
  const rows=q.data||[];
