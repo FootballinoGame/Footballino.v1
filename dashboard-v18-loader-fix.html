@@ -836,7 +836,7 @@ async function messengerInit(){
 async function messengerEnableNotifications(){
  if(!('Notification' in window)){toast('این مرورگر اعلان گوشی را پشتیبانی نمی‌کند.');return}
  if(!window.isSecureContext){toast('برای اعلان گوشی باید بازی با HTTPS باز شود.');return}
- try{const p=await Notification.requestPermission();const b=$('messengerNotifyBtn');if(b)b.textContent=p==='granted'?'🔔 اعلان‌ها روشن':'🔔 فعال‌سازی اعلان گوشی';toast(p==='granted'?'اعلان‌های فوتبالینو فعال شد.':'اجازه اعلان داده نشد.')}
+ try{const p=await Notification.requestPermission();if(p==='granted'&&'serviceWorker' in navigator){try{await navigator.serviceWorker.register('./sw.js',{scope:'./'})}catch(swErr){console.warn('service worker',swErr)}}const b=$('messengerNotifyBtn');if(b)b.textContent=p==='granted'?'🔔 اعلان‌ها روشن':'🔔 فعال‌سازی اعلان گوشی';toast(p==='granted'?'اعلان‌ها فعال شد؛ اعلان در زمان بسته بودن بازی پس از راه‌اندازی Push فعال می‌شود.':'اجازه اعلان داده نشد.')}
  catch(e){toast('فعال‌سازی اعلان ممکن نشد.')}
 }
 async function messengerHandleIncoming(m){
@@ -848,7 +848,7 @@ async function messengerHandleIncoming(m){
  const peer=m.sender_id;let name='مدیر باشگاه';
  const club=await sb.from('clubs').select('name').eq('owner_id',peer).maybeSingle();if(!club.error&&club.data?.name)name=club.data.name;
  if('Notification' in window&&Notification.permission==='granted'){
-  try{const n=new Notification(name+' به تو پیام داد',{body:String(m.body||'').slice(0,120),tag:'footballino-'+m.id,icon:'https://footballinogame.github.io/Footballino.v1/icon-192.png'});n.onclick=()=>{window.focus();openPage('messages');messengerOpen(m.conversation_id,true);n.close()}}catch(e){console.warn('notification display',e)}
+  try{const opts={body:String(m.body||'').slice(0,120),tag:'footballino-'+m.id,icon:'./icon-192.png',data:{conversationId:m.conversation_id}};if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.ready;await reg.showNotification(name+' به تو پیام داد',opts)}else{const n=new Notification(name+' به تو پیام داد',opts);n.onclick=()=>{window.focus();openPage('messages');messengerOpen(m.conversation_id,true);n.close()}}}catch(e){console.warn('notification display',e)}
  }else if(document.visibilityState==='visible'){toast(name+' به تو پیام داد')}
 }
 async function messengerAdminBroadcast(){
@@ -918,7 +918,7 @@ async function messengerSearchClubs(){
 async function messengerStartDirect(peerId){
  if(!messengerUserId||peerId===messengerUserId)return;
  const a=messengerUserId<peerId?messengerUserId:peerId,b=messengerUserId<peerId?peerId:messengerUserId;
- const existing=await sb.from('messenger_conversations').select('id').eq('kind','direct').eq('participant_a',a).eq('participant_b',b).maybeSingle();
+ const existing=await sb.from('messenger_conversations').select('id').eq('kind','direct').or('and(participant_a.eq.'+a+',participant_b.eq.'+b+'),and(participant_a.eq.'+b+',participant_b.eq.'+a+')').maybeSingle();
  if(existing.error){toast('ایجاد گفتگو ناموفق بود.');return}
  let id=existing.data?.id;
  if(!id){const made=await sb.from('messenger_conversations').insert({kind:'direct',participant_a:messengerUserId,participant_b:peerId}).select('id').single();if(made.error){const retry=await sb.from('messenger_conversations').select('id').eq('kind','direct').or('and(participant_a.eq.'+a+',participant_b.eq.'+b+'),and(participant_a.eq.'+b+',participant_b.eq.'+a+')').maybeSingle();if(retry.error||!retry.data){toast('شروع گفتگو انجام نشد.');return}id=retry.data.id}else id=made.data.id}
