@@ -918,10 +918,11 @@ async function fetchChecked(url,options={}){
 async function verifySystem(onStage){
  if(!navigator.onLine)throw 'offline';
  await onStage(20,'اتصال اینترنت برقرار شد');
- const response=await fetchChecked(location.href);
- const source=await response.text();
- if(!source.includes('FOOTBALL')||!source.includes('id="auth"'))throw new Error('System shell check failed');
- await onStage(60,'فایل اصلی برنامه دریافت و بررسی شد');
+ // The HTML shell is already executing; do not refetch the current page.
+ // Some mobile browsers / GitHub Pages edge caches can reject a second fetch
+ // of the same document even when the page itself has loaded successfully.
+ if(!document.getElementById('auth')||!document.getElementById('submitBtn'))throw new Error('Authentication shell is incomplete');
+ await onStage(60,'ساختار ورود و مدیریت باشگاه بررسی شد');
  const assetUrl=new URL('./assets/tunnel.svg',document.baseURI);
  const assetResponse=await fetchChecked(assetUrl.href);
  const svg=await assetResponse.text();
