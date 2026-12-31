@@ -882,6 +882,32 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
  #auth .badgegrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
 </style>
+
+<style id="footballino-emblem-redesign">
+/* Club emblem selector — redesigned as a focused gallery */
+#auth .crest-picker{padding:12px!important;border:1px solid rgba(115,224,233,.24)!important;border-radius:17px!important;background:linear-gradient(145deg,rgba(15,48,63,.94),rgba(4,20,31,.98))!important}
+#auth .crest-selected{display:flex!important;align-items:center!important;gap:12px!important;padding:10px 12px!important;border:1px solid rgba(133,222,230,.18)!important;border-radius:13px!important;background:rgba(1,13,22,.45)!important}
+#auth #emblemPreview{width:58px!important;height:64px!important;flex:0 0 58px!important;border:1px solid rgba(241,213,139,.28)!important;border-radius:12px!important;background:radial-gradient(circle,rgba(241,213,139,.14),rgba(4,19,29,.2) 72%)!important}
+#auth #emblemPreview svg{width:49px!important;height:54px!important}
+#auth .crest-selected-copy{flex:1;min-width:0}
+#auth .crest-selected-copy strong{display:block;color:#f3d996;font-size:12px}
+#auth .crest-selected-copy small{display:block;color:#91b7c1;font-size:9px;margin-top:4px}
+#auth #openEmblems{white-space:nowrap!important;padding:9px 12px!important;border:1px solid rgba(130,226,233,.3)!important;border-radius:10px!important;background:linear-gradient(145deg,#1d6470,#12404e)!important;color:#eaffff!important;font-size:10px!important}
+#auth .badge-tools{display:grid!important;grid-template-columns:minmax(0,1fr) 135px!important;gap:8px!important;margin:10px 0!important}
+#auth .badge-tools input,#auth .badge-tools select{height:40px!important;min-width:0!important;border-radius:10px!important;background:#061b29!important;border:1px solid rgba(132,222,231,.24)!important;color:#e8fbff!important;font-size:11px!important}
+#auth .badgegrid[style*="display: grid"],#auth .badgegrid[style*="display:grid"]{position:fixed!important;z-index:10001!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;width:min(560px,calc(100vw - 26px))!important;max-height:min(76vh,650px)!important;overflow-y:auto!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;padding:14px!important;border:1px solid rgba(120,226,235,.42)!important;border-radius:19px!important;background:linear-gradient(155deg,#123747 0%,#071c2a 52%,#04121d 100%)!important;box-shadow:0 25px 90px rgba(0,0,0,.8),0 0 0 100vmax rgba(0,7,13,.78),inset 0 1px rgba(255,255,255,.1)!important;scrollbar-color:#3bbbc6 #071b29!important}
+#auth .badgecard{min-height:112px!important;padding:9px 5px 7px!important;gap:5px!important;border:1px solid rgba(151,218,225,.2)!important;border-radius:13px!important;background:linear-gradient(145deg,rgba(35,82,98,.72),rgba(4,23,36,.96))!important;color:#d9f1f3!important;font-size:9px!important;line-height:1.5!important}
+#auth .badgecard svg{width:57px!important;height:62px!important;filter:drop-shadow(0 4px 7px #000b)!important}
+#auth .badgecard.selected{border:2px solid #f1d58b!important;background:linear-gradient(145deg,rgba(241,213,139,.22),rgba(5,28,41,.98))!important;box-shadow:0 0 0 2px rgba(241,213,139,.16),0 0 20px rgba(241,213,139,.24)!important}
+#auth .badgecard.selected:after{content:"✓";position:absolute;top:6px;left:6px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#f1d58b;color:#142632;font-size:11px;font-weight:900}
+#auth .badgecard.hidden{display:none!important}
+@media(max-width:430px){
+ #auth .badge-tools{grid-template-columns:minmax(0,1fr) 112px!important}
+ #auth .badgegrid[style*="display: grid"],#auth .badgegrid[style*="display:grid"]{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:calc(100vw - 22px)!important;max-height:72vh!important;gap:7px!important;padding:10px!important}
+ #auth .badgecard{min-height:104px!important}
+ #auth .badgecard svg{width:53px!important;height:58px!important}
+}
+</style>
 </head>
 <body>
 <div class="scene" aria-hidden="true"><div class="beam left"></div><div class="beam right"></div><div class="stands"></div><div class="pitch"></div><div class="noise"></div></div>
@@ -1043,7 +1069,7 @@ function crestSVG(i){
  const id='crest'+i;
  return '<svg viewBox="0 0 100 108" role="img" aria-label="نشان باشگاه" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c[0]+'"/><stop offset=".48" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></linearGradient><linearGradient id="'+id+'m" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><filter id="'+id+'s" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><path d="'+outer+'" transform="translate(0 4)" fill="#000" opacity=".65" filter="url(#'+id+'s)"/><path d="'+outer+'" fill="url(#'+id+'g)" stroke="'+c[0]+'" stroke-width="3.5"/><path d="'+outer+'" transform="translate(0 0) scale(.88) translate(6.8 7.3)" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="1.7"/><path d="M50 15 78 29 73 62 50 86 27 62 22 29Z" fill="'+c[2]+'" stroke="'+c[0]+'" stroke-width="1.8"/><path d="M50 19 73 31 69 60 50 80 31 60 27 31Z" fill="url(#'+id+'m)" stroke="#fff" stroke-opacity=".22"/><g color="'+c[0]+'" stroke="'+c[0]+'" stroke-linejoin="round" stroke-linecap="round">'+icon+'</g><path d="M27 79Q50 91 73 79" fill="none" stroke="'+c[0]+'" stroke-width="2.2"/><path d="M34 87 50 94 66 87" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3"/><circle cx="50" cy="12" r="3" fill="#fff" stroke="'+c[0]+'" stroke-width="1"/></svg>';
 }
-function badgeName(i){return names[i%names.length]+' · '+String(i+1).padStart(3,'0')}
+function badgeName(i){const a=['آذرخش','سپهر','سایه','غرش','فولاد','شاهین','آذر','پارس','رعد','زرین','شب','تندر','ققنوس','کوه','دریا','شهاب','طوفان','یاقوت','آریا','نگین'];const b=['اژدها','عقاب','گرگ','شیر','ققنوس','پلنگ','شاهین','تاج','صاعقه','سپَر'];return a[Math.floor(i/10)]+' '+b[i%10]+' · '+String(i+1).padStart(3,'0')}
 function badgeCat(i){return categories[i%5]}
 function renderSelectedCrest(i){emblemPreview.innerHTML=crestSVG(i);document.getElementById('crestSelectedName').textContent=badgeName(i)}
 function renderCrests(){
