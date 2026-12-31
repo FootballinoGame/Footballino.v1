@@ -1157,6 +1157,7 @@ document.getElementById('forgot').addEventListener('click',async()=>{
  catch(e){msg(e.message)}
 });
 function pendingStore(){return {email:pendingEmail,club:teamName.value.trim()}}
+function enterGame(){msg('ورود موفق بود؛ در حال انتقال به داشبورد فوتبالینو...');setTimeout(()=>location.replace(new URL('dashboard-v16-preview.html',location.href).href),450)}
 async function createClub(accessToken,user){
  const name=(localStorage.getItem('footballino_pending_club')||user?.user_metadata?.club_name||'').trim();
  if(!name)throw new Error('ایمیل تأیید شد؛ برای تکمیل ساخت باشگاه، دوباره با همین حساب وارد شو و نام باشگاه را ثبت کن.');
@@ -1165,7 +1166,7 @@ async function createClub(accessToken,user){
  if(!res.ok){if(data.code==='23505'||/duplicate key/i.test(data.message||'')){if((data.message||'').includes('owner_id'))throw new Error('برای این حساب قبلاً باشگاه ساخته شده است.');throw new Error('این نام باشگاه قبلاً ثبت شده؛ نام دیگری انتخاب کن.')}throw new Error(data.message||'ساخت باشگاه انجام نشد.')}
  localStorage.removeItem('footballino_pending_club');
  verifyPanel.style.display='none';
- msg('ایمیل تأیید شد و باشگاه «'+name+'» با موفقیت ساخته شد. ورود به بخش بازی آماده است.');
+ msg('باشگاه با موفقیت ساخته شد؛ در حال ورود به بازی...');enterGame();
 }
 document.getElementById('authForm').addEventListener('submit',async e=>{
  e.preventDefault();
@@ -1204,7 +1205,7 @@ document.getElementById('authForm').addEventListener('submit',async e=>{
    const q=await fetch(SUPABASE_URL+'/rest/v1/clubs?select=id,name&owner_id=eq.'+encodeURIComponent(user.id),{headers:{...authHeaders,Authorization:'Bearer '+data.access_token}});
    const clubs=await q.json().catch(()=>[]);
    if(!q.ok)throw new Error('دریافت اطلاعات باشگاه ناموفق بود.');
-   if(clubs.length)msg('ورود موفق بود. خوش آمدی؛ باشگاه «'+clubs[0].name+'» آماده است.');
+   if(clubs.length){msg('ورود موفق بود. خوش آمدی؛ باشگاه «'+clubs[0].name+'» آماده است.');enterGame()}
    else{verifyPanel.style.display='none';msg('حساب وارد شد اما هنوز باشگاهی برای آن ثبت نشده است. نام فارسی باشگاهت را وارد و تکمیل کن.');teamNameField.style.display='block';emblemArea.style.display='block';teamName.required=true;mode='finish';submit.textContent='تکمیل ساخت تیم'}
    localStorage.removeItem('footballino_session');
   }catch(err){msg(err.message||'ایمیل یا رمز عبور نادرست است.')}
