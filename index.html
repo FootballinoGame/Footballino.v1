@@ -216,6 +216,68 @@ button,.btn{ -webkit-tap-highlight-color:transparent}
 #auth .field input{background:linear-gradient(145deg,rgba(189,235,244,.13),rgba(3,19,29,.58));border:1px solid rgba(174,234,242,.28);box-shadow:inset 0 2px 12px #0004,0 1px #fff1}
 #auth .auth-support-note{padding:12px 15px;margin-top:17px;border:1px solid rgba(172,236,242,.17);border-radius:14px;background:linear-gradient(145deg,rgba(205,250,255,.08),rgba(4,20,32,.36));backdrop-filter:blur(14px)}
 @media(max-width:760px){#loading .loadbox{width:min(91vw,440px);min-height:330px;padding:35px 22px 27px;border-radius:27px}}
+
+/* FOOTBALLINO V15 ZIP — cyan / deep-ocean glass auth adaptation */
+:root{--bg:#061522;--panel:#0b2638;--cyan:#62e8ef;--ice:#e8fbff;--muted:#91aebc;--line:#a6f5f533;--gold:#f2c66d;--deep:#03101b}
+body{background:radial-gradient(ellipse at 50% -10%,#14516a 0,transparent 42%),linear-gradient(180deg,#071827,#06121e 75%,#040c15);color:var(--ice)}
+.scene{background:radial-gradient(ellipse at 50% 18%,#12465c 0%,#082334 48%,#03101b 100%)}
+.scene:before{background:radial-gradient(ellipse at 12% 4%,#9dfaff26,transparent 23%),radial-gradient(ellipse at 88% 4%,#9dfaff22,transparent 23%),linear-gradient(180deg,transparent 28%,#010b12c9 100%)}
+.beam{opacity:.28;filter:blur(28px)}
+.pitch{opacity:.23;filter:saturate(.65);background:repeating-linear-gradient(90deg,#1b6a6033 0 9%,#0d3b4d44 9% 18%),linear-gradient(#1b5360,#061b25)}
+.auth{display:block;width:min(100%,680px);min-height:0;margin:0 auto;border:1px solid #a6f5f055;border-radius:30px;overflow:hidden;background:linear-gradient(145deg,rgba(14,43,59,.96),rgba(4,17,29,.97));box-shadow:0 30px 100px #000b,inset 0 1px #fff3,0 0 55px #29c5d522;backdrop-filter:blur(24px) saturate(145%)}
+.visual{display:block;position:relative;min-height:0;padding:29px 25px 0;background:radial-gradient(ellipse at 50% 0%,#1d566aaa,transparent 70%),linear-gradient(145deg,#123748,#092331 75%);text-align:center}
+.visual:before{background:repeating-linear-gradient(90deg,transparent 0 54px,#d7ffff08 55px 56px)}
+.visual:after{display:none}
+.mini-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.mini-brand .brand-mark{display:none}
+.mini-brand b{font-size:clamp(27px,7vw,41px);letter-spacing:5px;color:#f4d88e;text-shadow:0 2px #fff5,0 4px #795324,0 10px 28px #dcae4e66}
+.mini-brand b span{color:#f4d88e}
+.mini-brand b:after{content:"BUILD YOUR LEGACY";display:block;margin-top:6px;color:#9dbcc7;font-size:9px;font-weight:500;letter-spacing:5px;text-shadow:none}
+.visual-copy,.visual-foot{display:none}
+.form-side{padding:23px clamp(22px,5vw,54px) 29px;background:linear-gradient(180deg,#0b2938,#061b29)}
+.form-head{margin:0 0 19px;text-align:right}
+.form-head .small{color:#8de7eb;font-size:11px;font-weight:700}
+.form-head h1{font-size:clamp(23px,5vw,28px);color:#eafcff;margin:11px 0 5px}
+.form-head p{color:#9ab8c1;font-size:12px;margin:0}
+.tabs{background:#03131f;border:1px solid #8edce32c;border-radius:16px;padding:5px;margin:18px 0 22px;gap:5px}
+.tab{padding:13px;border-radius:12px;color:#9bb8c0;background:transparent}
+.tab.active{background:linear-gradient(110deg,#caffff,#56d6e0);color:#06202b;box-shadow:0 8px 24px #39c6d233,inset 0 1px #fff9;font-weight:900}
+.field{margin:13px 0}
+.field label{color:#d5eff2;font-size:11px;margin-bottom:8px}
+.field input{height:54px;border-radius:14px;background:linear-gradient(145deg,#173544,#071a27);border:1px solid #9ad9e333;color:#f2ffff;padding:0 15px;font-size:14px}
+.field input:focus{border-color:#8ff0ef;box-shadow:0 0 0 4px #8ff0ef16,0 8px 25px #0004}
+.field input::placeholder{color:#718f99}
+.toggle-pass{color:#bafaff;background:linear-gradient(145deg,#1b3b4b,#0a202d);border:1px solid #9deef033;border-radius:12px;padding:0 13px}
+.row-between{color:#9bb9c3;font-size:11px;margin:7px 0 17px}
+.check input{accent-color:#62e8ef}
+.text-btn{color:#83edf0;font-size:11px}
+.submit{height:55px;border-radius:15px;border:1px solid #c4ffffaa;background:linear-gradient(110deg,#d9ffff,#70e8ed 48%,#36bccc);color:#06202b;font-weight:900;font-size:13px;box-shadow:inset 0 1px #fff,0 10px 28px #26d3e544,0 0 22px #35d4e522}
+.submit:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.message{color:#f2c66d}
+.fineprint{border-top:1px solid #a6f5f022;padding-top:13px;margin-top:17px;color:#7899a7;font-size:10px}
+.auth-support-note{margin-top:13px;padding:12px;border:1px solid #a6f5f022;border-radius:13px;background:linear-gradient(135deg,#d9ffff0d,#03111c88);color:#91aebc;font-size:10px;text-align:center}
+.support-link{color:#7df0f0;font-weight:900;text-decoration:none;border-bottom:1px solid #7df0f088}
+#passwordStrength{color:#91aebc}
+#strengthBar{background:linear-gradient(90deg,#32b9ce,#6be8e6)!important}
+#emailVerify{border-color:#a6f5f055!important;background:linear-gradient(145deg,#123444,#071d2a)!important;border-radius:17px!important}
+#emailCode{background:#071b28!important;border-color:#8de7eb55!important}
+.crest-picker{padding:13px;border:1px solid #a6f5f044;border-radius:17px;background:linear-gradient(145deg,#ffffff0c,#03111c99);box-shadow:inset 0 1px #fff2,0 10px 25px #0003}
+.crest-picker-label{display:block;color:#c6e1e8;font-size:11px;margin-bottom:10px}
+.crest-selected{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #a6f5f044;border-radius:14px;background:linear-gradient(145deg,#d9ffff12,#061522cc)}
+#emblemPreview{width:66px!important;height:72px!important;flex:none;display:grid;place-items:center;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#emblemPreview svg{width:100%;height:100%;filter:drop-shadow(0 5px 8px #0009) drop-shadow(0 0 9px #62e8ef33)}
+.crest-selected-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.crest-selected-copy strong{font-size:11px;color:#f2d38c}
+.crest-selected-copy small{font-size:9px;color:#91aebc}
+.crest-selected .text-btn{white-space:nowrap;border:1px solid #8de7eb44;border-radius:10px;padding:8px 10px;background:#d9ffff0d}
+.badge-tools{display:flex;gap:7px;margin:10px 0}
+.badge-tools input,.badge-tools select{min-width:0;width:50%;flex:1;height:39px;background:#061925;color:#dffaff;border:1px solid #a6f5f044;border-radius:11px;padding:0 9px;font-size:10px;outline:none}
+.badgegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-height:255px;overflow:auto;padding:4px;overscroll-behavior:contain}
+.badgecard{min-width:0;border:1px solid #9deef033;border-radius:13px;background:linear-gradient(145deg,#ffffff12,#061522);padding:7px 3px;text-align:center;color:#d8f6f7;font-size:8px;line-height:1.5;display:flex;flex-direction:column;align-items:center;gap:3px}
+.badgecard svg{width:51px;height:56px;display:block;filter:drop-shadow(0 3px 4px #0008)}
+.badgecard.selected{border:2px solid #f1cf7c;box-shadow:0 0 16px #e9c16a66;background:linear-gradient(145deg,#f1cf7c20,#061522)}
+.badgecard:active{transform:scale(.96)}
+@media(max-width:760px){main{padding:14px;align-items:center}.auth{max-width:500px;border-radius:25px}.visual{padding:25px 23px 0}.form-side{padding:23px 21px 27px}.mini-brand b{font-size:clamp(27px,7vw,39px)}.badgegrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -241,7 +303,7 @@ button,.btn{ -webkit-tap-highlight-color:transparent}
   <div class="form-head"><div class="small">به زمین بازی خوش آمدی</div><h1 id="formTitle">ورود به حساب کاربری</h1><p id="formSubtitle">برای ادامه، اطلاعات حساب خود را وارد کن.</p></div>
   <div class="tabs"><button class="tab active" id="loginTab" type="button">ورود</button><button class="tab" id="registerTab" type="button">ساخت تیم</button></div>
   <form id="authForm" novalidate>
-   <div class="field" id="teamNameField" style="display:none"><label for="teamName">نام باشگاه (فقط فارسی)</label><input id="teamName" type="text" autocomplete="organization" maxlength="32" placeholder="نام اختصاصی باشگاه"></div><div id="emblemArea" style="display:none;margin:0 0 15px"><label style="display:block;font-size:11px;margin-bottom:8px">نشان باشگاه</label><div style="display:flex;align-items:center;gap:10px"><span id="emblemPreview" style="font-size:28px;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:#17232a">⚽</span><button type="button" id="openEmblems" class="text-btn">انتخاب از ۲۰۰ نماد</button></div><div id="emblemGrid" style="display:none;grid-template-columns:repeat(8,1fr);gap:6px;max-height:210px;overflow:auto;margin-top:9px;padding:8px;border:1px solid var(--line);border-radius:10px"></div></div><div class="field"><label for="email">آدرس ایمیل</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+   <div class="field" id="teamNameField" style="display:none"><label for="teamName">نام باشگاه (فقط فارسی)</label><input id="teamName" type="text" autocomplete="organization" maxlength="32" placeholder="نام اختصاصی باشگاه"></div><div id="emblemArea" class="crest-picker" style="display:none;margin:0 0 15px"><label class="crest-picker-label">نشان اختصاصی باشگاه</label><div class="crest-selected"><span id="emblemPreview" aria-label="نشان انتخاب‌شده"></span><div class="crest-selected-copy"><strong id="crestSelectedName">اژدهای آذرخش · ۰۰۱</strong><small>نشان منتخب باشگاه تو</small></div><button type="button" id="openEmblems" class="text-btn">تغییر نشان</button></div><div class="badge-tools"><input id="badgeSearch" type="search" placeholder="جست‌وجوی نام یا شماره نشان"><select id="badgeCat"><option value="all">همه دسته‌ها</option><option value="beast">جانوران افسانه‌ای</option><option value="football">فوتبالی</option><option value="royal">سلطنتی</option><option value="nature">طبیعت</option><option value="cosmic">کیهانی</option></select></div><div id="emblemGrid" class="badgegrid" style="display:none"></div></div><div class="field"><label for="email">آدرس ایمیل</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></div>
    <div class="field"><label for="password">رمز عبور</label><div class="input-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور خود را وارد کن" required minlength="8"><button class="toggle-pass" id="togglePass" type="button">نمایش</button></div></div><div id="passwordStrength" style="display:none;margin:-7px 0 14px"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:6px"><span>قدرت رمز عبور</span><strong id="strengthLabel">—</strong></div><div style="height:5px;border-radius:9px;background:#26343b;overflow:hidden"><div id="strengthBar" style="height:100%;width:0;background:#df7777;transition:width .2s"></div></div><div id="strengthHints" style="font-size:10px;color:var(--muted);margin-top:6px">حداقل ۸ کاراکتر؛ ترکیب حروف انگلیسی، عدد و نماد، رمز را قوی‌تر می‌کند.</div></div>
    
    <div class="field" id="confirmField" style="display:none"><label for="confirmPassword">تأیید رمز عبور</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="رمز عبور را دوباره وارد کن"></div><div class="row-between" id="loginOptions"><label class="check"><input type="checkbox" id="remember"> مرا به خاطر بسپار</label><button class="text-btn" type="button" id="forgot">فراموشی رمز عبور</button></div>
@@ -335,24 +397,32 @@ boot();
 const loginTab=document.getElementById('loginTab'),registerTab=document.getElementById('registerTab'),title=document.getElementById('formTitle'),subtitle=document.getElementById('formSubtitle'),submit=document.getElementById('submitBtn'),options=document.getElementById('loginOptions'),password=document.getElementById('password'),message=document.getElementById('message');let mode='login';
 const teamNameField=document.getElementById('teamNameField'),teamName=document.getElementById('teamName');
 const emblemArea=document.getElementById('emblemArea'),emblemGrid=document.getElementById('emblemGrid'),emblemPreview=document.getElementById('emblemPreview'),confirmField=document.getElementById('confirmField'),confirmPassword=document.getElementById('confirmPassword');
-const emblemBases=['⚽','🏆','🥇','🥅','👑','🦁','🐺','🦅','🐉','🐯','🦈','🐻','🐆','🐎','🐘','🦊','🔥','⚡','💎','🛡️'];
-const emblemColors=['#b9e769','#e6c16f','#67c9ef','#ed7979','#bd91ed','#f0a85d','#7ed6b5','#e9e9e9','#8ca7ed','#df8fbd'];
-let selectedEmblem='⚽|0';
-function crestSVG(symbol,color,n){
- const paths=['M50 4 88 18 83 61Q78 83 50 97Q22 83 17 61L12 18Z','M50 4 88 22 82 68 50 96 18 68 12 22Z','M50 5 90 18 84 59 50 96 16 59 10 18Z'];
- const p=paths[n%paths.length];
- return '<svg class="crest-art" viewBox="0 0 100 108" aria-hidden="true"><defs><linearGradient id="cg'+n+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+color+'"/><stop offset=".48" stop-color="#fff0b5"/><stop offset="1" stop-color="'+color+'"/></linearGradient><linearGradient id="cb'+n+'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#442b20"/><stop offset="1" stop-color="#101923"/></linearGradient></defs><path d="'+p+'" fill="url(#cb'+n+')" stroke="url(#cg'+n+')" stroke-width="6" stroke-linejoin="round"/><path d="M50 13 80 25 75 60Q70 78 50 89Q30 78 25 60L20 25Z" fill="none" stroke="'+color+'" stroke-opacity=".8" stroke-width="2"/><path d="M32 28H68" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><text x="50" y="65" text-anchor="middle" font-size="36" dominant-baseline="middle">'+symbol+'</text><path d="M37 82H63" stroke="'+color+'" stroke-width="2" stroke-linecap="round"/></svg>';
+const categories=['beast','football','royal','nature','cosmic'];
+const names=['اژدهای آذرخش','شاهین سپیده','گرگ سایه','شیر آتشین','ققنوس زرین','عقاب توفان','گوزن کهکشانی','نگهبان دروازه','توپ ستاره‌ای','تاج آهنین','نیزه آبی','پلنگ شب'];
+const colors=[['#d9b45c','#8a421e','#25130e'],['#7de4ee','#14516d','#071d31'],['#e8e2d0','#8d263e','#24101a'],['#86c89c','#16563f','#08271e'],['#bd9cff','#483078','#160e2b'],['#f28a58','#852b22','#250c14']];
+let selectedEmblem=0;
+function crestSVG(i){
+ const c=colors[i%colors.length],shape=i%5;
+ const outer=shape===0?'M50 4 L88 17 L84 62 Q79 84 50 98 Q21 84 16 62 L12 17Z':shape===1?'M50 3 Q90 4 91 42 Q90 78 50 97 Q10 78 9 42 Q10 4 50 3Z':shape===2?'M50 4 L91 30 L78 83 L50 97 L22 83 L9 30Z':shape===3?'M50 4 L88 22 L78 70 L50 96 L22 70 L12 22Z':'M50 4 C90 5 95 25 85 61 L50 97 L15 61 C5 25 10 5 50 4Z';
+ const sym=['♞','🦅','🐺','🦁','🔥','⚡','🦌','🛡️','⚽','♛','⚔','🐆'][i%12];
+ return '<svg viewBox="0 0 100 105" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+badgeName(i)+'"><defs><linearGradient id="crestMetal'+i+'" x2="1" y2="1"><stop stop-color="'+c[0]+'"/><stop offset=".48" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></linearGradient><linearGradient id="crestInner'+i+'" x2="0" y2="1"><stop stop-color="#102b3b"/><stop offset="1" stop-color="#06121e"/></linearGradient><filter id="crestGlow'+i+'"><feGaussianBlur stdDeviation="2.2"/></filter></defs><path d="'+outer+'" fill="#000" opacity=".65" transform="translate(0 3)"/><path d="'+outer+'" fill="url(#crestMetal'+i+')" stroke="'+c[0]+'" stroke-width="4"/><path d="'+outer+'" fill="url(#crestInner'+i+')" stroke="#fff8" stroke-width="1.2" transform="translate(0 0) scale(.86) translate(8 8)"/><path d="M50 14 L80 29 L74 62 L50 85 L26 62 L20 29Z" fill="'+c[2]+'" stroke="'+c[0]+'" stroke-width="1.5"/><path d="M25 23L50 14 75 23" fill="none" stroke="#fff9" stroke-width="1.4"/><text x="50" y="61" text-anchor="middle" font-size="'+(i%3===0?37:33)+'" fill="'+c[0]+'" stroke="#fff6" stroke-width=".7" paint-order="stroke">'+sym+'</text><path d="M25 75 Q50 87 75 75" fill="none" stroke="'+c[0]+'" stroke-width="2"/><circle cx="50" cy="12" r="3" fill="#fff8"/></svg>';
 }
-function renderSelectedCrest(symbol,color,n){emblemPreview.innerHTML=crestSVG(symbol,color,n);}
-emblemBases.forEach((symbol,i)=>emblemColors.forEach((color,j)=>{
- const n=i*10+j,b=document.createElement('button');b.type='button';b.title='نشان باشگاه '+String(n+1).padStart(3,'0');b.innerHTML=crestSVG(symbol,color,n)+'<span class="crest-name">'+symbol+' · '+String(n+1).padStart(3,'0')+'</span>';
- b.addEventListener('click',()=>{selectedEmblem=symbol+'|'+j;renderSelectedCrest(symbol,color,n);emblemGrid.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');emblemGrid.style.display='none'});
- emblemGrid.appendChild(b);
-}));
-renderSelectedCrest('⚽',emblemColors[0],0);
+function badgeName(i){return names[i%names.length]+' · '+String(i+1).padStart(3,'0')}
+function badgeCat(i){return categories[i%5]}
+function renderSelectedCrest(i){emblemPreview.innerHTML=crestSVG(i);document.getElementById('crestSelectedName').textContent=badgeName(i)}
+function renderCrests(){
+ let html='';
+ for(let i=0;i<200;i++)html+='<button type="button" class="badgecard '+(i===selectedEmblem?'selected':'')+'" data-i="'+i+'" data-cat="'+badgeCat(i)+'">'+crestSVG(i)+'<span>'+badgeName(i)+'</span></button>';
+ emblemGrid.innerHTML=html;
+ emblemGrid.querySelectorAll('.badgecard').forEach(b=>b.addEventListener('click',()=>selectCrest(+b.dataset.i)));
+ renderSelectedCrest(selectedEmblem);
+}
+function selectCrest(i){selectedEmblem=i;emblemGrid.querySelectorAll('.badgecard').forEach(b=>b.classList.toggle('selected',+b.dataset.i===i));renderSelectedCrest(i);emblemGrid.style.display='none'}
+function filterCrests(){const q=document.getElementById('badgeSearch').value.trim().toLowerCase(),cat=document.getElementById('badgeCat').value;emblemGrid.querySelectorAll('.badgecard').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('hidden',!(badgeName(i).toLowerCase().includes(q)||String(i+1).includes(q))||(cat!=='all'&&badgeCat(i)!==cat))})}
+renderCrests();
 document.getElementById('openEmblems').addEventListener('click',()=>{emblemGrid.style.display=emblemGrid.style.display==='grid'?'none':'grid'});
-
-
+document.getElementById('badgeSearch').addEventListener('input',filterCrests);
+document.getElementById('badgeCat').addEventListener('change',filterCrests);
 const strengthWrap=document.getElementById('passwordStrength'),strengthLabel=document.getElementById('strengthLabel'),strengthBar=document.getElementById('strengthBar'),strengthHints=document.getElementById('strengthHints');
 function updatePasswordStrength(){
  const p=password.value;let score=0;
