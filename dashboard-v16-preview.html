@@ -517,6 +517,24 @@
  @keyframes footballinoEntrance{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 }
 
+
+/* Interactive follower and following lists */
+.profile-follow-count{appearance:none;border:1px solid #ffffff20;background:linear-gradient(145deg,#ffffff12,#ffffff05);color:inherit;border-radius:12px;padding:9px 14px;min-width:105px;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;cursor:pointer;transition:.2s}
+.profile-follow-count b{font-size:18px;color:#ffe2a0;line-height:1.1}
+.profile-follow-count span{font-size:10px;color:#c6d0da}
+.profile-follow-count:active{transform:scale(.97)}
+.follow-modal{display:none;position:fixed;inset:0;z-index:10050;background:#030711d9;backdrop-filter:blur(12px);padding:18px;align-items:center;justify-content:center}
+.follow-modal.show{display:flex}
+.follow-modal-card{position:relative;width:min(100%,430px);max-height:min(78vh,650px);overflow:auto;padding:22px 16px 16px;border:1px solid #d5aa5a55;border-radius:22px;background:linear-gradient(150deg,#171a25f7,#090e18fa);box-shadow:0 24px 90px #000b}
+.follow-modal-card h2{margin:8px 0 16px;font-size:19px;color:#ffe4a5}
+.follow-list{display:grid;gap:8px}
+.follow-person{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid #ffffff12;border-radius:13px;background:linear-gradient(110deg,#ffffff0c,#ffffff04)}
+.follow-avatar{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#7d2535,#202b40);border:1px solid #e4bd7155;color:#ffe4a5;font-size:18px}
+.follow-person-info{min-width:0;display:grid;gap:3px}
+.follow-person-info b{font-size:12px;color:#f4f5f7}
+.follow-person-info small{font-size:9px;color:#9eacbd}
+.follow-empty{padding:22px 12px;text-align:center;color:#9eacbd;font-size:12px;border:1px dashed #ffffff25;border-radius:14px}
+
 </style></head><body>
 <div id="loading"><div class="loadbg"></div><div class="beams"></div><div class="loadbox"><div class="ball">⚽</div><div class="brand">FOOTBALLINO</div><div class="brandtag">FOOTBALL MANAGEMENT</div><p id="loadtext" style="font-size:12px;color:#d9edf0;margin:20px 0 0">ورود به دنیای فوتبالینو...</p><div class="loadline"><div class="loadfill" id="loadfill"></div></div><div class="loadmeta"><span id="loadstage">آماده‌سازی استادیوم</span><b id="loadpct">۰٪</b></div><div class="loadsteps"><span>استادیوم</span><span>مدیریت باشگاه</span><span>شروع رقابت</span></div></div></div>
 <div id="auth"><div class="authcard"><div class="authbrand">FOOTBALLINO</div><div class="authsub">BUILD YOUR LEGACY</div><h2 id="authtitle" style="font-size:19px;margin:0">به فوتبالینو خوش آمدی</h2><p class="muted" id="authdesc">وارد حساب خودت شو یا باشگاهت را بساز.</p><div class="tabs"><button class="active" id="loginTab" onclick="authMode('login')">ورود</button><button id="registerTab" onclick="authMode('register')">ساخت باشگاه</button></div>
@@ -558,8 +576,8 @@
   <div>
    <div class="profile-identity"><div class="profile-crest" id="ownProfileCrest">🛡️</div><div><div class="profile-name" id="profileClub">—</div><div class="profile-meta">باشگاه فوتبالینو</div></div></div>
    <div class="profile-social">
-    <div><b id="profileFollowers">۰</b>دنبال‌کننده</div>
-    <div><b id="profileFollowing">۰</b>دنبال‌شونده</div>
+    <button class="profile-follow-count" type="button" onclick="openClubFollowList('followers')"><b id="profileFollowers">۰</b><span>دنبال‌کننده</span></button>
+    <button class="profile-follow-count" type="button" onclick="openClubFollowList('following')"><b id="profileFollowing">۰</b><span>دنبال‌شونده</span></button>
    </div>
   </div>
   <div class="profile-side">
@@ -626,7 +644,8 @@
  <div class="panel glass"><button class="primary" onclick="logout()">خروج از حساب</button></div>
 </section>
 <section id="competitions" class="page panel glass"><h2>مسابقات باشگاه</h2><p class="muted">برنامه مسابقات و نتایج در این بخش نمایش داده می‌شود.</p></section><section id="lineup" class="page panel glass"><h2>ترکیب تیم</h2><div class="herohead glass">⚽<p>زمین مسابقه · ۴-۳-۳</p>دروازه‌بان　 مدافعان　 هافبک‌ها　 مهاجمان</div></section><section id="training" class="page panel glass"><h2>تمرین تیم</h2><div class="tilegrid"><div class="tile">🏃<br>آمادگی جسمانی</div><div class="tile">⚽<br>مهارت فنی</div><div class="tile">🧠<br>تاکتیک</div><div class="tile">🛡️<br>دفاع</div></div></section><section id="transfers" class="page panel glass"><h2>نقل‌وانتقالات</h2><p class="muted">بازار بازیکنان و مدیریت قراردادها</p></section><section id="assets" class="page panel glass"><h2>تالار دارایی‌ها</h2><div class="tilegrid"><div class="tile">💰<br>دارایی مالی</div><div class="tile">🏟️<br>امکانات باشگاه</div><div class="tile">🏆<br>افتخارات</div><div class="tile">🎒<br>آیتم‌ها</div></div></section>
-<div class="match-modal" id="matchDetails" onclick="if(event.target===this)closeGameDetails()"><div class="match-modal-card glass"><button class="modal-close" onclick="closeGameDetails()">✕</button><div class="eyebrow">MATCH REPORT</div><h2 id="matchDetailsTitle"></h2><p class="muted" id="matchDetailsMeta"></p><h3>گل‌زنان</h3><div id="matchScorers"></div><h3>پاس‌گل‌ها</h3><div id="matchAssists"></div><h3>جدول رویدادهای بازی</h3><div id="matchEvents"></div><button class="primary" onclick="toast('بازپخش کامل پس از اتصال موتور مسابقه فعال می‌شود')">▶ تماشای بازپخش</button></div></div></main><nav class="bottom" id="bottom"><button class="navitem active" onclick="nav(this,'club')"><span>♜</span>کلاب من</button><button class="navitem" onclick="nav(this,'league')"><span>◎</span>لیگ</button><button class="navitem" onclick="nav(this,'social')"><span>▤</span>اجتماعی</button><button class="navitem" onclick="nav(this,'cup')"><span>🏆</span>جام</button><button class="navitem" onclick="nav(this,'alliance')"><span>⬡</span>اتحاد</button></nav><div class="toast" id="toast"></div>
+<div class="follow-modal" id="clubFollowModal" onclick="if(event.target===this)closeClubFollowList()"><div class="follow-modal-card glass"><button class="modal-close" type="button" onclick="closeClubFollowList()">✕</button><div class="eyebrow">CLUB COMMUNITY</div><h2 id="clubFollowTitle">دنبال‌کنندگان</h2><div class="follow-list" id="clubFollowList"><div class="profile-empty">در حال دریافت فهرست...</div></div></div></div>
+ <div class="match-modal" id="matchDetails" onclick="if(event.target===this)closeGameDetails()"><div class="match-modal-card glass"><button class="modal-close" onclick="closeGameDetails()">✕</button><div class="eyebrow">MATCH REPORT</div><h2 id="matchDetailsTitle"></h2><p class="muted" id="matchDetailsMeta"></p><h3>گل‌زنان</h3><div id="matchScorers"></div><h3>پاس‌گل‌ها</h3><div id="matchAssists"></div><h3>جدول رویدادهای بازی</h3><div id="matchEvents"></div><button class="primary" onclick="toast('بازپخش کامل پس از اتصال موتور مسابقه فعال می‌شود')">▶ تماشای بازپخش</button></div></div></main><nav class="bottom" id="bottom"><button class="navitem active" onclick="nav(this,'club')"><span>♜</span>کلاب من</button><button class="navitem" onclick="nav(this,'league')"><span>◎</span>لیگ</button><button class="navitem" onclick="nav(this,'social')"><span>▤</span>اجتماعی</button><button class="navitem" onclick="nav(this,'cup')"><span>🏆</span>جام</button><button class="navitem" onclick="nav(this,'alliance')"><span>⬡</span>اتحاد</button></nav><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);let selectedBadge=0,attempts=0;
@@ -740,6 +759,41 @@ async function loadOwnClubProfile(userId){
  $('profileScore').textContent='—';$('profileRank').textContent='—';
  renderOwnProfileStats(matchesQ.data||[],name);
 }
+
+async function openClubFollowList(kind){
+ const modal=$('clubFollowModal'),list=$('clubFollowList'),title=$('clubFollowTitle');
+ if(!modal||!ownClubProfileUserId)return;
+ const followers=kind==='followers';
+ title.textContent=followers?'دنبال‌کنندگان باشگاه':'باشگاه‌هایی که دنبال می‌کنیم';
+ list.innerHTML='<div class="follow-empty">در حال دریافت اسامی...</div>';
+ modal.classList.add('show');
+ try{
+  const key=followers?'follower_user_id':'followed_user_id';
+  const q=await sb.from('club_follows').select(key).eq(followers?'followed_user_id':'follower_user_id',ownClubProfileUserId);
+  if(q.error)throw q.error;
+  const ids=[...new Set((q.data||[]).map(x=>x[key]).filter(Boolean))];
+  if(!ids.length){list.innerHTML='<div class="follow-empty">هنوز موردی در این فهرست ثبت نشده است.</div>';return}
+  const [profilesQ,clubsQ]=await Promise.all([
+   sb.from('club_profiles').select('user_id,club_name').in('user_id',ids),
+   sb.from('clubs').select('owner_id,name,emblem').in('owner_id',ids)
+  ]);
+  if(profilesQ.error)throw profilesQ.error;
+  if(clubsQ.error)throw clubsQ.error;
+  const profiles=new Map((profilesQ.data||[]).map(x=>[x.user_id,x]));
+  const clubs=new Map((clubsQ.data||[]).map(x=>[x.owner_id,x]));
+  list.innerHTML=ids.map(id=>{
+   const p=profiles.get(id)||{},club=clubs.get(id)||{};
+   const name=club.name||p.club_name||'باشگاه بدون نام';
+   const emblem=String(club.emblem||'').split('|')[0]||'🛡️';
+   return '<div class="follow-person"><div class="follow-avatar">'+escapeHTML(emblem.length<5?emblem:'🛡️')+'</div><div class="follow-person-info"><b>'+escapeHTML(name)+'</b><small>عضو فوتبالینو</small></div></div>';
+  }).join('');
+ }catch(err){
+  console.error('club follow list:',err);
+  list.innerHTML='<div class="follow-empty">دریافت فهرست اسامی با خطا روبه‌رو شد. دوباره تلاش کن.</div>';
+ }
+}
+function closeClubFollowList(){$('clubFollowModal')?.classList.remove('show')}
+
 function updateAboutCounter(){
  const el=$('settingsClubAbout'),counter=$('aboutCharCount');if(!el||!counter)return;
  counter.textContent=profileNum(el.value.length)+' از ۳۰۰ نویسه';
