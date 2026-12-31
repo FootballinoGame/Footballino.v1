@@ -207,7 +207,7 @@
 
 
 /* OWN CLUB PROFILE */
-.profile-wrap{display:grid;gap:12px}
+.profile-wrap{display:none!important;gap:12px}.profile-wrap.active{display:grid!important}
 .profile-top{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px;align-items:center}
 .profile-identity{display:flex;align-items:center;gap:12px;min-width:0}
 .profile-crest{width:88px;height:96px;display:grid;place-items:center;flex:none;filter:drop-shadow(0 8px 14px #0008)}
@@ -588,6 +588,11 @@
 main#game>.page:not(.active){display:none!important;visibility:hidden!important;pointer-events:none!important}
 main#game>.page.active{visibility:visible!important;pointer-events:auto!important}
 main#game>#profile.page.active{display:grid!important}
+
+/* Hard isolation for page sections: inactive pages never render. */
+#game>.page[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#game>.page:not(.active){display:none!important;visibility:hidden!important;pointer-events:none!important}
+#game>#profile.page:not(.active){display:none!important}
 </style></head><body>
 <div id="loading"><div class="loadbg"></div><div class="beams"></div><div class="loadbox"><div class="ball">⚽</div><div class="brand">FOOTBALLINO</div><div class="brandtag">FOOTBALL MANAGEMENT</div><p id="loadtext" style="font-size:12px;color:#d9edf0;margin:20px 0 0">ورود به دنیای فوتبالینو...</p><div class="loadline"><div class="loadfill" id="loadfill"></div></div><div class="loadmeta"><span id="loadstage">آماده‌سازی استادیوم</span><b id="loadpct">۰٪</b></div><div class="loadsteps"><span>استادیوم</span><span>مدیریت باشگاه</span><span>شروع رقابت</span></div></div></div>
 <div id="auth"><div class="authcard"><div class="authbrand">FOOTBALLINO</div><div class="authsub">BUILD YOUR LEGACY</div><h2 id="authtitle" style="font-size:19px;margin:0">به فوتبالینو خوش آمدی</h2><p class="muted" id="authdesc">وارد حساب خودت شو یا باشگاهت را بساز.</p><div class="tabs"><button class="active" id="loginTab" onclick="authMode('login')">ورود</button><button id="registerTab" onclick="authMode('register')">ساخت باشگاه</button></div>
@@ -728,11 +733,17 @@ main#game>#profile.page.active{display:grid!important}
 <script>
 const $=id=>document.getElementById(id);let selectedBadge=0,attempts=0;
 function toast(m){let t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
-function showGame(){ $('auth').style.display='none';$('game').style.display='block';$('bottom').style.display='grid';}
+function showGame(){ $('auth').style.display='none';$('game').style.display='block';$('bottom').style.display='grid';openPage('dashboard');}
 function openPage(id){
  if(id==='club') id='dashboard';
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- $(id)?.classList.add('active');
+ const target=$(id);
+ if(!target||!target.classList.contains('page')){console.warn('صفحه پیدا نشد:',id);toast('این بخش هنوز آماده نیست.');return}
+ document.querySelectorAll('#game>.page').forEach(p=>{
+  const active=p===target;
+  p.classList.toggle('active',active);
+  p.hidden=!active;
+  p.setAttribute('aria-hidden',active?'false':'true');
+ });
  const clubPages=['dashboard','competitions','lineup','training','transfers','assets','profile','settings','stadium','coach','doctor','publicchat','support','history','store'];
  const parent=clubPages.includes(id)?'club':id;
  document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('active',n.getAttribute('onclick')?.includes("'"+parent+"'")));
