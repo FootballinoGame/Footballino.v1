@@ -839,6 +839,34 @@ async function openClubFollowList(kind){
 }
 function closeClubFollowList(){$('clubFollowModal')?.classList.remove('show')}
 
+
+const kitDefaults={home:{primary:'#123b67',secondary:'#f0d17a',accent:'#ffffff',pattern:'stripes',collar:'v',sleeve:'short'},away:{primary:'#f0eee6',secondary:'#a52c3b',accent:'#182b40',pattern:'diagonal',collar:'round',sleeve:'short'}};
+let kitDesigns=JSON.parse(localStorage.getItem('footballinoKitDesigns')||'null')||JSON.parse(JSON.stringify(kitDefaults));
+let activeKit='home',kitView='front',savedKitDesigns=JSON.parse(JSON.stringify(kitDesigns));
+const kitPresets=[{name:'سلطنتی',primary:'#123b67',secondary:'#f0d17a',accent:'#ffffff',pattern:'stripes',collar:'v'},{name:'آتشین',primary:'#8e1728',secondary:'#171b27',accent:'#f2c66d',pattern:'diagonal',collar:'round'},{name:'یخی',primary:'#dceff0',secondary:'#287c91',accent:'#102a40',pattern:'geo',collar:'classic'},{name:'شب الماسی',primary:'#171a2d',secondary:'#7255a6',accent:'#e9d6ff',pattern:'hoop',collar:'v'},{name:'زمردی',primary:'#12634d',secondary:'#d8bd69',accent:'#f4fff5',pattern:'split',collar:'classic'},{name:'گرافیتی',primary:'#292d35',secondary:'#e35d35',accent:'#f5e8d5',pattern:'geo',collar:'round'}];
+function kitCurrent(){return kitDesigns[activeKit]}
+function selectKit(which){activeKit=which;$('kitHomeTab').classList.toggle('active',which==='home');$('kitAwayTab').classList.toggle('active',which==='away');renderKitControls()}
+function setKitView(which){kitView=which;$('kitFrontTab').classList.toggle('active',which==='front');$('kitBackTab').classList.toggle('active',which==='back');renderKit()}
+function changeKitColor(key,value){kitCurrent()[key]=value;renderKit()}
+function changeKitOption(key,value){kitCurrent()[key]=value;renderKit()}
+function changeKitPattern(value){kitCurrent().pattern=value;renderKitControls()}
+function applyKitPreset(i){const p=kitPresets[i];kitCurrent().primary=p.primary;kitCurrent().secondary=p.secondary;kitCurrent().accent=p.accent;kitCurrent().pattern=p.pattern;kitCurrent().collar=p.collar;renderKitControls()}
+function renderKitControls(){
+ const d=kitCurrent();$('kitPrimary').value=d.primary;$('kitSecondary').value=d.secondary;$('kitAccent').value=d.accent;$('kitCollar').value=d.collar;$('kitSleeve').value=d.sleeve;
+ document.querySelectorAll('.kit-pattern').forEach(b=>b.classList.toggle('active',b.dataset.pattern===d.pattern));
+ $('kitPresets').innerHTML=kitPresets.map((p,i)=>'<button type="button" class="kit-preset" onclick="applyKitPreset('+i+')"><span class="kit-swatch" style="background:linear-gradient(135deg,'+p.primary+' 50%,'+p.secondary+' 50%)"></span>'+p.name+'</button>').join('');
+ renderKit();
+}
+function renderKit(){
+ const d=kitCurrent(),p=d.primary,s=d.secondary,a=d.accent,back=kitView==='back';
+ const pattern=d.pattern==='stripes'?'<path d="M75 48 L91 48 120 190 104 190Z M111 48 L127 48 156 190 140 190Z" fill="'+s+'" opacity=".9"/>':d.pattern==='diagonal'?'<path d="M68 55 L87 55 130 190 111 190Z M104 50 L122 50 165 190 147 190Z" fill="'+s+'" opacity=".9"/>':d.pattern==='geo'?'<path d="M83 56 105 78 83 100 61 78Z M151 106 174 129 151 152 128 129Z M118 130 136 148 118 166 100 148Z" fill="'+s+'" opacity=".8"/>':d.pattern==='hoop'?'<path d="M64 93H176V112H64Z M70 145H170V164H70Z" fill="'+s+'" opacity=".9"/>':d.pattern==='split'?'<path d="M120 43H180L164 190H120Z" fill="'+s+'" opacity=".9"/>':'';
+ const collar=d.collar==='v'?'<path d="M98 42 120 65 142 42" fill="none" stroke="'+a+'" stroke-width="8" stroke-linejoin="round"/>':d.collar==='classic'?'<path d="M96 42Q120 70 144 42" fill="none" stroke="'+a+'" stroke-width="8"/><path d="M106 47 120 63 134 47" fill="none" stroke="'+s+'" stroke-width="3"/>':'<path d="M102 42Q120 62 138 42" fill="none" stroke="'+a+'" stroke-width="7"/>';
+ const sleeves=d.sleeve==='long'?'<path d="M72 48 39 62 22 150 47 157 76 89Z M168 48 201 62 218 150 193 157 164 89Z" fill="'+p+'" stroke="'+a+'" stroke-width="3"/>':'<path d="M75 48 39 62 25 112 52 123 82 82Z M165 48 201 62 215 112 188 123 158 82Z" fill="'+p+'" stroke="'+a+'" stroke-width="3"/>';
+ $('kitSvg').innerHTML='<defs><linearGradient id="kitShirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+a+'" stop-opacity=".18"/><stop offset=".35" stop-color="'+p+'"/><stop offset="1" stop-color="'+p+'"/></linearGradient><clipPath id="kitClip"><path d="M88 38Q120 65 152 38L178 53 166 195Q120 211 74 195L62 53Z"/></clipPath></defs>'+sleeves+'<path d="M88 38Q120 65 152 38L178 53 166 195Q120 211 74 195L62 53Z" fill="url(#kitShirt)" stroke="'+a+'" stroke-width="3"/><g clip-path="url(#kitClip)">'+pattern+'</g>'+collar+'<path d="M73 187Q120 199 167 187" fill="none" stroke="'+a+'" stroke-width="2" opacity=".8"/>'+(back?'<text class="kit-number" x="120" y="130" text-anchor="middle" font-size="51" font-weight="900" fill="'+a+'" stroke="'+p+'" stroke-width="2" paint-order="stroke">10</text><text x="120" y="91" text-anchor="middle" font-size="10" font-weight="900" fill="'+a+'">FOOTBALLINO</text>':'<path d="M137 79 150 84 147 101 134 96Z" fill="'+a+'" stroke="'+s+'" stroke-width="2"/><text x="120" y="137" text-anchor="middle" font-size="13" font-weight="900" fill="'+a+'">10</text><text x="120" y="159" text-anchor="middle" font-size="7" font-weight="800" fill="'+a+'">FOOTBALLINO</text>')+'<path d="M89 39 75 49M151 39 165 49" stroke="'+s+'" stroke-width="3"/>';
+}
+function saveKitDesign(){try{localStorage.setItem('footballinoKitDesigns',JSON.stringify(kitDesigns));savedKitDesigns=JSON.parse(JSON.stringify(kitDesigns));toast('طرح لباس‌ها روی این دستگاه ذخیره شد.')}catch(e){toast('ذخیره‌سازی در این دستگاه انجام نشد.')} }
+function resetKitDesign(){kitDesigns=JSON.parse(JSON.stringify(savedKitDesigns));renderKitControls();toast('به آخرین طرح ذخیره‌شده برگشتی.')}
+
 function updateAboutCounter(){
  const el=$('settingsClubAbout'),counter=$('aboutCharCount');if(!el||!counter)return;
  counter.textContent=profileNum(el.value.length)+' از ۳۰۰ نویسه';
