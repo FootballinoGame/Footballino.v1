@@ -94,6 +94,48 @@ main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:cent
 
 /* AUTH SUPPORT LINK + CONTACT PANEL */
 .auth-support-note{margin:15px auto 0;max-width:390px;text-align:center;color:#84939b;font-size:11px;line-height:2.05}.support-link{border:0;padding:0 2px;background:none;color:#c8f36a;font:inherit;font-weight:900;text-decoration:underline;text-decoration-color:rgba(200,243,106,.55);text-underline-offset:4px;cursor:pointer}.support-link:hover{color:#e2ff9c}.support-panel[hidden]{display:none}.support-panel{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(2,7,12,.78);backdrop-filter:blur(9px)}.support-card{position:relative;width:min(100%,390px);padding:30px 24px 25px;text-align:center;border:1px solid rgba(200,243,106,.25);border-radius:22px;background:linear-gradient(145deg,#172832,#0b141c);box-shadow:0 24px 80px #0009}.support-close{position:absolute;top:10px;left:14px;border:0;background:none;color:#9aabb2;font-size:27px;cursor:pointer}.support-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border-radius:15px;background:rgba(200,243,106,.12);color:#c8f36a;font-size:25px}.support-card h2{margin:0 0 9px;color:#f1f6f3;font-size:20px}.support-card p{margin:0 auto 16px;max-width:300px;color:#aab8bd;font-size:12px;line-height:2}.support-email{display:block;padding:12px 10px;border:1px solid rgba(200,243,106,.28);border-radius:11px;background:rgba(200,243,106,.07);color:#d6fa8c;font-size:13px;font-weight:800;direction:ltr}.support-caption{display:block;margin-top:13px;color:#71838c;font-size:10px}
+
+/* FOOTBALLINO — cyan & gold club identity */
+:root{--bg:#03121c;--panel:#0b2633;--line:rgba(161,231,239,.2);--muted:#9bb9c3;--white:#effcff;--lime:#8ff0ef;--lime2:#39c6d2;--gold:#f1d58b}
+.scene{background:radial-gradient(ellipse at 50% 18%,#164354 0%,#092432 44%,#03121c 100%)}
+.scene:before{background:radial-gradient(ellipse at 12% 4%,#b9ffff30,transparent 22%),radial-gradient(ellipse at 88% 4%,#b9ffff28,transparent 22%),linear-gradient(180deg,transparent 28%,#010b12c9 100%)}
+.beam{opacity:.22;background:linear-gradient(180deg,#b8ffffaa,transparent 85%)}
+.auth{display:none;width:min(680px,100%);min-height:0;grid-template-columns:1fr;border:1px solid #a5e6ec55;border-radius:30px;overflow:hidden;background:linear-gradient(150deg,rgba(12,42,56,.97),rgba(4,21,32,.97));box-shadow:0 32px 100px #0009,0 0 55px #29c5d522,inset 0 1px #e8ffff24}
+.visual{min-height:190px;padding:30px 38px 18px;align-items:center;text-align:center;justify-content:flex-start;background:radial-gradient(ellipse at 50% 0%,#2a6470aa,transparent 65%),linear-gradient(145deg,#123748,#092331 75%)}
+.visual:before{content:"";position:absolute;inset:0;z-index:0;background:repeating-linear-gradient(90deg,transparent 0 54px,#d7ffff08 55px 56px);pointer-events:none}
+.visual:after{height:35%;inset:auto 0 0;background:linear-gradient(180deg,transparent,#092331)}
+.mini-brand{justify-content:center;gap:15px}.mini-brand .brand-mark{width:0;height:0;display:none}
+.mini-brand b{font-size:clamp(25px,6vw,39px);letter-spacing:5px;color:#f4d88e;text-shadow:0 2px #fff5,0 4px #795324,0 10px 28px #dcae4e66}
+.mini-brand b span{color:#f4d88e}
+.visual-copy{width:100%;max-width:100%;margin-top:27px;padding:0;text-align:right}
+.eyebrow{display:none}.visual h2{font-size:clamp(23px,4vw,31px);line-height:1.5;margin:0 0 7px;color:#e9fbff}
+.visual p{font-size:13px;color:#a8c5ce;line-height:2}
+.visual-foot{display:none}
+.form-side{padding:27px clamp(22px,5vw,54px) 31px;background:linear-gradient(180deg,#0b2938,#061b29)}
+.form-head{margin-bottom:20px}.form-head .small{color:#8de7eb}.form-head h1{font-size:25px;color:#eafcff}.form-head p{color:#9ab8c1}
+.tabs{background:#03131f;border:1px solid #8edce32c;border-radius:16px;padding:5px;margin-bottom:22px}
+.tab{padding:13px;border-radius:12px;color:#9bb8c0}.tab.active{background:linear-gradient(110deg,#c5ffff,#54d5df);color:#06202b;box-shadow:0 8px 24px #39c6d233;font-weight:900}
+.field label{color:#d5eff2}.field input{height:54px;border-radius:14px;background:linear-gradient(145deg,#173544,#071a27);border:1px solid #9ad9e333;color:#f2ffff}
+.field input:focus{border-color:#8ff0ef;box-shadow:0 0 0 4px #8ff0ef16,0 8px 25px #0004}
+.field input::placeholder{color:#718f99}.toggle-pass{color:#8ff0ef}
+.text-btn{color:#8ff0ef}.submit{height:55px;border-radius:14px;background:linear-gradient(110deg,#caffff,#4acbd8);color:#06202a;box-shadow:0 12px 30px #36c7d433,inset 0 1px #fff9}
+.submit:hover{box-shadow:0 15px 35px #36c7d455,inset 0 1px #fff9}
+.fineprint{border-color:#a7e9ee1c;color:#8aa8b2}
+.auth-support-note{color:#8aaab4}.support-link{color:#8ff0ef}.support-link:hover{color:#caffff}
+#emblemArea{padding:14px;border:1px solid #9de8ee35;border-radius:17px;background:linear-gradient(145deg,#102f3e,#071d2a)}
+#emblemPreview{width:70px!important;height:78px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;display:grid;place-items:center}
+#emblemGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;max-height:310px!important;padding:10px!important;background:#061925!important;border-color:#8de7eb35!important}
+#emblemGrid button{position:relative;min-height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px 3px;border:1px solid #b6dfe855!important;border-radius:15px!important;background:linear-gradient(145deg,#173747,#081d2b)!important;color:#d8edf0!important;font-family:inherit;transition:transform .18s,border-color .18s,box-shadow .18s}
+#emblemGrid button:active{transform:scale(.96)}
+.crest-art{width:61px;height:68px;display:block;filter:drop-shadow(0 5px 5px #0008)}
+.crest-name{font-size:9px;line-height:1.5;color:#c4dce2;text-align:center}
+#emblemGrid button.selected{border:2px solid #f1d58b!important;box-shadow:0 0 0 2px #f1d58b25,0 0 20px #f1d58b30}
+#emblemGrid button.selected .crest-name{color:#f5d98f;font-weight:800}
+#emailVerify{border-color:#8de7eb55!important;background:linear-gradient(145deg,#123444,#071d2a)!important;border-radius:17px!important}
+#emailCode{background:#071b28!important;border-color:#8de7eb55!important}
+.support-card{border-color:#8de7eb55;background:linear-gradient(145deg,#123444,#071d2a)}
+.support-icon{background:#8ff0ef1c;color:#8ff0ef}.support-email{border-color:#8de7eb55;background:#8ff0ef10;color:#baffff}
+@media(max-width:760px){main{padding:14px;align-items:center}.auth{max-width:480px;border-radius:25px}.visual{min-height:185px;padding:25px 23px 15px}.visual-copy{margin-top:25px}.visual h2{font-size:24px}.visual p{font-size:11px}.form-side{padding:23px 21px 27px}.form-head h1{font-size:24px}#emblemGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}#emblemGrid button{min-height:94px}.crest-art{width:54px;height:60px}}
 </style>
 </head>
 <body>
@@ -215,7 +257,18 @@ const emblemArea=document.getElementById('emblemArea'),emblemGrid=document.getEl
 const emblemBases=['⚽','🏆','🥇','🥅','👑','🦁','🐺','🦅','🐉','🐯','🦈','🐻','🐆','🐎','🐘','🦊','🔥','⚡','💎','🛡️'];
 const emblemColors=['#b9e769','#e6c16f','#67c9ef','#ed7979','#bd91ed','#f0a85d','#7ed6b5','#e9e9e9','#8ca7ed','#df8fbd'];
 let selectedEmblem='⚽|0';
-emblemBases.forEach((symbol,i)=>emblemColors.forEach((color,j)=>{const b=document.createElement('button');b.type='button';b.textContent=symbol;b.title='نشان '+(i*10+j+1);b.style.cssText='aspect-ratio:1;border:1px solid '+color+'66;border-radius:8px;background:'+color+'20;color:white;font-size:22px';b.addEventListener('click',()=>{selectedEmblem=symbol+'|'+j;emblemPreview.textContent=symbol;emblemPreview.style.color=color;emblemGrid.style.display='none'});emblemGrid.appendChild(b)}));
+function crestSVG(symbol,color,n){
+ const paths=['M50 4 88 18 83 61Q78 83 50 97Q22 83 17 61L12 18Z','M50 4 88 22 82 68 50 96 18 68 12 22Z','M50 5 90 18 84 59 50 96 16 59 10 18Z'];
+ const p=paths[n%paths.length];
+ return '<svg class="crest-art" viewBox="0 0 100 108" aria-hidden="true"><defs><linearGradient id="cg'+n+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+color+'"/><stop offset=".48" stop-color="#fff0b5"/><stop offset="1" stop-color="'+color+'"/></linearGradient><linearGradient id="cb'+n+'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#442b20"/><stop offset="1" stop-color="#101923"/></linearGradient></defs><path d="'+p+'" fill="url(#cb'+n+')" stroke="url(#cg'+n+')" stroke-width="6" stroke-linejoin="round"/><path d="M50 13 80 25 75 60Q70 78 50 89Q30 78 25 60L20 25Z" fill="none" stroke="'+color+'" stroke-opacity=".8" stroke-width="2"/><path d="M32 28H68" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><text x="50" y="65" text-anchor="middle" font-size="36" dominant-baseline="middle">'+symbol+'</text><path d="M37 82H63" stroke="'+color+'" stroke-width="2" stroke-linecap="round"/></svg>';
+}
+function renderSelectedCrest(symbol,color,n){emblemPreview.innerHTML=crestSVG(symbol,color,n);}
+emblemBases.forEach((symbol,i)=>emblemColors.forEach((color,j)=>{
+ const n=i*10+j,b=document.createElement('button');b.type='button';b.title='نشان باشگاه '+String(n+1).padStart(3,'0');b.innerHTML=crestSVG(symbol,color,n)+'<span class="crest-name">'+symbol+' · '+String(n+1).padStart(3,'0')+'</span>';
+ b.addEventListener('click',()=>{selectedEmblem=symbol+'|'+j;renderSelectedCrest(symbol,color,n);emblemGrid.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');emblemGrid.style.display='none'});
+ emblemGrid.appendChild(b);
+}));
+renderSelectedCrest('⚽',emblemColors[0],0);
 document.getElementById('openEmblems').addEventListener('click',()=>{emblemGrid.style.display=emblemGrid.style.display==='grid'?'none':'grid'});
 
 
