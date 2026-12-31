@@ -177,17 +177,7 @@ main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:cent
    <button id="resendEmailBtn" type="button" class="text-btn" style="width:100%;margin-top:10px">ارسال دوباره کد</button>
   </div>
   <div class="fineprint">با ورود یا ساخت تیم، مسیر مدیریت باشگاهت آغاز می‌شود.<br>فوتبالینو؛ هر تصمیم، بخشی از تاریخ باشگاه توست.</div>
-  <div class="auth-support-note">در مسیر ساخت تیمت به مشکلی برخوردی؟ با <button type="button" id="openSupport" class="support-link">پشتیبانی</button> فوتبالینو در ارتباط باش تا کمکت کنیم.</div>
-  <div id="supportPanel" class="support-panel" hidden role="dialog" aria-modal="true" aria-labelledby="supportTitle">
-   <div class="support-card">
-    <button type="button" id="closeSupport" class="support-close" aria-label="بستن">×</button>
-    <div class="support-icon">✦</div>
-    <h2 id="supportTitle">همراهت هستیم!</h2>
-    <p>اگر هنگام ورود یا ساخت تیمت مشکلی پیش آمده، از طریق ایمیل رسمی فوتبالینو با ما در ارتباط باش.</p>
-    <a class="support-email" href="mailto:Footballino.Support@gmail.com">Footballino.Support@gmail.com</a>
-    <span class="support-caption">تیم پشتیبانی فوتبالینو</span>
-   </div>
-  </div>
+  <div class="auth-support-note">برای راهنمایی و رفع مشکل در ورود یا ساخت باشگاه، به <a class="support-link" href="./support.html">پشتیبانی فوتبالینو</a> مراجعه کن.</div>
  </div>
 </section>
 </main>
@@ -197,8 +187,18 @@ const loading=document.getElementById('loading'),auth=document.getElementById('a
 const loadError=document.getElementById('loadError'),loadErrorTitle=document.getElementById('loadErrorTitle'),loadErrorText=document.getElementById('loadErrorText'),retryLoad=document.getElementById('retryLoad');
 const minimum=7000;let bootRun=0;
 const faNumber=n=>new Intl.NumberFormat('fa-IR').format(n);
-function progress(value,label){fill.style.width=value+'%';percent.textContent=faNumber(value)+'٪';status.textContent=label;loadText.textContent=label}
+let shownProgress=0;
+function progress(value,label){shownProgress=value;fill.style.width=value+'%';percent.textContent=faNumber(value)+'٪';status.textContent=label;loadText.textContent=label}
 function pause(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+async function animateProgress(target,label,run){
+ status.textContent=label;loadText.textContent=label;
+ while(shownProgress<target){
+  if(run!==bootRun)return;
+  shownProgress=Math.min(target,shownProgress+1);
+  fill.style.width=shownProgress+'%';percent.textContent=faNumber(shownProgress)+'٪';
+  await pause(48);
+ }
+}
 function showAuth(){loading.classList.add('out');setTimeout(()=>{loading.style.display='none';auth.style.display='grid'},820)}
 function showLoadError(kind){
  loadError.style.display='block';
@@ -217,16 +217,16 @@ async function fetchChecked(url,options={}){
 }
 async function verifySystem(onStage){
  if(!navigator.onLine)throw 'offline';
- onStage(20,'اتصال اینترنت برقرار شد');
+ await onStage(20,'اتصال اینترنت برقرار شد');
  const response=await fetchChecked(location.href);
  const source=await response.text();
  if(!source.includes('FOOTBALL')||!source.includes('id="auth"'))throw new Error('System shell check failed');
- onStage(60,'فایل اصلی برنامه دریافت و بررسی شد');
+ await onStage(60,'فایل اصلی برنامه دریافت و بررسی شد');
  const assetUrl=new URL('assets/tunnel.svg',location.href);
  const assetResponse=await fetchChecked(assetUrl.href);
  const svg=await assetResponse.text();
  if(!svg.includes('<svg')||!svg.includes('</svg>'))throw new Error('Loading artwork check failed');
- onStage(85,'تصویر پس‌زمینه دریافت و بررسی شد');
+ await onStage(85,'تصویر پس‌زمینه دریافت و بررسی شد');
  if(!navigator.onLine)throw 'offline';
 }
 async function boot(){
@@ -235,12 +235,13 @@ async function boot(){
  auth.style.display='none';loading.style.display='block';loading.style.opacity='1';loading.style.transform='none';
  progress(0,'در حال بررسی اتصال اینترنت...');
  try{
-  await verifySystem((value,label)=>{if(run===bootRun)progress(value,label)});
+  await animateProgress(5,'در حال برقراری ارتباط...',run);
+  await verifySystem(async(value,label)=>{if(run===bootRun)await animateProgress(value,label,run)});
   if(run!==bootRun)return;
   const remaining=Math.max(0,minimum-(Date.now()-started));
-  if(remaining){progress(85,'بررسی‌ها کامل شد؛ در حال آماده‌سازی صفحه ورود...');await pause(remaining)}
+  if(remaining){await animateProgress(94,'بررسی‌ها کامل شد؛ در حال آماده‌سازی صفحه ورود...',run);await pause(remaining)}
   if(run!==bootRun)return;
-  progress(100,'همه بررسی‌ها موفق بود؛ صفحه ورود آماده است');
+  await animateProgress(100,'همه بررسی‌ها موفق بود؛ صفحه ورود آماده است',run);
   await pause(250);
   if(run===bootRun)showAuth();
  }catch(error){
@@ -308,11 +309,6 @@ function setMode(next){
 loginTab.addEventListener('click',()=>setMode('login'));
 registerTab.addEventListener('click',()=>setMode('register'));
 document.getElementById('togglePass').addEventListener('click',e=>{const show=password.type==='password';password.type=show?'text':'password';e.currentTarget.textContent=show?'مخفی':'نمایش'});
-const supportPanel=document.getElementById('supportPanel');
-document.getElementById('openSupport').addEventListener('click',()=>{supportPanel.hidden=false;document.getElementById('closeSupport').focus()});
-document.getElementById('closeSupport').addEventListener('click',()=>{supportPanel.hidden=true;document.getElementById('openSupport').focus()});
-supportPanel.addEventListener('click',e=>{if(e.target===supportPanel)supportPanel.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!supportPanel.hidden)supportPanel.hidden=true});
 document.getElementById('forgot').addEventListener('click',async()=>{
  const email=document.getElementById('email').value.trim();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg('ابتدا ایمیل معتبرت را وارد کن.');return}
