@@ -529,6 +529,35 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
 @media(min-width:650px){#auth .badgegrid{grid-template-columns:repeat(5,minmax(0,1fr));max-height:390px}}
 @media(max-width:390px){#auth{padding:12px 9px 24px}#auth .authcard{padding:18px 14px;border-radius:22px}#auth .badgegrid{gap:7px;max-height:315px}#auth .badgecard{min-height:102px}#auth .badgecard svg{width:54px;height:61px}}
 
+
+/* FOOTBALLINO V15 — cinematic loading screen */
+#loading{background:#03131e;isolation:isolate}
+#loading .loadbg{inset:-7%;background-image:linear-gradient(180deg,rgba(2,13,22,.12) 0%,rgba(2,13,22,.18) 35%,rgba(1,9,16,.88) 100%),radial-gradient(ellipse at 50% 46%,transparent 12%,rgba(1,9,16,.48) 78%),url('./assets/tunnel.svg');background-position:center 48%;background-size:cover;filter:saturate(1.22) contrast(1.08);animation:footballinoTunnel 26s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes footballinoTunnel{from{transform:scale(1.015) translate3d(0,1%,0)}to{transform:scale(1.105) translate3d(0,-1%,0)}}
+#loading .loadbg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,15,24,.36),transparent 30%,transparent 70%,rgba(2,15,24,.36)),linear-gradient(0deg,#020b13 0%,transparent 43%,rgba(3,19,30,.14) 100%)}
+#loading .beams{inset:-20%;opacity:.72;background:repeating-conic-gradient(from 224deg at 50% 9%,transparent 0 8deg,rgba(147,245,247,.10) 8.25deg 8.65deg,transparent 9deg 17deg),radial-gradient(ellipse at 50% 43%,rgba(71,218,226,.18),transparent 57%);mix-blend-mode:screen}
+#loading .loadbox{top:54%;width:min(91vw,460px);min-height:0;padding:34px 30px 27px;border:1px solid rgba(135,235,237,.4);border-radius:26px;background:linear-gradient(150deg,rgba(8,43,57,.91),rgba(3,17,29,.96) 72%);box-shadow:0 32px 100px rgba(0,0,0,.62),0 0 65px rgba(35,203,215,.18),inset 0 1px rgba(235,255,255,.2);backdrop-filter:blur(20px);transform:translate(-50%,-50%);animation:loadCardIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes loadCardIn{from{opacity:0;transform:translate(-50%,-46%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#loading .loadbox:before{inset:7px;border:1px solid rgba(160,247,247,.13);border-radius:19px}
+#loading .loadbox:after{left:18%;right:18%;height:2px;background:linear-gradient(90deg,transparent,#a8ffff,transparent);box-shadow:0 0 20px #4de8f0}
+#loading .ball{display:grid;place-items:center;width:78px;height:78px;margin:0 auto 13px;border:1px solid rgba(146,245,245,.38);border-radius:50%;background:radial-gradient(circle at 35% 25%,rgba(112,229,232,.23),rgba(3,20,31,.7) 70%);font-size:42px;box-shadow:0 0 0 7px rgba(82,216,222,.055),0 0 36px rgba(66,220,225,.2);animation:footballinoBall 3.4s ease-in-out infinite}
+@keyframes footballinoBall{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-7px) rotate(12deg)}}
+#loading .brand{font-size:clamp(25px,7vw,37px);letter-spacing:clamp(2px,1vw,5px);color:#f4d995;text-shadow:0 2px #fff5,0 5px 0 #76562b,0 10px 28px rgba(221,177,89,.35)}
+#loading .brandtag{margin-top:5px;font-size:9px;letter-spacing:4px;color:#a8d7dc}
+#loading #loadtext{min-height:25px;margin:22px 0 0!important;color:#e3f7f8!important;font-size:12px!important;font-weight:600;letter-spacing:.1px}
+#loading .loadline{height:9px;margin:16px 0 10px;border:1px solid rgba(125,230,232,.32);background:rgba(4,20,30,.88);box-shadow:inset 0 2px 5px #0008}
+#loading .loadfill{border-radius:20px;background:linear-gradient(90deg,#2bbbc9 0%,#74e8e5 56%,#f0d48e 100%);box-shadow:0 0 17px rgba(82,225,225,.56);transition:width .28s linear}
+#loading .loadmeta{align-items:center;color:#a9d0d5;font-size:10px}
+#loading .loadmeta b{color:#f5dc9c;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+#loading .loadsteps{gap:9px;margin-top:22px;color:#a7c7ce;font-size:9px}
+#loading .loadsteps span{flex:1;padding:8px 4px;border:1px solid rgba(155,226,229,.13);border-radius:9px;background:rgba(4,24,34,.5);white-space:nowrap}
+#loading .loadsteps span:before{color:#f0d48e}
+#loading .load-error{margin-top:18px;border-color:rgba(255,132,132,.35);background:rgba(65,24,34,.78)}
+#loading .retry-btn{min-height:39px;padding:8px 22px;background:linear-gradient(110deg,#b9ffff,#51d5dd);box-shadow:0 7px 22px rgba(57,207,215,.18)}
+@media(max-width:520px){#loading .loadbox{top:53%;width:calc(100% - 34px);padding:29px 20px 22px;border-radius:22px}#loading .ball{width:68px;height:68px;font-size:37px}#loading .brandtag{letter-spacing:3px}#loading .loadsteps{gap:5px;margin-top:18px}#loading .loadsteps span{font-size:8px;padding:7px 2px}}
+@media(max-height:650px){#loading .loadbox{top:51%;padding-top:18px;padding-bottom:17px}#loading .ball{width:54px;height:54px;font-size:30px;margin-bottom:8px}#loading #loadtext{margin-top:12px!important}#loading .loadsteps{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){#loading .loadbg,#loading .ball,#loading .loadbox{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -612,7 +641,7 @@ async function verifySystem(onStage){
  const source=await response.text();
  if(!source.includes('FOOTBALL')||!source.includes('id="auth"'))throw new Error('System shell check failed');
  await onStage(60,'فایل اصلی برنامه دریافت و بررسی شد');
- const assetUrl=new URL('assets/tunnel.svg',location.href);
+ const assetUrl=new URL('./assets/tunnel.svg',document.baseURI);
  const assetResponse=await fetchChecked(assetUrl.href);
  const svg=await assetResponse.text();
  if(!svg.includes('<svg')||!svg.includes('</svg>'))throw new Error('Loading artwork check failed');
