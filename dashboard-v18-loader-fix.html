@@ -891,7 +891,7 @@ async function messengerLoadList(){
 }
 function messengerRenderList(){
  const box=$('messengerList');if(!box)return;
- const ordered=[...messengerRows].sort((a,b)=>new Date(b.last?.created_at||b.last_message_at||0)-new Date(a.last?.created_at||a.last_message_at||0));
+ const priority={system:0,official:1,direct:2};const ordered=[...messengerRows].sort((a,b)=>{const pa=priority[a.kind]??3,pb=priority[b.kind]??3;if(pa!==pb)return pa-pb;return new Date(b.last?.created_at||b.last_message_at||0)-new Date(a.last?.created_at||a.last_message_at||0)});
  if(!ordered.length){box.innerHTML='<div class="messenger-empty">هنوز گفتگویی نداری. از «گفت‌وگوی جدید» یک مدیر باشگاه را پیدا کن.</div>';return}
  box.innerHTML=ordered.map(r=>{const label=r.kind==='system'?'پیام‌های سیستمی و تغییرات حساب':r.kind==='official'?'عضویت خودکار · اطلاعیه‌های رسمی':'گفتگوی خصوصی مدیران';const preview=r.last?.body||(r.kind==='system'?'پیام‌های تغییرات و رویدادهای حساب در اینجا نمایش داده می‌شود.':r.kind==='official'?'اخبار و اطلاعیه‌های رسمی فوتبالینو در اینجا منتشر می‌شود.':'هنوز پیامی ارسال نشده');return '<button class="messenger-item" onclick="messengerOpen(\''+r.id+'\')"><div class="messenger-avatar">'+messengerEscape(r.avatar)+'</div><div class="messenger-item-copy"><div class="messenger-item-top"><b>'+messengerEscape(r.displayTitle)+'</b><time>'+messengerTime(r.last?.created_at||r.last_message_at)+'</time></div><small style="display:block;opacity:.65;margin:2px 0">'+label+'</small><span class="messenger-preview">'+messengerEscape(preview)+'</span></div>'+(r.unread?'<span class="messenger-unread">'+r.unread+'</span>':'')+'</button>'}).join('');
 }
