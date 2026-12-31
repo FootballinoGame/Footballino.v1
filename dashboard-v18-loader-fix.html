@@ -1007,7 +1007,7 @@ function selectBadge(i){selectedBadge=i;document.querySelectorAll('.badgecard').
 function filterBadges(){let q=$('badgeSearch').value.toLowerCase(),cat=$('badgeCat').value;document.querySelectorAll('.badgecard').forEach((b)=>{let i=+b.dataset.i;b.classList.toggle('hidden',!(badgeName(i).toLowerCase().includes(q)||String(i+1).includes(q))||(cat!=='all'&&badgeCat(i)!==cat))})}
 const SUPABASE_URL='https://mstifsraunfsnuxyhgpi.supabase.co';
 const SUPABASE_KEY='sb_publishable_W5ndTOeNJYI3PfSKk81Sgw_CVYuG3l4';
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const sb=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 let loadBusy=false,loadingRun=0;
 function withTimeout(promise,ms,label){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label||'timeout')),ms)})]).finally(()=>clearTimeout(timer))}
 function setLoadProgress(value,label){$('loadfill').style.width=value+'%';$('loadpct').textContent=value.toLocaleString('fa-IR')+'٪';$('loadstage').textContent=label;$('loadtext').textContent=label}
@@ -1017,6 +1017,7 @@ async function startLoading(){
  $('loadError')?.remove();$('loading').classList.remove('out');$('loading').style.display='grid';$('auth').style.display='none';$('game').style.display='none';$('bottom').style.display='none';
  setLoadProgress(4,'در حال شروع فوتبالینو...');
  try{
+  if(!window.supabase||!sb)throw new Error('supabase-client-unavailable');
   if(!navigator.onLine)throw new Error('offline');
   const tasks=[
    {url:SUPABASE_URL+'/auth/v1/health',opts:{headers:{apikey:SUPABASE_KEY},cache:'no-store'},label:'برقراری ارتباط با سرور'},
@@ -1049,13 +1050,13 @@ async function startLoading(){
  }catch(err){
   if(run!==loadingRun)return;
   const offline=!navigator.onLine||err.message==='offline';
-  const timed=err.message==='timeout';
-  loadingError(offline?'ارتباط اینترنت برقرار نیست':timed?'اتصال بیش از حد طول کشید':'آماده‌سازی بازی کامل نشد',offline?'اتصال اینترنت را بررسی کن و دوباره تلاش کن.':timed?'پاسخ سرور دیر رسید. دوباره تلاش کن؛ این بار بارگذاری پس از زمان مشخص متوقف نمی‌ماند.':'دریافت اطلاعات یا فایل‌های ضروری بازی با مشکل روبه‌رو شد. کمی بعد دوباره تلاش کن.');
+  const timed=err.message==='timeout';const clientMissing=err.message==='supabase-client-unavailable';
+  loadingError(clientMissing?'کتابخانه اتصال بازی بارگذاری نشد':offline?'ارتباط اینترنت برقرار نیست':timed?'اتصال بیش از حد طول کشید':'آماده‌سازی بازی کامل نشد',clientMissing?'فایل اتصال به سرور از شبکه دریافت نشد. اینترنت یا مسدودکننده محتوا را بررسی کن و دوباره تلاش کن.':offline?'اتصال اینترنت را بررسی کن و دوباره تلاش کن.':timed?'پاسخ سرور دیر رسید. دوباره تلاش کن.':'دریافت اطلاعات یا فایل‌های ضروری بازی با مشکل روبه‌رو شد. کمی بعد دوباره تلاش کن.');
  }finally{if(run===loadingRun)loadBusy=false}
 }
 window.addEventListener('online',()=>{if($('loadError'))startLoading()});
 window.addEventListener('offline',()=>{if(!$('loading').classList.contains('out'))loadingError('ارتباط با دنیای فوتبال قطع شده!','اینترنتت را بررسی کن تا دوباره به فوتبالینو متصل شویم.')});
-sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){let np=prompt('رمز عبور جدید (حداقل ۸ نویسه):');if(np&&np.length>=8)sb.auth.updateUser({password:np}).then(({error})=>toast(error?authErrorFa(error):'رمز عبور با موفقیت تغییر کرد.'))}});
+if(sb)sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){let np=prompt('رمز عبور جدید (حداقل ۸ نویسه):');if(np&&np.length>=8)sb.auth.updateUser({password:np}).then(({error})=>toast(error?authErrorFa(error):'رمز عبور با موفقیت تغییر کرد.'))}});
 $('settingsClubAbout')?.addEventListener('input',updateAboutCounter);
 startLoading();
 // UI extras must never block the startup loader.
