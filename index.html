@@ -54,7 +54,7 @@ main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:cent
  </aside>
  <div class="form-side">
   <div class="form-head"><div class="small">به زمین بازی خوش آمدی</div><h1 id="formTitle">ورود به حساب کاربری</h1><p id="formSubtitle">برای ادامه، اطلاعات حساب خود را وارد کن.</p></div>
-  <div class="tabs"><button class="tab active" id="loginTab" type="button">ورود</button><button class="tab" id="registerTab" type="button">ساخت حساب</button></div>
+  <div class="tabs"><button class="tab active" id="loginTab" type="button">ورود</button><button class="tab" id="registerTab" type="button">ساخت تیم</button></div>
   <form id="authForm" novalidate>
    <div class="field"><label for="email">آدرس ایمیل</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></div>
    <div class="field"><label for="password">رمز عبور</label><div class="input-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور خود را وارد کن" required minlength="8"><button class="toggle-pass" id="togglePass" type="button">نمایش</button></div></div>
@@ -149,13 +149,13 @@ async function api(path,body,token){
  if(!res.ok){const e=new Error(data.msg||data.message||data.error_description||'ارتباط با سرور ناموفق بود.');e.code=data.code||data.error_code||'';throw e}
  return data;
 }
-function setBusy(b,label){submit.disabled=b;submit.textContent=b?label:(mode==='login'?'ورود به فوتبالینو':mode==='finish'?'تکمیل ساخت باشگاه':'ساخت حساب و باشگاه')}
+function setBusy(b,label){submit.disabled=b;submit.textContent=b?label:(mode==='login'?'ورود به فوتبالینو':mode==='finish'?'تکمیل ساخت باشگاه':'ساخت تیم')}
 function setMode(next){
  mode=next;const login=mode==='login';
  loginTab.classList.toggle('active',login);registerTab.classList.toggle('active',!login);
- title.textContent=login?'ورود به حساب کاربری':'ساخت حساب و باشگاه';
+ title.textContent=login?'ورود':'ساخت تیم';
  subtitle.textContent=login?'برای ادامه، اطلاعات حساب خود را وارد کن.':'ایمیل، رمز عبور و نام فارسی باشگاهت را وارد کن.';
- submit.innerHTML=login?'ورود به فوتبالینو <span aria-hidden="true">←</span>':'ساخت حساب و باشگاه <span aria-hidden="true">←</span>';
+ submit.innerHTML=login?'ورود به فوتبالینو <span aria-hidden="true">←</span>':'ساخت تیم <span aria-hidden="true">←</span>';
  options.style.display=login?'flex':'none';teamNameField.style.display=login?'none':'block';teamName.required=!login;
  password.autocomplete=login?'current-password':'new-password';verifyPanel.style.display='none';msg('');
 }
