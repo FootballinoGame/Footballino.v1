@@ -1034,6 +1034,23 @@ async function loadSettingsAccountEmail(){const el=$('settingsEmail');if(!el)ret
 function setClub(name){$('headerClub').textContent=name;$('teamMatch').textContent=name;$('lastTeam').textContent=name;$('profileClub').textContent=name}
 async function loadDiamondBalance(userId){await loadClubDashboard(userId)}
 
+async function revokeAllSessions(){
+ const btn=document.querySelector('button[onclick="revokeAllSessions()"]');
+ if(!sb){toast('ارتباط با سامانه ورود برقرار نیست.');return}
+ if(btn){btn.disabled=true;btn.textContent='در حال حذف نشست‌ها...'}
+ try{
+  const {error}=await sb.auth.signOut({scope:'global'});
+  if(error)throw error;
+  $('game').style.display='none';$('bottom').style.display='none';$('auth').style.display='block';
+  authMode('login');
+  toast('همه نشست‌های ورود باطل شدند؛ برای ادامه دوباره وارد شو.');
+ }catch(err){
+  console.error('revokeAllSessions:',err);
+  toast(authErrorFa(err)||'حذف نشست‌ها انجام نشد؛ دوباره تلاش کن.');
+ }finally{
+  if(btn){btn.disabled=false;btn.textContent='حذف همه نشست‌های فعال'}
+ }
+}
 async function logout(){await sb.auth.signOut();$('game').style.display='none';$('bottom').style.display='none';$('auth').style.display='block';authMode('login');toast('با موفقیت از حساب خارج شدی.')}
 function strengthCheck(){let p=$('regPass').value,s=0;if(p.length>=8)s++;if(/[A-Z]/.test(p)||/[آ-ی]/.test(p))s++;if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9آ-ی]/.test(p))s++;$('strengthBar').style.width=(s*25)+'%';$('strengthText').textContent=['بسیار ضعیف','ضعیف','متوسط','خوب','قوی'][s]}
 const categories=['beast','football','royal','nature','cosmic'],names=['اژدهای آذرخش','شاهین سپیده','گرگ سایه','شیر آتشین','ققنوس زرین','عقاب توفان','گوزن کهکشانی','نگهبان دروازه','توپ ستاره‌ای','تاج آهنین','نیزه آبی','پلنگ شب'];const colors=[['#d9b45c','#8a421e','#25130e'],['#7de4ee','#14516d','#071d31'],['#e8e2d0','#8d263e','#24101a'],['#86c89c','#16563f','#08271e'],['#bd9cff','#483078','#160e2b'],['#f28a58','#852b22','#250c14']];function crestSVG(i){let c=colors[i%colors.length],shape=i%5;let outer=shape===0?'M50 4 L88 17 L84 62 Q79 84 50 98 Q21 84 16 62 L12 17Z':shape===1?'M50 3 Q90 4 91 42 Q90 78 50 97 Q10 78 9 42 Q10 4 50 3Z':shape===2?'M50 4 L91 30 L78 83 L50 97 L22 83 L9 30Z':shape===3?'M50 4 L88 22 L78 70 L50 96 L22 70 L12 22Z':'M50 4 C90 5 95 25 85 61 L50 97 L15 61 C5 25 10 5 50 4Z';let sym=['♞','🦅','🐺','🦁','🔥','⚡','🦌','🛡️','⚽','♛','⚔','🐆'][i%12];return `<svg viewBox="0 0 100 105" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="a${i}" x2="1" y2="1"><stop stop-color="${c[0]}"/><stop offset=".48" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient><filter id="s${i}"><feGaussianBlur stdDeviation="2"/></filter></defs><path d="${outer}" fill="#000" opacity=".6" transform="translate(0 3)"/><path d="${outer}" fill="url(#a${i})" stroke="${c[0]}" stroke-width="4"/><path d="${outer}" fill="none" stroke="#fff9" stroke-width="1.5" transform="translate(0 0) scale(.86) translate(8 8)"/><path d="M50 14 L80 29 L74 62 L50 85 L26 62 L20 29Z" fill="${c[2]}" stroke="${c[0]}" stroke-width="1.5"/><text x="50" y="61" text-anchor="middle" font-size="${i%3===0?37:33}" fill="${c[0]}" stroke="#fff6" stroke-width=".7">${sym}</text><path d="M25 75 Q50 87 75 75" fill="none" stroke="${c[0]}" stroke-width="2"/><circle cx="50" cy="12" r="3" fill="#fff5"/></svg>`}
