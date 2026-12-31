@@ -729,6 +729,49 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
 @media(max-width:430px){#auth .auth-visual{min-height:150px;padding:14px 17px}#auth .auth-visual-copy h2{font-size:23px}#auth .auth-visual-copy p{display:none}#auth .auth-visual-rule{margin:8px 0}#auth .auth-visual-stats small{font-size:8px}#auth .auth-panel{padding:12px 10px}#auth .authcard{padding:16px 13px}#auth .badgegrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-height:760px) and (min-width:821px){#auth .auth-shell{min-height:0}#auth .auth-visual{min-height:640px}}
 
+
+/* Mobile auth layout: compact hero above a fully visible form */
+@media(max-width:760px){
+ #auth{position:fixed;inset:0;display:none;place-items:start center;overflow-x:hidden;overflow-y:auto;padding:12px 10px 24px;background:#04111b url('./assets/stadium.svg') center/cover no-repeat;-webkit-overflow-scrolling:touch}
+ #auth .auth-shell{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:560px;min-width:0;min-height:0;height:auto;margin:0;border-radius:20px;overflow:hidden}
+ #auth .auth-visual{min-width:0;min-height:0;padding:17px 19px 15px;background:linear-gradient(180deg,#061724b8,#061724e8),url('./assets/stadium.svg') center 42%/cover}
+ #auth .auth-visual-top{gap:14px;font-size:12px;letter-spacing:2px}
+ #auth .auth-orbit{flex:0 0 34px;width:34px;height:34px;font-size:18px}
+ #auth .auth-visual-top i{font-size:7px;letter-spacing:1.7px}
+ #auth .auth-visual-copy{max-width:none;margin:0;padding:16px 0 0}
+ #auth .auth-kicker{font-size:8px;letter-spacing:1.5px}
+ #auth .auth-visual-copy h2{margin:8px 0 5px;font-size:clamp(22px,6vw,29px);line-height:1.5;letter-spacing:0;text-align:right}
+ #auth .auth-visual-copy p{max-width:none;margin:5px 0 8px;font-size:10px;line-height:1.9;text-align:right}
+ #auth .auth-visual-rule{margin:9px 0;width:100%}
+ #auth .auth-visual-stats{gap:20px}
+ #auth .auth-visual-stats b{font-size:15px}
+ #auth .auth-visual-stats small{font-size:8px}
+ #auth .auth-visual-bottom{margin-top:10px;font-size:7px;letter-spacing:1px}
+ #auth .auth-panel{min-width:0;padding:13px 12px 17px;justify-content:flex-start;background:linear-gradient(145deg,rgba(7,31,43,.98),rgba(4,17,29,.99))}
+ #auth .auth-panel-head{margin:0 2px 10px;font-size:9px}
+ #auth .authcard{width:100%;max-width:none;margin:0;padding:16px 14px;border-radius:16px}
+ #auth .authbrand{font-size:22px;letter-spacing:3px}
+ #auth .authsub{margin:2px 0 12px;font-size:7px}
+ #auth .form-head{margin-bottom:11px}
+ #auth .form-head h1{font-size:20px;margin:5px 0}
+ #auth .form-head p{font-size:10px}
+ #auth .tabs{margin-bottom:12px}
+ #auth .tabs button{min-height:40px}
+ #auth .field{margin-bottom:10px}
+ #auth .field input,#auth .field select{min-height:45px}
+ #auth .submit,#auth #submitBtn{min-height:47px}
+ #auth .fineprint{margin-top:10px;font-size:9px;line-height:1.7}
+ #auth .auth-support-note{margin-top:9px;font-size:10px}
+ #auth .auth-panel-foot{display:none}
+}
+@media(max-width:380px){
+ #auth{padding:8px 7px 18px}
+ #auth .auth-visual{padding:14px}
+ #auth .auth-visual-copy h2{font-size:22px}
+ #auth .auth-visual-stats{gap:12px}
+ #auth .auth-panel{padding:10px 8px 14px}
+}
+
 </style>
 </head>
 <body>
@@ -747,7 +790,7 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
 <section id="auth" aria-label="ورود به فوتبالینو">
  <div class="auth-shell">
   <aside class="auth-visual" aria-label="فضای سینمایی فوتبالینو">
-   <div class="auth-visual-top"><span class="auth-orbit">F</span><span>FOOTBALLINO <i>CLUB MANAGEMENT</i></span></div>
+   <div class="auth-visual-top"><span class="auth-orbit">⚽</span><span>FOOTBALLINO <i>CLUB MANAGEMENT</i></span></div>
    <div class="auth-visual-copy">
     <div class="auth-kicker"><span></span> THE NEXT ERA OF FOOTBALL</div>
     <h2>باشگاهت را بساز.<br><em>تاریخش را بنویس.</em></h2>
