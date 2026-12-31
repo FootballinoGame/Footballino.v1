@@ -854,6 +854,34 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
 #auth .crest-selected,#auth .badge-tools{border:1px solid #8de7eb44!important;border-radius:14px!important;background:linear-gradient(145deg,rgba(184,237,246,.12),rgba(4,22,34,.48))!important}
 @media(max-width:600px){#auth{align-items:start!important;padding:12px 10px 22px!important}#auth .auth-shell{margin:auto!important}#auth .auth-panel-head{padding:22px 15px 7px!important}#auth .authcard{padding:12px 18px 24px!important}#auth .form-head h1{font-size:23px!important}#auth .tabs .tab{min-height:44px!important}}
 </style>
+<style id="footballino-compact-emblems">
+/* Compact emblem picker — smaller crest tiles, denser grid, premium turquoise styling */
+#auth .crest-picker{padding:10px!important;border:1px solid rgba(111,225,235,.22)!important;border-radius:16px!important;background:linear-gradient(145deg,rgba(17,55,70,.72),rgba(4,19,30,.92))!important;box-shadow:inset 0 1px rgba(255,255,255,.05),0 10px 24px rgba(0,0,0,.18)!important}
+#auth .crest-picker-label{font-size:10px!important;margin-bottom:7px!important;color:#bcecf0!important}
+#auth .crest-selected{gap:9px!important;padding:7px 9px!important;border-radius:12px!important;background:linear-gradient(110deg,rgba(93,221,231,.12),rgba(5,24,37,.8))!important}
+#auth #emblemPreview{width:42px!important;height:46px!important;flex:0 0 42px!important}
+#auth .crest-selected-copy{gap:2px!important}
+#auth .crest-selected-copy strong{font-size:10px!important;color:#f0d79d!important}
+#auth .crest-selected-copy small{font-size:8px!important;color:#9bbcc6!important}
+#auth .crest-selected .text-btn{padding:6px 9px!important;border-radius:9px!important;font-size:9px!important;color:#9df2f2!important}
+#auth .badge-tools{gap:6px!important;margin:7px 0 5px!important}
+#auth .badge-tools input,#auth .badge-tools select{height:33px!important;border-radius:9px!important;padding:0 8px!important;font-size:9px!important;border-color:rgba(111,225,235,.25)!important;background:#071e2b!important}
+#auth .badgegrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;max-height:158px!important;padding:3px!important;border:1px solid rgba(111,225,235,.18)!important;border-radius:12px!important;background:linear-gradient(145deg,rgba(4,18,29,.92),rgba(10,39,52,.75))!important}
+#auth .badgecard{gap:2px!important;min-height:0!important;padding:5px 2px 4px!important;border-radius:9px!important;border:1px solid rgba(126,220,229,.18)!important;background:linear-gradient(145deg,rgba(190,250,255,.08),rgba(4,20,32,.92))!important;font-size:7px!important;line-height:1.35!important;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease!important}
+#auth .badgecard svg{width:32px!important;height:35px!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55)) drop-shadow(0 0 5px rgba(83,211,222,.12))!important}
+#auth .badgecard.selected{border:1px solid #f0d18a!important;box-shadow:0 0 0 1px rgba(240,209,138,.22),0 0 12px rgba(240,209,138,.22)!important;background:linear-gradient(145deg,rgba(240,209,138,.16),rgba(5,24,37,.96))!important}
+#auth .badgecard:active{transform:scale(.94)!important}
+@media(max-width:600px){
+ #auth .crest-picker{padding:8px!important}
+ #auth .badgegrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;max-height:145px!important;gap:4px!important}
+ #auth .badgecard svg{width:29px!important;height:32px!important}
+ #auth .badgecard{padding:4px 1px!important;font-size:6.5px!important}
+ #auth .crest-selected .text-btn{padding:6px 7px!important}
+}
+@media(max-width:360px){
+ #auth .badgegrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+</style>
 </head>
 <body>
 <div class="scene" aria-hidden="true"><div class="beam left"></div><div class="beam right"></div><div class="stands"></div><div class="pitch"></div><div class="noise"></div></div>
