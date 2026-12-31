@@ -317,6 +317,75 @@ body{background:radial-gradient(ellipse at 50% -10%,#14516a 0,transparent 42%),l
 #auth .badgecard.selected{border:2px solid #f1cf7c;box-shadow:0 0 16px #e9c16a66}
 @media(min-width:650px){#auth .badgegrid{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:420px){#auth{padding:14px 11px 26px}.authcard{margin:2vh auto 16px;padding:19px 17px;border-radius:23px}}
+
+/* V15 ZIP visual system — applied consistently to auth and game */
+:root{--bg:#061522;--panel:#0b2638;--cyan:#62e8ef;--ice:#e8fbff;--muted:#91aebc;--line:#a6f5f533;--gold:#f2c66d;--deep:#03101b;--lime:#62e8ef;--lime2:#36bccc;--white:#e8fbff}
+html,body{background:radial-gradient(ellipse at 50% -10%,#14516a 0,transparent 42%),linear-gradient(180deg,#071827,#06121e 75%,#040c15);color:var(--ice);font-family:Vazirmatn,Tahoma,sans-serif}
+.scene{background:radial-gradient(ellipse at 50% 20%,#14516a55,transparent 44%),linear-gradient(180deg,#071827,#06121e 75%,#040c15)}
+.scene:before{background:radial-gradient(ellipse at 12% 13%,#d9ffff18,transparent 17%),radial-gradient(ellipse at 88% 13%,#d9ffff15,transparent 17%),linear-gradient(180deg,transparent 35%,#02091088 100%)}
+#auth{background:linear-gradient(#04111ddd,#04111df2),url('assets/stadium.svg') center/cover}
+.authcard{width:min(100%,540px);margin:2vh auto 18px;padding:clamp(18px,4vw,26px);border-radius:26px;background:linear-gradient(145deg,#0e2b3bef,#06131fee);border:1px solid #a6f5f055;box-shadow:0 25px 80px #000a,inset 0 1px #fff2,0 0 48px #25cddd20;backdrop-filter:blur(20px) saturate(145%)}
+.authbrand{font-size:clamp(29px,8vw,38px);letter-spacing:5px;color:#f2d38c;text-shadow:0 2px #fff4,0 7px 22px #eac66c55}
+.authsub{letter-spacing:4px;color:#91b6c4;margin:2px 0 24px}
+#auth .form-head h1{font-size:clamp(21px,5vw,26px);line-height:1.5}
+#auth .form-head p{font-size:12px;line-height:2}
+#auth .tabs{margin:18px 0 22px;padding:5px;border-radius:17px;background:#020d17;border:1px solid #a6f5f522}
+#auth .tabs button{min-height:48px;font-size:12px;border-radius:12px}
+#auth .field{margin:15px 0}
+#auth .field label{font-size:11px;color:#d5eff2;margin-bottom:8px}
+#auth .field input{min-height:54px;border-radius:15px;background:linear-gradient(145deg,#173544,#071a27);border:1px solid #9ad9e344;padding:0 16px;font-size:14px}
+#auth .field input:focus{border-color:#8ff0ef;box-shadow:0 0 0 4px #8ff0ef16,0 8px 25px #0004}
+#auth .field input::placeholder{color:#7896a2}
+#auth .toggle-pass{min-width:82px;border-radius:14px;background:linear-gradient(145deg,#1b3b4b,#0a202d);border:1px solid #9deef044;color:#bafaff}
+#auth .submit{min-height:56px;border-radius:15px;background:linear-gradient(110deg,#d9ffff,#70e8ed 48%,#36bccc);border:1px solid #c4ffffaa;color:#06202b;font-size:13px;box-shadow:inset 0 1px #fff,0 10px 28px #26d3e544,0 0 22px #35d4e522}
+#auth .submit:hover{transform:translateY(-2px);filter:brightness(1.06)}
+#auth .text-btn{color:#83edf0}
+#auth .row-between{color:#9bb9c3}
+#auth .crest-picker{border-radius:18px;background:linear-gradient(135deg,#d9ffff13,#071827e8);border:1px solid #a6f5f044;box-shadow:inset 0 1px #fff2,0 12px 28px #0003;padding:13px}
+#auth .crest-selected{border-radius:15px;background:linear-gradient(135deg,#d9ffff12,#061522cc);border-color:#a6f5f044;padding:11px}
+#auth #emblemPreview{width:76px!important;height:82px!important}
+#auth #emblemPreview svg{filter:drop-shadow(0 6px 10px #000a) drop-shadow(0 0 10px #62e8ef44)}
+#auth .badge-tools input,#auth .badge-tools select{height:43px;border-radius:12px;background:linear-gradient(145deg,#123244,#061522);border-color:#a6f5f044;color:#e8fbff;font-size:11px}
+#auth .badgegrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:310px;padding:5px;scrollbar-color:#3b9ca9 #071b28}
+#auth .badgecard{min-height:119px;padding:9px 4px 8px;border-radius:16px;border:1px solid #a6f5f044;background:linear-gradient(145deg,#ffffff14,#0b293bd9 58%,#061522);color:#dffaff;font-size:9px;line-height:1.7;box-shadow:inset 0 1px #fff2,0 7px 17px #0004;transition:transform .18s,border-color .18s,box-shadow .18s}
+#auth .badgecard svg{width:65px;height:72px;filter:drop-shadow(0 5px 7px #000a)}
+#auth .badgecard.selected{border:2px solid #f2c66d;background:linear-gradient(145deg,#f2c66d22,#0b293b);box-shadow:0 0 0 2px #f2c66d22,0 0 24px #e9c16a66,inset 0 1px #fff4}
+#auth .badgecard:active{transform:scale(.96)}
+#auth .fineprint{color:#8caebb;line-height:2.1}
+#auth .auth-support-note{background:linear-gradient(135deg,#d9ffff12,#03111c99);border-color:#a6f5f033;border-radius:15px;color:#a6c1ca}
+#auth .support-link{color:#79f0f0}
+#auth .message{min-height:20px;line-height:1.8}
+/* Main game: consistent glass panels, typography, navigation and action controls */
+#game{color:#e8fbff}
+#game .top{background:linear-gradient(110deg,#0d3446ed,#071927f2);border:1px solid #8cecf044;border-radius:20px;box-shadow:0 12px 35px #0008;backdrop-filter:blur(22px)}
+#game .clubname{color:#f4feff;text-shadow:0 1px #fff,0 3px 0 #34788a,0 6px 16px #36d8e766}
+#game .clubsub,#game .muted,#game .small{color:#91aebc}
+#game .glass,#game .panel{background:linear-gradient(135deg,#d9ffff13,#0d2b40c9 52%,#071827e8);border:1px solid #a6f5f533;border-radius:20px;box-shadow:inset 0 1px #fff2,0 16px 38px #0005;backdrop-filter:blur(18px)}
+#game .panel{padding:16px}
+#game h1,#game h2,#game h3,#game h4{color:#e8fbff;font-weight:900;letter-spacing:-.2px}
+#game p{color:#b3cbd4;line-height:1.95}
+#game .section-title h2{font-size:16px;color:#e8fbff}
+#game .rowitem{border-bottom:1px solid #b4f7f21c;color:#d5edf2;padding:13px 6px;font-size:12px}
+#game .rowitem b{color:#f2c66d}
+#game .tile{border:1px solid #a6f5f044;border-radius:17px;background:linear-gradient(145deg,#ffffff14,#0b2538);color:#dffaff;box-shadow:inset 0 1px #fff2,0 9px 20px #0004}
+#game .tile b{color:#62e8ef}
+#game .stat{border:1px solid #a6f5f033;border-radius:15px;background:linear-gradient(145deg,#ffffff10,#071b2a)}
+#game .stat b{color:#f2c66d}
+#game .stat small{color:#91aebc}
+#game button.primary,#game .primary{border:1px solid #9df9f8aa;border-radius:14px;background:linear-gradient(100deg,#d9ffff,#70e8ed 48%,#36bccc);color:#082331;font-weight:900;box-shadow:inset 0 1px #fff,0 7px 20px #26d3e544}
+#game button:not(.primary):not(.navitem):not(.more){border-radius:12px}
+#game .iconbtn{border:1px solid #a6f5f044;background:linear-gradient(145deg,#ffffff22,#0b3044aa);color:#c9fbff;box-shadow:inset 0 1px #fff3,0 5px 12px #0004}
+#game .bottom{background:#071b2bef;border:1px solid #9cf0ee55;box-shadow:0 12px 40px #000b;backdrop-filter:blur(22px)}
+#game .navitem{color:#94b1bf}
+#game .navitem.active{color:#07202a;background:linear-gradient(140deg,#d9ffff,#56dbe5);box-shadow:inset 0 1px #fff,0 4px 15px #3adbe544}
+#game .subnav button,#game .chip{border:1px solid #a6f5f044;background:#ffffff0b;border-radius:12px;color:#b9d8e1}
+#game .subnav button.active{background:linear-gradient(120deg,#d9ffff,#59dce5);color:#06202c;font-weight:900}
+#game .game{border:1px solid #b8f3f233;background:linear-gradient(100deg,#ffffff12,#0b293bd9);border-radius:15px}
+#game .result,#game .score{color:#f2c66d}
+#game .toast{background:#102e40;border:1px solid #7be8eb66;color:#e8fbff;border-radius:14px}
+#game .festival,#game .match{border:1px solid #a6f5f055;border-radius:20px;box-shadow:0 14px 30px #0005}
+@media(max-width:430px){#auth{padding:12px 10px 28px}.authcard{margin:1vh auto 12px;padding:18px 15px;border-radius:23px}#auth .badgecard{min-height:108px}#auth .badgecard svg{width:59px;height:66px}}
+@media(min-width:650px){#auth .badgegrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
