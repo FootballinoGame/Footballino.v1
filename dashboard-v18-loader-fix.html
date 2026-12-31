@@ -695,7 +695,7 @@ main#game>#profile.page.active{display:grid!important}
  <div id="messengerListView" class="messenger-list-view"><div id="messengerList" class="messenger-list"><div class="messenger-empty">در حال دریافت گفتگوها…</div></div></div>
  <div id="messengerChatView" class="messenger-chat-view hidden">
   <div class="messenger-chat-head"><button class="messenger-back" onclick="messengerBack()">‹</button><div class="messenger-avatar" id="messengerChatAvatar">💬</div><div class="messenger-chat-title"><b id="messengerChatTitle">گفتگو</b><small id="messengerChatSubtitle">پیام‌رسان فوتبالینو</small></div></div>
-  <div id="messengerMessages" class="messenger-messages"><div class="messenger-empty">پیامی وجود ندارد.</div></div>
+  <div id="messengerChannelAdminComposer" class="panel glass hidden" style="padding:10px;margin:8px 10px"><b>انتشار پست در کانال رسمی</b><textarea id="messengerChannelPostText" class="messenger-search" rows="3" maxlength="4000" placeholder="متن پست کانال را بنویس…" style="width:100%;margin-top:8px"></textarea><button class="messenger-new" onclick="messengerPublishChannelPost()">📣 انتشار پست</button></div><div id="messengerMessages" class="messenger-messages"><div class="messenger-empty">پیامی وجود ندارد.</div></div>
   <form class="messenger-compose" onsubmit="messengerSend(event)"><textarea id="messengerInput" rows="1" maxlength="4000" placeholder="پیامت را بنویس…" required></textarea><button type="submit" aria-label="ارسال پیام">➤</button></form>
  </div>
  <div id="messengerNewView" class="messenger-new-view hidden"><div class="messenger-chat-head"><button class="messenger-back" onclick="messengerBack()">‹</button><b>گفتگوی جدید</b></div><input id="messengerSearch" class="messenger-search" placeholder="جستجوی نام باشگاه…" oninput="messengerSearchClubs()"><div id="messengerClubResults" class="messenger-list"></div></div>
@@ -856,6 +856,12 @@ async function messengerHandleIncoming(m){
   try{const opts={body:String(m.body||'').slice(0,120),tag:'footballino-'+m.id,icon:'./icon-192.png',data:{conversationId:m.conversation_id}};const reg=('serviceWorker' in navigator)?await navigator.serviceWorker.getRegistration('./'):null;if(reg?.active){await reg.showNotification(name+' به تو پیام داد',opts)}else{const n=new Notification(name+' به تو پیام داد',opts);n.onclick=()=>{window.focus();openPage('messages');messengerOpen(m.conversation_id,true);n.close()}}}catch(e){console.warn('notification display',e)}
  }else if(document.visibilityState==='visible'){toast(name+' به تو پیام داد')}
 }
+async function messengerPublishChannelPost(){
+ if(!messengerIsAdmin){toast('فقط مدیریت فوتبالینو می‌تواند در کانال پست منتشر کند.');return}
+ const input=$('messengerChannelPostText'),body=(input?.value||'').trim();if(!body){toast('متن پست را بنویس.');return}
+ const r=await sb.rpc('messenger_admin_broadcast',{p_kind:'official',p_body:body});if(r.error){console.error(r.error);toast('انتشار پست انجام نشد.');return}
+ input.value='';toast('پست در کانال رسمی منتشر شد.');await messengerLoadList();if(messengerActiveId)await messengerOpen(messengerActiveId,false);
+}
 async function messengerAdminBroadcast(){
  if(!messengerIsAdmin)return;
  const kind=$('messengerBroadcastKind')?.value||'official',input=$('messengerBroadcastText'),body=(input?.value||'').trim();
@@ -901,6 +907,7 @@ async function messengerOpen(id,show=true){
  const unread=(q.data||[]).filter(m=>m.sender_id!==messengerUserId&&!m.read_at).map(m=>m.id);
  if(unread.length){const upd=await sb.from('messenger_messages').update({read_at:new Date().toISOString()}).in('id',unread);if(upd.error)console.warn('mark read',upd.error);else{const r=messengerRows.find(x=>x.id===id);if(r)r.unread=0;messengerRenderList()}}
  const canSend=row.kind==='direct';
+ const channelAdmin=$('messengerChannelAdminComposer');if(channelAdmin)channelAdmin.classList.toggle('hidden',!(row.kind==='official'&&messengerIsAdmin));
  $('messengerInput').disabled=!canSend;$('messengerInput').placeholder=canSend?'پیامت را بنویس…':'این بخش فقط برای دریافت پیام است.';$('messengerChatView').querySelector('button[type="submit"]')?.toggleAttribute('disabled',!canSend);
 }
 async function messengerSend(e){
