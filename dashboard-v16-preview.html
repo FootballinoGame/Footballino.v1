@@ -194,6 +194,7 @@ function socialOpen(title,desc){$('socialInfo').innerHTML='<h3>'+title+'</h3><p 
 
 let games=[],gameEventsById={},nextMatchAt=null,secs=0;
 const matchTypeFa={league:'لیگ',friendly:'دوستانه',cup:'حذفی'};
+function fitWalletNumbers(){for(const id of ['diamondBalance','coinBalance']){const el=$(id);if(!el)continue;const n=String(el.textContent||'').length;el.style.fontSize=Math.max(7,Math.min(12,12-(n>7?(n-7)*.65:0)))+'px'}}
 function fmtDateFa(v){if(!v)return 'تاریخ تعیین نشده';return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(v))}
 function fmtTimeFa(v){if(!v)return '';return new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit'}).format(new Date(v))}
 function emptyHTML(msg){return '<div class="panel glass" style="text-align:center;padding:18px;color:#a8cbd6">'+msg+'</div>'}
@@ -227,6 +228,7 @@ async function loadClubDashboard(userId){
  for(const q of [wallet,state,scheduled,completed,history,facilities])if(q.error)throw q.error;
  $('diamondBalance').textContent=Number(wallet.data?.diamonds??0).toLocaleString('fa-IR');
  $('coinBalance').textContent=Number(wallet.data?.coins??0).toLocaleString('fa-IR');
+ fitWalletNumbers();
  $('teamEnergy').textContent=Number(state.data?.team_energy??0).toLocaleString('fa-IR')+'٪';
  $('trainingLeft').textContent=Number(state.data?.training_remaining??0).toLocaleString('fa-IR');
  const upcoming=scheduled.data?.[0]||null,previous=completed.data?.[0]||null;
