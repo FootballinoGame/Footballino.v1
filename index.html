@@ -963,7 +963,6 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
      <label for="recoveryCode" style="display:block;font-size:11px;margin:8px 0">کد ۶ رقمی ایمیل</label><input id="recoveryCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="کد تأیید" style="width:100%;height:46px;border-radius:10px;border:1px solid var(--line);background:#101a20;color:white;padding:0 12px;direction:ltr;text-align:center;letter-spacing:5px;font-size:18px">
      <label for="recoveryNewPassword" style="display:block;font-size:11px;margin:12px 0 7px">رمز عبور جدید</label><input id="recoveryNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="حداقل ۸ نویسه" style="width:100%;height:46px;border-radius:10px;border:1px solid var(--line);background:#101a20;color:white;padding:0 12px">
      <label for="recoveryConfirmPassword" style="display:block;font-size:11px;margin:12px 0 7px">تکرار رمز جدید</label><input id="recoveryConfirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="تکرار رمز جدید" style="width:100%;height:46px;border-radius:10px;border:1px solid var(--line);background:#101a20;color:white;padding:0 12px">
-     <button id="sendRecoveryCodeBtn" type="button" class="submit" style="width:100%;margin-top:12px">ارسال کد تأیید</button>
      <button id="confirmRecoveryBtn" type="button" class="submit" style="width:100%;margin-top:9px">تأیید کد و ثبت رمز جدید</button>
      <button id="cancelRecoveryBtn" type="button" class="text-btn" style="width:100%;margin-top:10px">بازگشت به ورود</button>
     </div>
@@ -1164,19 +1163,19 @@ const recoveryCode=document.getElementById('recoveryCode');
 const recoveryNewPassword=document.getElementById('recoveryNewPassword');
 const recoveryConfirmPassword=document.getElementById('recoveryConfirmPassword');
 const recoveryEmail=()=>document.getElementById('email').value.trim().toLowerCase();
-document.getElementById('forgot').addEventListener('click',()=>{
- const email=recoveryEmail();
+document.getElementById('forgot').addEventListener('click',async()=>{
+ const email=recoveryEmail(),btn=document.getElementById('forgot');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg('ابتدا ایمیل معتبرت را وارد کن.');return}
- recoveryPanel.style.display='block';document.getElementById('sendRecoveryCodeBtn').style.display='block';document.getElementById('confirmRecoveryBtn').style.display='block';
- msg('برای دریافت کد ۶ رقمی، دکمه ارسال کد تأیید را بزن.');
-});
-document.getElementById('sendRecoveryCodeBtn').addEventListener('click',async()=>{
- const email=recoveryEmail(),btn=document.getElementById('sendRecoveryCodeBtn');
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg('ایمیل معتبر حساب را وارد کن.');return}
+ recoveryPanel.style.display='block';
+ const confirmBtn=document.getElementById('confirmRecoveryBtn');
+ confirmBtn.style.display='block';
  btn.disabled=true;btn.textContent='در حال ارسال کد...';
- try{await api('/auth/v1/recover',{email});msg('اگر این ایمیل حساب داشته باشد، کد ۶ رقمی برایش ارسال می‌شود. صندوق ورودی و هرزنامه را بررسی کن.')}
- catch(e){msg(e.message)}
- finally{btn.disabled=false;btn.textContent='ارسال دوباره کد تأیید'}
+ msg('در حال ارسال کد تأیید به ایمیل...');
+ try{
+  await api('/auth/v1/recover',{email});
+  msg('اگر این ایمیل حساب داشته باشد، کد ۶ رقمی ارسال شده است. صندوق ورودی و هرزنامه را بررسی کن.');
+ }catch(e){msg(translateError(e))}
+ finally{btn.disabled=false;btn.textContent='فراموشی رمز عبور'}
 });
 document.getElementById('confirmRecoveryBtn').addEventListener('click',async()=>{
  const email=recoveryEmail(),token=recoveryCode.value.trim(),passwordValue=recoveryNewPassword.value;
