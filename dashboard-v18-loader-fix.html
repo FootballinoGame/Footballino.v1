@@ -830,6 +830,10 @@ async function messengerInit(){
  const {data:off,error:offErr}=await sb.from('messenger_conversations').select('id').eq('kind','official').eq('participant_a',user.id).maybeSingle();
  if(offErr)throw offErr;
  if(!off){const made=await sb.from('messenger_conversations').insert({kind:'official',participant_a:user.id,title:'کانال رسمی Footballino'}).select('id').single();if(made.error)throw made.error;await sb.from('messenger_messages').insert({conversation_id:made.data.id,sender_id:null,body:'به کانال رسمی Footballino خوش آمدی! اطلاعیه‌ها و خبرهای رسمی بازی را از اینجا دنبال کن. 📣'})}
+ const {data:ensureRows,error:ensureErr}=await sb.from('messenger_conversations').select('id,kind').eq('participant_a',user.id).in('kind',['system','official']);
+ if(ensureErr)throw ensureErr;
+ const existingKinds=new Set((ensureRows||[]).map(x=>x.kind));
+ for(const kind of ['system','official']){if(!existingKinds.has(kind)){const title=kind==='system'?'Footballino':'کانال رسمی Footballino';const made=await sb.from('messenger_conversations').insert({kind,participant_a:user.id,title}).select('id').single();if(made.error)throw made.error;const body=kind==='system'?'صندوق پیام‌های سیستمی فعال شد. تغییرات حساب، رویدادهای مهم و اطلاعیه‌های مدیریتی در این بخش قرار می‌گیرند.':'عضویت خودکار در کانال رسمی Footballino انجام شد. اخبار و اطلاعیه‌های رسمی بازی در این بخش منتشر می‌شوند.';await sb.from('messenger_messages').insert({conversation_id:made.data.id,sender_id:null,body})}}
  await messengerLoadList();
  if(messengerRealtime)sb.removeChannel(messengerRealtime);
  messengerRealtime=sb.channel('footballino-messenger-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messenger_messages'},payload=>{messengerHandleIncoming(payload.new).catch(e=>console.warn('notification',e));messengerLoadList().catch(()=>{})}).subscribe();
@@ -881,8 +885,10 @@ async function messengerLoadList(){
 }
 function messengerRenderList(){
  const box=$('messengerList');if(!box)return;
- if(!messengerRows.length){box.innerHTML='<div class="messenger-empty">هنوز گفتگویی نداری. از «گفت‌وگوی جدید» یک مدیر باشگاه را پیدا کن.</div>';return}
- box.innerHTML=messengerRows.map(r=>'<button class="messenger-item" onclick="messengerOpen(\''+r.id+'\')"><div class="messenger-avatar">'+messengerEscape(r.avatar)+'</div><div class="messenger-item-copy"><div class="messenger-item-top"><b>'+messengerEscape(r.displayTitle)+'</b><time>'+messengerTime(r.last?.created_at||r.last_message_at)+'</time></div><span class="messenger-preview">'+messengerEscape(r.last?.body||'هنوز پیامی ارسال نشده')+'</span></div>'+(r.unread?'<span class="messenger-unread">'+r.unread+'</span>':'')+'</button>').join('');
+ const priority={system:0,official:1,direct:2};
+ const ordered=[...messengerRows].sort((a,b)=>{const pa=priority[a.kind]??3,pb=priority[b.kind]??3;if(pa!==pb)return pa-pb;return new Date(b.last?.created_at||b.last_message_at||0)-new Date(a.last?.created_at||a.last_message_at||0)});
+ if(!ordered.length){box.innerHTML='<div class="messenger-empty">هنوز گفتگویی نداری. از «گفت‌وگوی جدید» یک مدیر باشگاه را پیدا کن.</div>';return}
+ box.innerHTML=ordered.map(r=>{const label=r.kind==='system'?'پیام‌های سیستمی و تغییرات حساب':r.kind==='official'?'عضویت خودکار · اطلاعیه‌های رسمی':'گفتگوی خصوصی مدیران';const preview=r.last?.body||(r.kind==='system'?'پیام‌های تغییرات و رویدادهای حساب در اینجا نمایش داده می‌شود.':r.kind==='official'?'اخبار و اطلاعیه‌های رسمی فوتبالینو در اینجا منتشر می‌شود.':'هنوز پیامی ارسال نشده');return '<button class="messenger-item" onclick="messengerOpen(\''+r.id+'\')"><div class="messenger-avatar">'+messengerEscape(r.avatar)+'</div><div class="messenger-item-copy"><div class="messenger-item-top"><b>'+messengerEscape(r.displayTitle)+'</b><time>'+messengerTime(r.last?.created_at||r.last_message_at)+'</time></div><small style="display:block;opacity:.65;margin:2px 0">'+label+'</small><span class="messenger-preview">'+messengerEscape(preview)+'</span></div>'+(r.unread?'<span class="messenger-unread">'+r.unread+'</span>':'')+'</button>'}).join('');
 }
 async function messengerOpen(id,show=true){
  const row=messengerRows.find(r=>r.id===id);if(!row)return;
