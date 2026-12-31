@@ -679,8 +679,8 @@ main#game>#profile.page.active{display:grid!important}
  <div class="profile-section glass">
   <div class="profile-section-title"><span>🎽 لباس‌های رسمی باشگاه</span></div>
   <div class="profile-kits">
-   <div class="profile-kit"><svg viewBox="0 0 120 120" role="img" aria-label="لباس اول"><path d="M37 15 17 26 5 48 22 59 31 45 31 108 89 108 89 45 98 59 115 48 103 26 83 15Q60 28 37 15Z" fill="#b51e2b" stroke="#f2d18a" stroke-width="2"/><path d="M45 18Q60 31 75 18L75 108H45Z" fill="#071a2b"/><path d="M31 45V108M89 45V108" stroke="#f7e5b5" stroke-width="3"/><path d="M45 20Q60 34 75 20" fill="none" stroke="#f7e5b5" stroke-width="3"/></svg><b>لباس اول</b></div>
-   <div class="profile-kit"><svg viewBox="0 0 120 120" role="img" aria-label="لباس دوم"><path d="M37 15 17 26 5 48 22 59 31 45 31 108 89 108 89 45 98 59 115 48 103 26 83 15Q60 28 37 15Z" fill="#e9eef0" stroke="#72dce5" stroke-width="2"/><path d="M45 18Q60 31 75 18L75 108H45Z" fill="#b9c8d1"/><path d="M31 45V108M89 45V108" stroke="#1c4659" stroke-width="3"/><path d="M45 20Q60 34 75 20" fill="none" stroke="#1c4659" stroke-width="3"/></svg><b>لباس دوم</b></div>
+   <div class="profile-kit"><svg id="profileHomeKit" viewBox="0 0 120 120" role="img" aria-label="لباس اول"></svg><b>لباس اول</b></div>
+   <div class="profile-kit"><svg id="profileAwayKit" viewBox="0 0 120 120" role="img" aria-label="لباس دوم"></svg><b>لباس دوم</b></div>
   </div>
  </div>
  <div class="profile-section glass">
@@ -871,13 +871,17 @@ async function loadOwnClubProfile(userId){
  ownClubProfileUserId=userId;
  const [clubQ,profileQ,followersQ,followingQ,matchesQ]=await Promise.all([
   sb.from('clubs').select('id,name,emblem,created_at').eq('owner_id',userId).maybeSingle(),
-  sb.from('club_profiles').select('club_name,badge_id,about,league_titles,league_runner_ups,cup_titles,cup_runner_ups').eq('user_id',userId).maybeSingle(),
+  sb.from('club_profiles').select('club_name,badge_id,about,kit_designs,league_titles,league_runner_ups,cup_titles,cup_runner_ups').eq('user_id',userId).maybeSingle(),
   sb.from('club_follows').select('id',{count:'exact',head:true}).eq('followed_user_id',userId),
   sb.from('club_follows').select('id',{count:'exact',head:true}).eq('follower_user_id',userId),
   sb.from('club_matches').select('home_club,away_club,home_score,away_score,completed_at,kickoff_at,created_at').eq('owner_user_id',userId).eq('status','completed').order('completed_at',{ascending:true})
  ]);
  for(const q of [clubQ,profileQ,followersQ,followingQ,matchesQ])if(q.error)throw q.error;
  const club=clubQ.data||{},p=profileQ.data||{};
+ kitDesigns=normalizeKitDesigns(p.kit_designs||kitDesigns);
+ savedKitDesigns=JSON.parse(JSON.stringify(kitDesigns));
+ try{localStorage.setItem('footballinoKitDesigns',JSON.stringify(kitDesigns))}catch(e){}
+ renderKitControls();renderProfileKits();
  const name=club.name||p.club_name||'باشگاه من';
  $('profileClub').textContent=name;
  $('ownProfileCrest').innerHTML=crestSVG(Number(p.badge_id??String(club.emblem||'').split('|').pop())||0);
@@ -934,7 +938,20 @@ function closeClubFollowList(){$('clubFollowModal')?.classList.remove('show')}
 
 
 const kitDefaults={home:{primary:'#123b67',secondary:'#f0d17a',accent:'#ffffff',pattern:'stripes',collar:'v',sleeve:'short'},away:{primary:'#f0eee6',secondary:'#a52c3b',accent:'#182b40',pattern:'diagonal',collar:'round',sleeve:'short'}};
-let kitDesigns=JSON.parse(localStorage.getItem('footballinoKitDesigns')||'null')||JSON.parse(JSON.stringify(kitDefaults));
+function normalizeKitDesigns(raw){
+ let source=raw&&typeof raw==='object'?raw:{},out={};
+ for(const side of ['home','away']){
+  const d=source[side]&&typeof source[side]==='object'?source[side]:{},base=kitDefaults[side];
+  const color=(v,f)=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v:f;
+  out[side]={primary:color(d.primary,base.primary),secondary:color(d.secondary,base.secondary),accent:color(d.accent,base.accent),
+   pattern:['solid','stripes','diagonal','geo','hoop','split'].includes(d.pattern)?d.pattern:base.pattern,
+   collar:['round','v','classic'].includes(d.collar)?d.collar:base.collar,
+   sleeve:['short','long'].includes(d.sleeve)?d.sleeve:base.sleeve};
+ }
+ return out;
+}
+function readLocalKitDesigns(){try{return normalizeKitDesigns(JSON.parse(localStorage.getItem('footballinoKitDesigns')||'null'))}catch(e){return normalizeKitDesigns(null)}}
+let kitDesigns=readLocalKitDesigns();
 let activeKit='home',kitView='front',savedKitDesigns=JSON.parse(JSON.stringify(kitDesigns));
 const kitPresets=[{name:'سلطنتی',primary:'#123b67',secondary:'#f0d17a',accent:'#ffffff',pattern:'stripes',collar:'v'},{name:'آتشین',primary:'#8e1728',secondary:'#171b27',accent:'#f2c66d',pattern:'diagonal',collar:'round'},{name:'یخی',primary:'#dceff0',secondary:'#287c91',accent:'#102a40',pattern:'geo',collar:'classic'},{name:'شب الماسی',primary:'#171a2d',secondary:'#7255a6',accent:'#e9d6ff',pattern:'hoop',collar:'v'},{name:'زمردی',primary:'#12634d',secondary:'#d8bd69',accent:'#f4fff5',pattern:'split',collar:'classic'},{name:'گرافیتی',primary:'#292d35',secondary:'#e35d35',accent:'#f5e8d5',pattern:'geo',collar:'round'}];
 function kitCurrent(){return kitDesigns[activeKit]}
@@ -950,15 +967,39 @@ function renderKitControls(){
  $('kitPresets').innerHTML=kitPresets.map((p,i)=>'<button type="button" class="kit-preset '+(d.primary===p.primary&&d.secondary===p.secondary&&d.pattern===p.pattern?'active':'')+'" onclick="applyKitPreset('+i+')"><span class="kit-swatch" style="background:linear-gradient(135deg,'+p.primary+' 50%,'+p.secondary+' 50%)"></span><b>'+p.name+'</b></button>').join('');
  renderKit();
 }
+function renderProfileKits(){
+ const draw=(d)=>'<path d="M37 15 17 26 5 48 22 59 31 45 31 108 89 108 89 45 98 59 115 48 103 26 83 15Q60 28 37 15Z" fill="'+d.primary+'" stroke="'+d.accent+'" stroke-width="2"/>'+
+  (d.pattern==='stripes'?'<path d="M42 25 52 28 52 108H42ZM68 28 78 24 78 108H68Z" fill="'+d.secondary+'"/>':d.pattern==='diagonal'?'<path d="M28 52 39 44 66 108H53ZM67 25 78 30 100 80 90 87Z" fill="'+d.secondary+'"/>':d.pattern==='geo'?'<path d="M60 35 76 52 60 69 44 52Z M60 76 74 90 60 104 46 90Z" fill="'+d.secondary+'"/>':d.pattern==='hoop'?'<path d="M25 57H95V69H25ZM31 84H89V96H31Z" fill="'+d.secondary+'"/>':d.pattern==='split'?'<path d="M60 26H88L78 108H60Z" fill="'+d.secondary+'"/>':'')+
+  '<path d="M31 45V108M89 45V108" stroke="'+d.accent+'" stroke-width="2"/><path d="'+(d.collar==='v'?'M45 19 60 34 75 19':d.collar==='classic'?'M44 19Q60 39 76 19':'M46 20Q60 34 74 20')+'" fill="none" stroke="'+d.accent+'" stroke-width="4"/>';
+ const home=$('profileHomeKit'),away=$('profileAwayKit');
+ if(home)home.innerHTML=draw(kitDesigns.home);if(away)away.innerHTML=draw(kitDesigns.away);
+}
 function renderKit(){
  const d=kitCurrent(),p=d.primary,s=d.secondary,a=d.accent,back=kitView==='back';
  const pattern=d.pattern==='stripes'?'<path d="M75 48 L91 48 120 190 104 190Z M111 48 L127 48 156 190 140 190Z" fill="'+s+'" opacity=".9"/>':d.pattern==='diagonal'?'<path d="M68 55 L87 55 130 190 111 190Z M104 50 L122 50 165 190 147 190Z" fill="'+s+'" opacity=".9"/>':d.pattern==='geo'?'<path d="M83 56 105 78 83 100 61 78Z M151 106 174 129 151 152 128 129Z M118 130 136 148 118 166 100 148Z" fill="'+s+'" opacity=".8"/>':d.pattern==='hoop'?'<path d="M64 93H176V112H64Z M70 145H170V164H70Z" fill="'+s+'" opacity=".9"/>':d.pattern==='split'?'<path d="M120 43H180L164 190H120Z" fill="'+s+'" opacity=".9"/>':'';
  const collar=d.collar==='v'?'<path d="M98 42 120 65 142 42" fill="none" stroke="'+a+'" stroke-width="8" stroke-linejoin="round"/>':d.collar==='classic'?'<path d="M96 42Q120 70 144 42" fill="none" stroke="'+a+'" stroke-width="8"/><path d="M106 47 120 63 134 47" fill="none" stroke="'+s+'" stroke-width="3"/>':'<path d="M102 42Q120 62 138 42" fill="none" stroke="'+a+'" stroke-width="7"/>';
  const sleeves=d.sleeve==='long'?'<path d="M72 48 39 62 22 150 47 157 76 89Z M168 48 201 62 218 150 193 157 164 89Z" fill="'+p+'" stroke="'+a+'" stroke-width="3"/>':'<path d="M75 48 39 62 25 112 52 123 82 82Z M165 48 201 62 215 112 188 123 158 82Z" fill="'+p+'" stroke="'+a+'" stroke-width="3"/>';
  $('kitSvg').innerHTML='<defs><linearGradient id="kitShirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+a+'" stop-opacity=".18"/><stop offset=".35" stop-color="'+p+'"/><stop offset="1" stop-color="'+p+'"/></linearGradient><clipPath id="kitClip"><path d="M88 38Q120 65 152 38L178 53 166 195Q120 211 74 195L62 53Z"/></clipPath></defs>'+sleeves+'<path d="M88 38Q120 65 152 38L178 53 166 195Q120 211 74 195L62 53Z" fill="url(#kitShirt)" stroke="'+a+'" stroke-width="3"/><g clip-path="url(#kitClip)">'+pattern+'</g>'+collar+'<path d="M73 187Q120 199 167 187" fill="none" stroke="'+a+'" stroke-width="2" opacity=".8"/>'+(back?'<text class="kit-number" x="120" y="130" text-anchor="middle" font-size="51" font-weight="900" fill="'+a+'" stroke="'+p+'" stroke-width="2" paint-order="stroke">10</text><text x="120" y="91" text-anchor="middle" font-size="10" font-weight="900" fill="'+a+'">FOOTBALLINO</text>':'<path d="M137 79 150 84 147 101 134 96Z" fill="'+a+'" stroke="'+s+'" stroke-width="2"/><text x="120" y="137" text-anchor="middle" font-size="13" font-weight="900" fill="'+a+'">10</text><text x="120" y="159" text-anchor="middle" font-size="7" font-weight="800" fill="'+a+'">FOOTBALLINO</text>')+'<path d="M89 39 75 49M151 39 165 49" stroke="'+s+'" stroke-width="3"/>';
+ renderProfileKits();
 }
-function saveKitDesign(){try{localStorage.setItem('footballinoKitDesigns',JSON.stringify(kitDesigns));savedKitDesigns=JSON.parse(JSON.stringify(kitDesigns));toast('طرح لباس‌ها روی این دستگاه ذخیره شد.')}catch(e){toast('ذخیره‌سازی در این دستگاه انجام نشد.')} }
-function resetKitDesign(){kitDesigns=JSON.parse(JSON.stringify(savedKitDesigns));renderKitControls();toast('به آخرین طرح ذخیره‌شده برگشتی.')}
+async function saveKitDesign(){
+ const btn=document.querySelector('.kit-save');
+ if(btn){btn.disabled=true;btn.textContent='در حال ذخیره...'}
+ try{
+  if(!sb)throw new Error('ارتباط با سرور برقرار نیست.');
+  const {data:{user},error:userError}=await sb.auth.getUser();
+  if(userError)throw userError;if(!user)throw new Error('ابتدا وارد حساب شو.');
+  const snapshot=normalizeKitDesigns(kitDesigns);
+  const q=await sb.from('club_profiles').update({kit_designs:snapshot,updated_at:new Date().toISOString()}).eq('user_id',user.id).select('user_id').maybeSingle();
+  if(q.error)throw q.error;
+  if(!q.data)throw new Error('ذخیره لباس در حساب انجام نشد؛ دوباره وارد شو.');
+  kitDesigns=snapshot;savedKitDesigns=JSON.parse(JSON.stringify(snapshot));
+  try{localStorage.setItem('footballinoKitDesigns',JSON.stringify(snapshot))}catch(e){}
+  renderKitControls();renderProfileKits();toast('لباس اول و دوم با موفقیت در حساب ذخیره شدند.');
+ }catch(e){console.error('saveKitDesign:',e);toast(authErrorFa(e)||'ذخیره لباس انجام نشد.')}
+ finally{if(btn){btn.disabled=false;btn.textContent='✓ ذخیره لباس رسمی'}}
+}
+function resetKitDesign(){kitDesigns=normalizeKitDesigns(savedKitDesigns);renderKitControls();renderProfileKits();toast('به آخرین لباس ذخیره‌شده برگشتی.')}
 
 function saveMatchNotifications(enabled){try{localStorage.setItem('footballinoMatchNotifications',enabled?'1':'0');toast(enabled?'اعلان مسابقه فعال شد.':'اعلان مسابقه غیرفعال شد.')}catch(e){toast('ذخیره تنظیم اعلان انجام نشد.')}}
 async function spendDiamonds(userId,cost){const w=await sb.from('player_wallets').select('diamonds').eq('user_id',userId).maybeSingle();if(w.error)throw w.error;const balance=Number(w.data?.diamonds||0);if(balance<cost)throw new Error('الماس کافی نداری. موجودی لازم: '+cost+' الماس.');const d=await sb.from('player_wallets').update({diamonds:balance-cost}).eq('user_id',userId).eq('diamonds',balance).select('diamonds').maybeSingle();if(d.error)throw d.error;if(!d.data)throw new Error('موجودی الماس تغییر کرده؛ دوباره تلاش کن.')}
