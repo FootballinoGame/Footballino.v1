@@ -259,6 +259,65 @@
 .settings-about:focus{border-color:#68e5ed;box-shadow:0 0 0 3px #54dce51c}
 @media(max-width:430px){.profile-top{grid-template-columns:1fr}.profile-side{grid-template-columns:1fr 1fr}.profile-crest{width:74px;height:82px}.profile-honors{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-records{grid-template-columns:1fr 1fr 1fr}}
 
+
+/* COMPACT PROFILE LAYOUT */
+#profile.profile-wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+#profile .profile-top,#profile .profile-union,#profile .profile-section:nth-of-type(2),#profile .profile-section:nth-of-type(3),#profile .profile-section:last-of-type,#profile>.profile-meta{grid-column:1/-1}
+#profile .profile-top{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 12px}
+#profile .profile-crest{width:62px;height:68px}
+#profile .profile-identity{gap:8px}
+#profile .profile-name{font-size:18px;line-height:1.25}
+#profile .profile-meta{font-size:9px;line-height:1.5}
+#profile .profile-social{gap:5px;margin-top:6px}
+#profile .profile-social>div{padding:5px 3px;font-size:9px}
+#profile .profile-social b{font-size:14px}
+#profile .profile-side{grid-template-columns:1fr 1fr;gap:5px;min-width:150px}
+#profile .profile-score{padding:7px 5px;border-radius:10px}
+#profile .profile-score b{font-size:17px}
+#profile .profile-score small{font-size:8px}
+#profile .profile-union{padding:8px 11px;gap:8px}
+#profile .profile-union-icon{width:34px;height:34px;font-size:19px;border-radius:10px}
+#profile .profile-section{padding:9px;border-radius:14px;min-width:0}
+#profile .profile-section-title{font-size:11px;margin-bottom:7px}
+#profile .profile-honors{gap:4px}
+#profile .profile-honor{padding:6px 2px;border-radius:9px}
+#profile .profile-honor i{font-size:17px}
+#profile .profile-honor b{font-size:14px;margin:1px 0}
+#profile .profile-honor small{font-size:7px;line-height:1.4}
+#profile .profile-link{padding:6px 8px;font-size:8px}
+#profile .profile-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#profile .profile-stat{padding:7px 2px;border-radius:9px}
+#profile .profile-stat b{font-size:15px}
+#profile .profile-stat small{font-size:7px}
+#profile .profile-records{gap:4px}
+#profile .profile-record{padding:8px 3px;border-radius:9px}
+#profile .profile-record i{font-size:17px}
+#profile .profile-record b{font-size:13px;margin:2px 0}
+#profile .profile-record small{font-size:7px;line-height:1.4}
+#profile .profile-kits{gap:5px}
+#profile .profile-kit{padding:6px 4px;border-radius:10px}
+#profile .profile-kit svg{height:78px;width:min(100%,78px)}
+#profile .profile-kit b{font-size:9px;margin-top:2px}
+#profile .profile-about{font-size:10px;line-height:1.7}
+#profile .profile-history{gap:5px;margin-top:7px}
+#profile .profile-history-row{padding:7px;grid-template-columns:26px 1fr auto;gap:5px}
+#profile .profile-history-row .trophy{font-size:17px}
+#profile .profile-history-row b{font-size:9px}
+#profile .profile-history-row small{font-size:8px}
+#profile>.profile-meta{display:none}
+@media(max-width:430px){
+ #profile.profile-wrap{gap:7px}
+ #profile .profile-top{grid-template-columns:minmax(0,1fr) auto;padding:9px}
+ #profile .profile-crest{width:52px;height:58px}
+ #profile .profile-side{grid-template-columns:1fr;min-width:82px}
+ #profile .profile-score{padding:6px 4px}
+ #profile .profile-score b{font-size:15px}
+ #profile .profile-section{padding:8px}
+ #profile .profile-honors{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #profile .profile-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #profile .profile-records{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
 </style></head><body>
 <div id="loading"><div class="loadbg"></div><div class="beams"></div><div class="loadbox"><div class="ball">⚽</div><div class="brand">FOOTBALLINO</div><div class="brandtag">FOOTBALL MANAGEMENT</div><p id="loadtext" style="font-size:12px;color:#d9edf0;margin:20px 0 0">ورود به دنیای فوتبالینو...</p><div class="loadline"><div class="loadfill" id="loadfill"></div></div><div class="loadmeta"><span id="loadstage">آماده‌سازی استادیوم</span><b id="loadpct">۰٪</b></div><div class="loadsteps"><span>استادیوم</span><span>مدیریت باشگاه</span><span>شروع رقابت</span></div></div></div>
 <div id="auth"><div class="authcard"><div class="authbrand">FOOTBALLINO</div><div class="authsub">BUILD YOUR LEGACY</div><h2 id="authtitle" style="font-size:19px;margin:0">به فوتبالینو خوش آمدی</h2><p class="muted" id="authdesc">وارد حساب خودت شو یا باشگاهت را بساز.</p><div class="tabs"><button class="active" id="loginTab" onclick="authMode('login')">ورود</button><button id="registerTab" onclick="authMode('register')">ساخت باشگاه</button></div>
