@@ -834,7 +834,7 @@ async function messengerInit(){
  if(offErr)throw offErr;
  await messengerLoadList();
  if(messengerRealtime)sb.removeChannel(messengerRealtime);
- messengerRealtime=sb.channel('footballino-messenger-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messenger_messages'},payload=>{messengerHandleIncoming(payload.new).catch(e=>console.warn('notification',e));messengerLoadList().catch(()=>{})}).subscribe();
+ messengerRealtime=sb.channel('footballino-messenger-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messenger_messages'},payload=>{messengerHandleIncoming(payload.new).catch(e=>console.warn('notification',e));messengerLoadList().catch(()=>{})}).on('postgres_changes',{event:'*',schema:'public',table:'messenger_post_reactions'},()=>{if(messengerActiveId)messengerOpen(messengerActiveId,false).catch(console.warn)}).on('postgres_changes',{event:'*',schema:'public',table:'messenger_post_comments'},()=>{if(messengerActiveId)messengerOpen(messengerActiveId,false).catch(console.warn)}).subscribe();
 }
 async function messengerEnableNotifications(){
  if(!('Notification' in window)){toast('این مرورگر اعلان گوشی را پشتیبانی نمی‌کند.');return}
