@@ -31,6 +31,66 @@ main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:cent
 .submit{width:100%;height:49px;border:0;border-radius:11px;background:linear-gradient(110deg,#c8f36a,#a7d84b);color:#10170a;font-weight:900;font-size:13px;box-shadow:0 10px 28px rgba(164,210,75,.16);transition:transform .2s,filter .2s}.submit:hover{transform:translateY(-2px);filter:brightness(1.05)}.submit:active{transform:translateY(0)}.message{min-height:20px;margin-top:12px;color:#f0c77b;font-size:11px;text-align:center}.fineprint{margin-top:16px;text-align:center;color:#71808a;font-size:10px;line-height:1.9}
 @media(max-width:760px){main{padding:14px}.auth{grid-template-columns:1fr;min-height:0;max-width:480px;border-radius:22px}.visual{min-height:185px;padding:22px 24px}.visual-copy{margin-top:26px}.visual h2{font-size:23px;margin:7px 0 2px}.visual p{font-size:11px}.visual-foot{display:none}.form-side{padding:26px 24px 28px}.form-head{margin-bottom:18px}.form-head h1{font-size:23px}.visual .mini-brand .brand-mark{width:36px;height:36px}.visual .mini-brand .brand-mark svg{width:23px}.visual .mini-brand b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* FOOTBALLINO AUTH — cinematic visual refresh */
+.scene{background:radial-gradient(ellipse at 50% 18%,#173443 0%,#0a1822 43%,#05090e 100%)}
+.scene:before{background:radial-gradient(ellipse at 12% 4%,rgba(174,231,255,.28),transparent 21%),radial-gradient(ellipse at 88% 4%,rgba(174,231,255,.25),transparent 21%),linear-gradient(180deg,transparent 28%,rgba(1,5,8,.72) 100%);filter:blur(20px)}
+.beam{opacity:.2;filter:blur(34px);width:26vw}
+.stands{bottom:9%;height:43%;opacity:.7;background:repeating-linear-gradient(90deg,transparent 0 13px,rgba(188,220,225,.11) 14px 16px),repeating-linear-gradient(0deg,rgba(3,9,13,.05) 0 8px,rgba(170,213,224,.035) 9px 10px),linear-gradient(180deg,transparent,rgba(2,7,10,.96)}
+.pitch{bottom:-43%;height:78%;background:repeating-linear-gradient(90deg,rgba(51,112,75,.32) 0 9%,rgba(19,66,44,.4) 9% 18%),linear-gradient(#1b563a,#061b14);border-top:1px solid #a4f4c044}
+.auth{width:min(1080px,100%);min-height:610px;border:1px solid rgba(184,224,232,.2);border-radius:30px;background:linear-gradient(135deg,rgba(8,17,24,.94),rgba(5,10,16,.88));box-shadow:0 38px 120px #000a,0 0 70px #1a526522;backdrop-filter:blur(28px)}
+.visual{isolation:isolate;padding:42px 40px;background:linear-gradient(155deg,rgba(10,30,36,.24),rgba(4,12,17,.28)),radial-gradient(ellipse at 50% 80%,rgba(68,143,91,.34),transparent 53%),linear-gradient(135deg,#122c32,#09151e 65%,#081018)}
+.visual:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(2,8,12,.04),rgba(2,8,12,.2)),repeating-linear-gradient(90deg,transparent 0 52px,rgba(213,247,255,.025) 53px 54px);pointer-events:none}
+.visual:after{height:75%;inset:auto -8% -30%;background:linear-gradient(180deg,transparent,rgba(4,15,12,.94))}
+.mini-brand .brand-mark{width:50px;height:50px;border:1px solid #c8f36a55;background:linear-gradient(145deg,#263c32,#0c171b);box-shadow:0 8px 25px #0006,0 0 22px #c8f36a20;border-radius:16px}
+.mini-brand b{font-size:21px;letter-spacing:1.5px;text-shadow:0 3px 18px #000}
+.visual-copy{max-width:410px;padding:25px 0}
+.eyebrow{font-size:11px;letter-spacing:.3px;color:#d7f59a}
+.eyebrow:before{height:2px;width:28px;box-shadow:0 0 12px #c8f36a}
+.visual h2{font-size:clamp(30px,4.2vw,43px);line-height:1.48;letter-spacing:-1px;text-shadow:0 8px 30px #0009;margin:18px 0 12px}
+.visual p{max-width:360px;color:#c0cdd0;font-size:13px;line-height:2.15}
+.visual-foot{gap:18px;flex-wrap:wrap;color:#c0cdd0}
+.visual-foot span{padding:8px 11px;border:1px solid #d7f5e21c;border-radius:30px;background:#07151a88}
+.form-side{padding:48px clamp(27px,5vw,64px);background:linear-gradient(145deg,rgba(14,23,30,.58),rgba(7,13,19,.38))}
+.form-head{margin-bottom:30px}
+.form-head .small{display:inline-flex;align-items:center;gap:8px;color:#d2f28b;font-size:11px}
+.form-head .small:before{content:"";width:7px;height:7px;border-radius:50%;background:#c8f36a;box-shadow:0 0 12px #c8f36a}
+.form-head h1{font-size:29px;letter-spacing:-.5px;margin:11px 0 7px}
+.form-head p{font-size:12px;line-height:1.9;color:#9baab3}
+.tabs{padding:5px;border-radius:14px;background:#060d13;border:1px solid #d5edf014;margin-bottom:26px}
+.tab{border-radius:10px;padding:12px;font-size:12px;transition:background .2s,color .2s,box-shadow .2s}
+.tab.active{background:linear-gradient(135deg,#c8f36a,#a7d84b);color:#10170a;box-shadow:0 5px 18px #a7d84b22;font-weight:900}
+.field{margin-bottom:17px}
+.field label{font-size:11px;color:#d5dfe1;margin-bottom:9px}
+.field input{height:52px;border-radius:13px;background:rgba(2,9,14,.58);border:1px solid rgba(196,224,232,.15);padding-inline:15px;font-size:13px}
+.field input:hover{border-color:#c8f36a55}
+.field input:focus{border-color:#c8f36a;box-shadow:0 0 0 4px #c8f36a13,0 8px 24px #0003}
+.field input::placeholder{color:#71818a}
+.toggle-pass{color:#c8f36a}
+.row-between{font-size:11px;color:#aab8bd;margin:8px 0 22px}
+.text-btn{font-size:11px;color:#d3f28b}
+.submit{height:54px;border-radius:13px;background:linear-gradient(110deg,#d8ff89,#a8d94c);font-size:13px;box-shadow:0 12px 30px #9ccf3c22, inset 0 1px #fff8;letter-spacing:.1px}
+.submit:hover{box-shadow:0 15px 35px #9ccf3c38,inset 0 1px #fff8}
+.message{font-size:11px;line-height:1.9}
+.fineprint{border-top:1px solid #ffffff10;padding-top:15px;margin-top:19px;color:#84939b;line-height:2.1}
+#emblemArea{padding:12px;border:1px solid #d7f5e21c;border-radius:14px;background:rgba(3,10,15,.5)}
+#emblemPreview{width:50px!important;height:50px!important;border-radius:13px!important;background:linear-gradient(145deg,#1b2d32,#0b151b)!important;border-color:#c8f36a44!important;box-shadow:inset 0 1px #fff1,0 7px 20px #0004}
+#emblemGrid{background:#071119!important;border-color:#c8f36a33!important}
+#emailVerify{border-color:#c8f36a35!important;background:linear-gradient(145deg,#c8f36a0c,#071119aa)!important;border-radius:16px!important}
+#emailCode{background:#071119!important;border-color:#c8f36a55!important}
+@media(max-width:760px){
+ main{padding:12px;align-items:center}
+ .auth{max-width:500px;border-radius:23px;overflow:visible;gap:0}
+ .visual{min-height:195px;padding:20px 22px;border-radius:22px 22px 0 0}
+ .visual-copy{margin-top:18px;padding:0}
+ .visual h2{font-size:25px;line-height:1.42;margin:8px 0 5px}
+ .visual p{font-size:11px;line-height:1.8;max-width:340px}
+ .form-side{padding:25px 22px 27px;border-radius:0 0 22px 22px}
+ .form-head{margin-bottom:19px}
+ .form-head h1{font-size:25px}
+ .tabs{margin-bottom:21px}
+}
+@media(max-height:760px) and (max-width:760px){main{align-items:start}.auth{margin:4px auto}.visual{min-height:160px}.form-side{padding-top:20px;padding-bottom:20px}}
 </style>
 </head>
 <body>
