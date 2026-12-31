@@ -141,7 +141,7 @@ const verifyPanel=document.getElementById('emailVerify'),emailCode=document.getE
 const SUPABASE_URL='https://mstifsraunfsnuxyhgpi.supabase.co';
 const SUPABASE_KEY='sb_publishable_W5ndTOeNJYI3PfSKk81Sgw_CVYuG3l4';
 const authHeaders={'apikey':SUPABASE_KEY,'Content-Type':'application/json'};
-let pendingEmail='';
+let pendingEmail='',activeAccessToken='',activeUser=null;
 const msg=t=>{message.textContent=t};
 async function api(path,body,token){
  const res=await fetch(SUPABASE_URL+path,{method:body?'POST':'GET',headers:{...authHeaders,...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})});
@@ -185,7 +185,12 @@ document.getElementById('authForm').addEventListener('submit',async e=>{
  const pass=password.value;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg('لطفاً یک آدرس ایمیل معتبر وارد کن.');return}
  if(pass.length<8){msg('رمز عبور باید حداقل ۸ کاراکتر باشد.');return}
- if(mode==='register'){
+ if(mode==='finish'){
+  const name=teamName.value.trim();
+  if(!/^[\\u0600-\\u06FF\\u200c\\s]{3,32}$/.test(name)){msg('نام باشگاه باید ۳ تا ۳۲ نویسه و فقط شامل حروف فارسی باشد.');return}
+  localStorage.setItem('footballino_pending_club',name);setBusy(true,'در حال ساخت باشگاه...');
+  try{await createClub(activeAccessToken,activeUser)}catch(err){msg(err.message)}finally{setBusy(false)}
+ }else if(mode==='register'){
   const name=teamName.value.trim();
   if(!/^[\u0600-\u06FF\u200c\s]{3,32}$/.test(name)){msg('نام باشگاه باید ۳ تا ۳۲ نویسه و فقط شامل حروف فارسی باشد.');return}
   pendingEmail=email;localStorage.setItem('footballino_pending_club',name);setBusy(true,'در حال ساخت حساب...');
@@ -199,13 +204,13 @@ document.getElementById('authForm').addEventListener('submit',async e=>{
   setBusy(true,'در حال ورود...');
   try{
    const data=await api('/auth/v1/token?grant_type=password',{email,password:pass});
-   const user=data.user;
+   const user=data.user;activeAccessToken=data.access_token;activeUser=user;
    if(!user?.email_confirmed_at){msg('ابتدا ایمیلت را تأیید کن.');return}
    const q=await fetch(SUPABASE_URL+'/rest/v1/clubs?select=id,name&owner_id=eq.'+encodeURIComponent(user.id),{headers:{...authHeaders,Authorization:'Bearer '+data.access_token}});
    const clubs=await q.json().catch(()=>[]);
    if(!q.ok)throw new Error('دریافت اطلاعات باشگاه ناموفق بود.');
    if(clubs.length)msg('ورود موفق بود. خوش آمدی؛ باشگاه «'+clubs[0].name+'» آماده است.');
-   else{verifyPanel.style.display='block';msg('حساب وارد شد اما هنوز باشگاهی برای آن ثبت نشده است. نام باشگاهت را وارد و تکمیل کن.');teamNameField.style.display='block';teamName.required=true;mode='finish';submit.textContent='تکمیل ساخت باشگاه'}
+   else{verifyPanel.style.display='none';msg('حساب وارد شد اما هنوز باشگاهی برای آن ثبت نشده است. نام فارسی باشگاهت را وارد و تکمیل کن.');teamNameField.style.display='block';teamName.required=true;mode='finish';submit.textContent='تکمیل ساخت باشگاه'}
    const store=document.getElementById('remember').checked?localStorage:sessionStorage;
    store.setItem('footballino_session',JSON.stringify({access_token:data.access_token,refresh_token:data.refresh_token,expires_at:Date.now()+((data.expires_in||3600)*1000),user_id:user.id}));
   }catch(err){msg(err.message||'ایمیل یا رمز عبور نادرست است.')}
@@ -223,6 +228,18 @@ verifyBtn.addEventListener('click',async()=>{
  }catch(err){msg(err.message)}
  finally{verifyBtn.disabled=false;verifyBtn.textContent='تأیید ایمیل و ساخت باشگاه'}
 });
+const baseShowAuth=showAuth;
+showAuth=function(){baseShowAuth();setTimeout(async()=>{
+ const hash=new URLSearchParams(location.hash.slice(1));
+ const token=hash.get('access_token');
+ if(!token)return;
+ try{
+  const user=await api('/auth/v1/user',null,token);
+  activeAccessToken=token;activeUser=user;
+  await createClub(token,user);
+  history.replaceState(null,'',location.pathname+location.search);
+ }catch(err){msg('تأیید ایمیل انجام شد، اما تکمیل باشگاه ناموفق بود: '+err.message)}
+},900)};
 resendBtn.addEventListener('click',async()=>{
  const email=document.getElementById('email').value.trim().toLowerCase();
  try{await api('/auth/v1/resend',{type:'signup',email});msg('درخواست ارسال دوباره ایمیل تأیید ثبت شد.')}
