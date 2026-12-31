@@ -770,6 +770,15 @@ main#game>#profile.page.active{display:grid!important}
 })();
 </script>
 <script>
+/* Define the biography counter globally before the application script runs. */
+window.updateAboutCounter=function(){
+  var field=document.getElementById('settingsClubAbout');
+  var counter=document.getElementById('aboutCharCount');
+  if(!field||!counter)return;
+  counter.textContent=Array.from(field.value||'').length.toLocaleString('fa-IR')+' از ۳۰۰ نویسه';
+};
+</script>
+<script>
 const $=id=>document.getElementById(id);let selectedBadge=0,attempts=0;
 function toast(m){let t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
 function showGame(){ $('auth').style.display='none';$('game').style.display='block';$('bottom').style.display='grid';openPage('dashboard');loadSettingsAccountEmail();}
