@@ -949,7 +949,7 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
      <div class="field"><label for="password">رمز عبور</label><div class="input-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور خود را وارد کن" required minlength="8"><button class="toggle-pass" id="togglePass" type="button">نمایش</button></div></div>
      <div id="passwordStrength" style="display:none;margin:-7px 0 14px"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:6px"><span>قدرت رمز عبور</span><strong id="strengthLabel">—</strong></div><div style="height:5px;border-radius:9px;background:#26343b;overflow:hidden"><div id="strengthBar" style="height:100%;width:0;background:#df7777;transition:width .2s"></div></div><div id="strengthHints" style="font-size:10px;color:var(--muted);margin-top:6px">حداقل ۸ کاراکتر؛ ترکیب حروف انگلیسی، عدد و نماد، رمز را قوی‌تر می‌کند.</div></div>
      <div class="field" id="confirmField" style="display:none"><label for="confirmPassword">تأیید رمز عبور</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="رمز عبور را دوباره وارد کن"></div>
-     <div class="row-between" id="loginOptions"><label class="check"><input type="checkbox" id="remember"> مرا به خاطر بسپار</label><button class="text-btn" type="button" id="forgot">فراموشی رمز عبور</button></div>
+     <div class="row-between" id="loginOptions"><span style="color:#8ff0ef;font-size:10px">ورود شما روی این دستگاه ذخیره می‌شود.</span><button class="text-btn" type="button" id="forgot">فراموشی رمز عبور</button></div>
      <button class="submit" id="submitBtn" type="submit">ورود به فوتبالینو <span aria-hidden="true">←</span></button>
      <div class="message" id="message" role="status" aria-live="polite"></div>
     </form>
@@ -967,6 +967,7 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
 </section>
 
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (()=>{'use strict';
 const loading=document.getElementById('loading'),auth=document.getElementById('auth'),fill=document.getElementById('loadfill'),percent=document.getElementById('loadpct'),status=document.getElementById('loadstage'),loadText=document.getElementById('loadtext');
@@ -1107,6 +1108,7 @@ const verifyPanel=document.getElementById('emailVerify'),emailCode=document.getE
 const SUPABASE_URL='https://mstifsraunfsnuxyhgpi.supabase.co';
 const SUPABASE_KEY='sb_publishable_W5ndTOeNJYI3PfSKk81Sgw_CVYuG3l4';
 const authHeaders={'apikey':SUPABASE_KEY,'Content-Type':'application/json'};
+const authClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});
 let pendingEmail='',activeAccessToken='',activeUser=null,recoveryMode=false;
 function translateError(value){
  const raw=String(value?.message||value||'').trim(),m=raw.toLowerCase();
@@ -1188,7 +1190,7 @@ document.getElementById('authForm').addEventListener('submit',async e=>{
   pendingEmail=email;localStorage.setItem('footballino_pending_club',name);setBusy(true,'در حال ساخت حساب...');
   try{
    const data=await api('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email,password:pass,data:{club_name:name}});
-   if(data.session?.access_token){await createClub(data.session.access_token,data.user);return}
+   if(data.session?.access_token){const {error:sessionError}=await authClient.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});if(sessionError)throw sessionError;activeAccessToken=data.session.access_token;activeUser=data.user;await createClub(data.session.access_token,data.user);return}
    verifyPanel.style.display='block';emailCode.focus();msg('حساب اولیه ایجاد شد. کد تأیید ارسال‌شده به ایمیلت را وارد کن.');
   }catch(err){msg(err.message);localStorage.removeItem('footballino_pending_club')}
   finally{setBusy(false)}
@@ -1196,6 +1198,7 @@ document.getElementById('authForm').addEventListener('submit',async e=>{
   setBusy(true,'در حال ورود...');
   try{
    const data=await api('/auth/v1/token?grant_type=password',{email,password:pass});
+   const {error:sessionError}=await authClient.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});if(sessionError)throw sessionError;
    const user=data.user;activeAccessToken=data.access_token;activeUser=user;
    if(!user?.email_confirmed_at){msg('ابتدا ایمیلت را تأیید کن.');return}
    const q=await fetch(SUPABASE_URL+'/rest/v1/clubs?select=id,name&owner_id=eq.'+encodeURIComponent(user.id),{headers:{...authHeaders,Authorization:'Bearer '+data.access_token}});
@@ -1203,8 +1206,7 @@ document.getElementById('authForm').addEventListener('submit',async e=>{
    if(!q.ok)throw new Error('دریافت اطلاعات باشگاه ناموفق بود.');
    if(clubs.length)msg('ورود موفق بود. خوش آمدی؛ باشگاه «'+clubs[0].name+'» آماده است.');
    else{verifyPanel.style.display='none';msg('حساب وارد شد اما هنوز باشگاهی برای آن ثبت نشده است. نام فارسی باشگاهت را وارد و تکمیل کن.');teamNameField.style.display='block';emblemArea.style.display='block';teamName.required=true;mode='finish';submit.textContent='تکمیل ساخت تیم'}
-   const store=document.getElementById('remember').checked?localStorage:sessionStorage;
-   store.setItem('footballino_session',JSON.stringify({access_token:data.access_token,refresh_token:data.refresh_token,expires_at:Date.now()+((data.expires_in||3600)*1000),user_id:user.id}));
+   localStorage.removeItem('footballino_session');
   }catch(err){msg(err.message||'ایمیل یا رمز عبور نادرست است.')}
   finally{setBusy(false)}
  }
@@ -1216,6 +1218,8 @@ verifyBtn.addEventListener('click',async()=>{
  try{
   const data=await api('/auth/v1/verify',{type:'signup',email,token});
   if(!data.access_token||!data.user)throw new Error('کد پذیرفته شد اما نشست ورود دریافت نشد؛ از صفحه ورود وارد شو.');
+  const {error:sessionError}=await authClient.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});if(sessionError)throw sessionError;
+  activeAccessToken=data.access_token;activeUser=data.user;
   await createClub(data.access_token,data.user);
  }catch(err){msg(err.message)}
  finally{verifyBtn.disabled=false;verifyBtn.textContent='تأیید ایمیل و ساخت باشگاه'}
