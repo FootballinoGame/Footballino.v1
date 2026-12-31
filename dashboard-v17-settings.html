@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#061522"><title>FOOTBALLINO | نسخه ۱۵</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#061522;--panel:#0b2638;--cyan:#62e8ef;--ice:#e8fbff;--muted:#91aebc;--line:#a6f5f533;--gold:#f2c66d;--deep:#03101b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#14516a 0,transparent 42%),linear-gradient(180deg,#071827,#06121e 75%,#040c15);color:var(--ice);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh;padding-bottom:100px}button,input{font:inherit}button{cursor:pointer;color:inherit}.hidden{display:none!important}.wrap{width:min(100%,780px);margin:auto;padding:12px 13px 30px}.glass{background:linear-gradient(135deg,#d9ffff13,#0d2b40c9 52%,#071827e8);border:1px solid var(--line);box-shadow:inset 0 1px #fff2,0 16px 38px #0005;backdrop-filter:blur(18px);border-radius:22px}.top{position:sticky;top:7px;z-index:10;display:flex;align-items:center;gap:8px;padding:10px;background:linear-gradient(110deg,#0d3446ed,#071927f2);border:1px solid #8cecf044;border-radius:20px;box-shadow:0 12px 35px #0008;backdrop-filter:blur(22px);margin-bottom:13px}.crest{width:47px;height:53px;flex:none;cursor:pointer;filter:drop-shadow(0 5px 10px #42dbe977)}.crest svg{width:100%;height:100%}.identity{min-width:0;flex:1;cursor:pointer}.clubname{font-size:clamp(14px,3.8vw,19px);font-weight:900;color:#f4feff;text-shadow:0 1px #fff,0 3px 0 #34788a,0 6px 16px #36d8e766}.clubsub{font-size:8px;color:#8eb9c8;letter-spacing:1.6px}.iconbtn{width:37px;height:38px;border:1px solid #a6f5f044;border-radius:13px;background:linear-gradient(145deg,#ffffff22,#0b3044aa);color:#c9fbff;font-size:18px;box-shadow:inset 0 1px #fff3,0 5px 12px #0004}.wallet{display:flex;flex-direction:column;gap:2px;padding:5px 8px;border:1px solid #b1f5f02c;border-radius:13px;background:#03101e99;font-size:10px;white-space:nowrap}.wallet b{color:#e8fbff}.wallet span{color:var(--gold)}.section-title{display:flex;align-items:center;justify-content:space-between;margin:19px 2px 9px}.section-title h2{font-size:15px;margin:0;font-weight:900}.more{border:0;background:none;color:var(--cyan);font-size:11px}.festival{position:relative;overflow:hidden;min-height:157px;padding:17px;display:flex;align-items:center;isolation:isolate;cursor:pointer;background:linear-gradient(100deg,#061522e8,#0b3446d9 52%,#06121ee8);}.festival:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#061522 0%,#061522bb 44%,transparent 100%),url('assets/stadium.svg') center/cover;opacity:.82}.festival-copy{max-width:72%}.eyebrow{font-size:9px;letter-spacing:2px;color:var(--cyan);font-weight:800}.festival h2{font-size:19px;margin:5px 0;color:#ffe4a3;text-shadow:0 2px 12px #f6bd4e55}.festival p{font-size:10px;color:#d4e9ef;margin:0 0 11px}.chance{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(110deg,#f8df9b,#eebd51);color:#17232a;padding:8px 12px;border-radius:12px;font-weight:900;font-size:10px;box-shadow:0 5px 16px #e6ad3f55}.festival-art{position:absolute;left:8px;bottom:-13px;width:33%;height:145px;display:grid;place-items:center;font-size:78px;filter:drop-shadow(0 12px 18px #000b);animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px) rotate(4deg)}}.match{margin-top:14px;padding:15px 13px;position:relative;overflow:hidden;background:linear-gradient(135deg,#153a50,#071725 68%);border-color:#a6f8fa66}.match:before{content:"";position:absolute;inset:0;background:linear-gradient(#07182766,#071827dd),url('assets/stadium.svg') center/cover;opacity:.45}.match>*{position:relative}.match-head{display:flex;justify-content:space-between;color:#b5d5df;font-size:10px}.match-head strong{color:var(--cyan)}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px;padding:15px 0 12px}.teamcrest{width:55px;height:62px;margin:auto auto 5px;filter:drop-shadow(0 5px 9px #0009)}.teamname{font-size:10px;font-weight:800}.countdown{font-size:clamp(24px,7vw,34px);font-weight:900;color:#f5d17a;text-shadow:0 0 22px #efc05b77;direction:ltr;letter-spacing:2px}.countlabel,.versus{font-size:9px;color:#a9c7d2}.primary{width:100%;padding:11px;border:1px solid #9df9f8aa;border-radius:14px;background:linear-gradient(100deg,#d9ffff,#70e8ed 48%,#36bccc);color:#082331;font-weight:900;font-size:12px;box-shadow:inset 0 1px #fff,0 7px 20px #26d3e544}.lastmatch{margin-top:10px;padding:12px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:7px}.side{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:700}.side:last-child{justify-content:flex-end}.score{font-size:21px;font-weight:900;color:#f5d27b;direction:ltr}.replay{grid-column:1/-1;border:1px solid #9cecf044;background:#ffffff0b;color:#b9f5f6;border-radius:10px;padding:8px;font-size:10px}.statusgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.stat{padding:10px 7px;text-align:center}.stat .symbol{font-size:18px}.stat b{display:block;font-size:14px}.stat small{font-size:9px;color:#91b3c1}.history{display:grid;gap:8px}.game{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:7px;padding:11px;border-radius:14px;background:linear-gradient(100deg,#ffffff12,#0b293bd9);border:1px solid #b8f3f21f}.game .club{font-size:9px;font-weight:700}.game .club:last-child{text-align:left}.game .result{font-size:16px;font-weight:900;color:#eafcff;direction:ltr}.game small{display:block;color:#86a8b7;font-size:8px;text-align:center}.bottom{position:fixed;z-index:20;bottom:8px;left:50%;transform:translateX(-50%);width:min(calc(100% - 18px),740px);display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:19px;background:#071b2bef;border:1px solid #9cf0ee55;box-shadow:0 12px 40px #000b;backdrop-filter:blur(22px)}.navitem{border:0;background:none;color:#94b1bf;font-weight:700;font-size:9px;padding:6px 1px;border-radius:13px}.navitem span{display:block;font-size:20px;margin-bottom:1px}.navitem.active{color:#07202a;background:linear-gradient(140deg,#d9ffff,#56dbe5);box-shadow:inset 0 1px #fff,0 4px 15px #3adbe544}.page{display:none;animation:pagein .45s ease}.page.active{display:block}@keyframes pagein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.subnav{display:flex;gap:7px;overflow:auto;padding:4px 0 10px;scrollbar-width:none}.subnav button,.chip{white-space:nowrap;border:1px solid #a6f5f033;background:#ffffff0b;border-radius:12px;padding:9px 13px;color:#b9d8e1;font-size:10px}.subnav button.active{background:linear-gradient(120deg,#d9ffff,#59dce5);color:#06202c;font-weight:900}.panel{padding:16px;margin:10px 0}.panel h3{margin:0 0 12px;font-size:14px}.rowitem{display:flex;align-items:center;justify-content:space-between;padding:12px 5px;border-bottom:1px solid #b4f7f21c;font-size:11px}.rowitem:last-child{border:0}.herohead{padding:22px 15px;text-align:center;background:linear-gradient(#09263bbd,#071827ef),url('assets/game-art.svg') center/cover}.herohead .big{font-size:42px}.herohead h2{margin:5px}.muted{color:var(--muted);font-size:11px}.tilegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.tile{padding:17px 10px;text-align:center;border-radius:17px;border:1px solid #a6f5f033;background:linear-gradient(145deg,#ffffff13,#0b2538);font-size:11px}.tile b{display:block;font-size:22px;margin-bottom:6px}.toast{position:fixed;z-index:50;bottom:94px;left:50%;transform:translateX(-50%);background:#102e40;border:1px solid #7be8eb66;border-radius:12px;padding:10px 15px;font-size:11px;display:none;max-width:90%;text-align:center}.toast.show{display:block}
+/* cinematic loading */
+#loading{position:fixed;inset:0;z-index:100;background:#020910;display:grid;place-items:center;overflow:hidden;transition:opacity .8s,visibility .8s}#loading.out{opacity:0;visibility:hidden}.loadbg{position:absolute;inset:-4%;background:linear-gradient(0deg,#020910 0%,#02091022 55%,#02091066),url('assets/tunnel.svg') center/cover;animation:camera 12s ease-in-out infinite alternate;filter:saturate(1.2)}@keyframes camera{from{transform:scale(1.02) translateY(2%)}to{transform:scale(1.16) translateY(-2%)}}.loadbg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 0%,#02091099 78%)}.beams{position:absolute;inset:-30%;background:repeating-conic-gradient(from 220deg at 50% 10%,transparent 0 8deg,#b8faff16 8.3deg 8.8deg,transparent 9deg 18deg);animation:beams 9s linear infinite;mix-blend-mode:screen}@keyframes beams{to{transform:rotate(12deg) scale(1.1)}}.loadbox{position:relative;width:min(90%,490px);padding:28px 23px 24px;text-align:center;border:1px solid #a4f5ee66;border-radius:26px;background:linear-gradient(145deg,#061a26d9,#06111deF);box-shadow:0 0 65px #27cdd333,inset 0 1px #fff2;backdrop-filter:blur(18px)}.ball{font-size:57px;filter:drop-shadow(0 0 18px #eac56c88);animation:ball 3s ease-in-out infinite}@keyframes ball{50%{transform:translateY(-9px) rotate(18deg)}}.brand{font-size:clamp(27px,8vw,42px);font-weight:900;letter-spacing:5px;color:#f7d88e;text-shadow:0 2px #fff6,0 5px 0 #795324,0 12px 28px #dcae4e88}.brandtag{font-size:9px;letter-spacing:5px;color:#b8d5dc;margin-top:4px}.loadline{height:8px;background:#132d3a;border:1px solid #7ce6e555;border-radius:20px;margin:24px 0 9px;overflow:hidden}.loadfill{height:100%;width:0;background:linear-gradient(90deg,#4ccbd8,#e8ca80,#fff2c5);box-shadow:0 0 18px #6ce8ed;transition:width .25s}.loadmeta{display:flex;justify-content:space-between;color:#c5e0e7;font-size:10px}.loadsteps{display:flex;justify-content:space-between;gap:8px;margin-top:20px;color:#9bbac6;font-size:9px}.loadsteps span:before{content:"✦";color:#e8c879;margin-left:5px}
+/* auth */
+#auth{position:fixed;inset:0;z-index:80;display:none;overflow:auto;padding:20px 12px;background:linear-gradient(#04111ddd,#04111df2),url('assets/stadium.svg') center/cover}.authcard{width:min(100%,540px);margin:4vh auto;padding:22px;border-radius:26px;background:linear-gradient(145deg,#0e2b3beF,#06131fee);border:1px solid #a6f5f044;box-shadow:0 25px 80px #000a,inset 0 1px #fff2}.authbrand{text-align:center;color:#f2d38c;font-weight:900;letter-spacing:5px;font-size:24px}.authsub{text-align:center;color:#91b6c4;font-size:9px;letter-spacing:3px;margin:2px 0 17px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#020d17;border-radius:15px;margin:16px 0}.tabs button{padding:10px;border:0;border-radius:11px;background:none;color:#9db9c5;font-size:11px}.tabs button.active{background:linear-gradient(110deg,#d9ffff,#6bdde4);color:#06202b;font-weight:900}.field{margin:12px 0}.field label{display:block;color:#c6e1e8;font-size:10px;margin-bottom:7px}.field input{width:100%;border:1px solid #9deef02b;border-radius:13px;background:linear-gradient(110deg,#ffffff10,#03111c);padding:13px;color:#efffff;outline:none}.field input:focus{border-color:#69e4eb;box-shadow:0 0 0 3px #54dce51c}.passrow{display:flex;gap:7px}.passrow input{flex:1}.passrow button{border:1px solid #9deef033;border-radius:12px;background:#ffffff0c;padding:0 12px}.strength{height:5px;background:#183242;border-radius:8px;margin-top:8px;overflow:hidden}.strength i{display:block;height:100%;width:0;transition:.3s;background:#5ce2d2}.authhint{color:#8eafbc;font-size:9px;line-height:1.8}.formmsg{font-size:10px;color:#ff9e9e;min-height:18px}.badge-tools{display:flex;gap:7px;margin:10px 0}.badge-tools input,.badge-tools select{min-width:0;flex:1;background:#061925;color:#dffaff;border:1px solid #a6f5f033;border-radius:11px;padding:9px;font-size:10px}.badgegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-height:230px;overflow:auto;padding:3px}.badgecard{border:1px solid #9deef02a;border-radius:13px;background:linear-gradient(145deg,#ffffff12,#061522);padding:7px 3px;text-align:center;color:#d8f6f7;font-size:8px}.badgecard.selected{border:2px solid #f1cf7c;box-shadow:0 0 16px #e9c16a66}.badgecard svg{width:49px;height:57px;display:block;margin:auto auto 4px}.badgepreview{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid #a6f5f033;border-radius:13px;margin:9px 0}.badgepreview svg{width:53px;height:59px}.badgepreview b{font-size:11px}.authfoot{text-align:center;font-size:9px;color:#789aa8;margin-top:14px}
+@media(min-width:650px){.festival{min-height:190px}.festival-art{font-size:100px;height:180px}.teams{padding:20px}.teamcrest{width:68px;height:75px}.badgegrid{grid-template-columns:repeat(6,1fr)}}
+.club-actions-wrap{margin:12px 0 16px;padding:13px;border:1px solid #8cecf044;border-radius:20px;background:linear-gradient(145deg,#ffffff10,#082033d9);box-shadow:inset 0 1px #fff2,0 12px 28px #0004;backdrop-filter:blur(16px)}
+.club-actions-title{display:flex;align-items:center;justify-content:space-between;margin:0 2px 11px;font-size:12px;font-weight:900;color:#e8fbff}
+.club-actions-title small{font-size:9px;color:#67e5ec;font-weight:700}
+.club-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;direction:rtl}
+.club-action{min-height:88px;display:grid;grid-template-columns:42px 1fr;grid-template-rows:1fr 1fr;column-gap:9px;align-items:center;text-align:right;padding:10px;border:1px solid #8feaf044;border-radius:16px;background:linear-gradient(135deg,#ffffff19,#0b3047d9 55%,#071927);color:#e8fbff;box-shadow:inset 0 1px #fff3,0 7px 17px #0004;transition:transform .18s,border-color .18s,box-shadow .18s}
+.club-action:active{transform:scale(.97)}
+.club-action:hover{border-color:#6cebf0;box-shadow:inset 0 1px #fff4,0 0 18px #3adbe533}
+.club-action-icon{grid-row:1/3;display:grid;place-items:center;width:42px;height:46px;border-radius:13px;background:linear-gradient(145deg,#baffff36,#31cbd333);border:1px solid #a7f8f455;color:#b9fbff;font-size:23px;text-shadow:0 2px 10px #43dce9aa}
+.club-action b{font-size:11px;align-self:end}
+.club-action small{font-size:9px;color:#9bbbc9;align-self:start;margin-top:3px}
+.club-action.active{border-color:#d5ffff99;background:linear-gradient(135deg,#c8ffff2c,#0b4054);box-shadow:inset 0 1px #fff5,0 0 17px #4bdce533}
+@media(min-width:560px){.club-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.club-dashboard-nav{display:flex;direction:rtl;gap:8px;overflow-x:auto;scrollbar-width:none;padding:5px 1px 12px;margin:0 0 9px;position:relative;z-index:2}
+.club-dashboard-nav::-webkit-scrollbar{display:none}
+.club-dashboard-nav button{flex:0 0 auto;min-height:54px;min-width:76px;padding:8px 13px;border:1px solid #8cecf044;border-radius:15px;background:linear-gradient(145deg,#ffffff18,#0a2b40e8 60%,#071927);color:#c6e4ec;font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:inset 0 1px #fff3,0 6px 15px #0004;transition:.2s}
+.club-dashboard-nav button span{font-size:17px;color:#a8f7fa;text-shadow:0 0 10px #43dce977}
+.club-dashboard-nav button.active{background:linear-gradient(135deg,#d9ffff,#62dfe8);border-color:#eaffff;color:#062432;box-shadow:0 0 18px #5be3ed66,inset 0 1px #fff}
+.club-dashboard-nav button.active span{color:#073443;text-shadow:none}
+.clubname{font-size:clamp(15px,4.2vw,20px);font-weight:950;line-height:1.35;white-space:nowrap;overflow:visible;text-overflow:clip;letter-spacing:-.35px;color:#f5feff;text-shadow:0 1px 0 #4b9eaa,0 2px 0 #174b5b,0 5px 12px #20c9dc55;filter:none;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.identity{min-width:0;flex:1;cursor:pointer}
+@media(max-width:390px){.top{gap:5px;padding:8px}.clubname{font-size:14px}.clubsub{font-size:7px;letter-spacing:1px}.iconbtn{width:33px;height:35px}.wallet{font-size:10px;padding:4px 6px}}
+
+/* V13: polished club header and cinematic dashboard facilities */
+.top{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px;overflow:visible}
+.top-main{display:grid;grid-template-columns:48px minmax(0,1fr) 37px 37px;align-items:center;gap:7px;min-width:0}
+.top-tools{display:flex;align-items:center;justify-content:flex-start;gap:7px;padding-right:0}
+.top-tools .wallet{min-width:135px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;font-size:10px}
+.top-tools .wallet b,.top-tools .wallet span{white-space:nowrap}
+.identity{min-width:0;max-width:100%;overflow:hidden}
+.clubname{display:block;width:100%;font-size:clamp(16px,4.4vw,22px);line-height:1.55;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;text-overflow:clip;text-shadow:0 1px 0 #174b5b,0 3px 12px #20c9dc55;filter:none}
+.clubsub{font-size:8px;letter-spacing:1.1px;white-space:nowrap}
+.settings-btn{font-size:21px;border-color:#9cf4f277;background:linear-gradient(145deg,#ffffff25,#0a3449);box-shadow:0 0 14px #42dbe933,inset 0 1px #fff4}
+.statusgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.facility-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 22px;direction:rtl}
+.facility-card{position:relative;min-height:145px;overflow:hidden;text-align:right;padding:13px;border:1px solid #8cecf066;border-radius:19px;color:#edfcff;background:linear-gradient(145deg,#17445b,#0a263a 54%,#061522);box-shadow:inset 0 1px #fff3,0 12px 25px #0005;isolation:isolate;transition:transform .2s,border-color .2s,box-shadow .2s}
+.facility-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 85% 12%,#6beaf033,transparent 35%),linear-gradient(120deg,transparent 35%,#fff08 50%,transparent 65%);opacity:.8}
+.facility-card:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #a9faff20;border-radius:50%;left:-55px;bottom:-75px;box-shadow:0 0 0 12px #a9faff08,0 0 0 25px #a9faff05}
+.facility-card:active{transform:scale(.97)}
+.facility-card:hover{border-color:#d6ffff;box-shadow:0 0 20px #42dbe933,0 12px 25px #0005}
+.facility-art{display:grid;place-items:center;width:49px;height:49px;margin-bottom:9px;border-radius:15px;background:linear-gradient(145deg,#d9ffff2c,#35cbd322);border:1px solid #b9ffff66;font-size:27px;box-shadow:inset 0 1px #fff5,0 6px 15px #0004}
+.facility-card b{display:block;font-size:14px;font-weight:900;text-shadow:0 2px 8px #0008}
+.facility-card small{display:block;margin-top:4px;color:#b9d8e2;font-size:9px}
+.facility-card i{display:block;margin-top:12px;color:#8ef7f5;font-size:9px;font-style:normal;font-weight:800}
+.facility-card.store-card{background:linear-gradient(145deg,#31506b,#102b43 58%,#071522)}
+.facility-card.stadium-card{background:linear-gradient(145deg,#0d5363,#0b2b42 58%,#071522)}
+.facility-card.coach-card{background:linear-gradient(145deg,#254b69,#10273e 58%,#071522)}
+.facility-card.doctor-card{background:linear-gradient(145deg,#15545a,#0c2d3e 58%,#071522)}
+.facility-card.chat-card{background:linear-gradient(145deg,#244b62,#10283e 58%,#071522)}
+.facility-hero{position:relative;overflow:hidden;min-height:205px;margin:4px 0 12px;padding:20px;border:1px solid #8deef077;border-radius:23px;background:linear-gradient(110deg,#071827e8,#0b3449d9),url('assets/stadium.svg') center/cover;box-shadow:inset 0 1px #fff3,0 16px 35px #0006;text-align:right}
+.facility-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#b5ffff10 50%,transparent 70%);animation:facilitySweep 6s ease-in-out infinite;pointer-events:none}
+@keyframes facilitySweep{0%,100%{transform:translateX(-35%)}50%{transform:translateX(35%)}}
+.facility-hero-icon{font-size:55px;filter:drop-shadow(0 8px 14px #0009);margin:10px 0 0}
+.facility-hero h2{margin:0;color:#e8fbff;font-size:21px;text-shadow:0 2px 14px #48dbe855}
+.facility-hero p{margin:7px 0 0;color:#b7d8e1;font-size:11px}
+@media(min-width:560px){.facility-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.top{flex-direction:row;align-items:center}.top-main{flex:1}.top-tools{padding-right:0}}
+@media(max-width:390px){.top-tools{padding-right:0;gap:5px}.top-tools .wallet{min-width:0;padding:6px 7px;gap:6px}.top-tools .iconbtn{width:35px}.clubname{font-size:16px}.clubsub{font-size:7px}.facility-card{min-height:137px;padding:11px}}
+
+/* V14: compact glass facility shortcuts, visually matched to team energy cards */
+.facility-grid.compact-facilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0 19px;direction:rtl}
+.compact-facilities .facility-card{min-height:76px;height:76px;padding:9px 11px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;text-align:right;border-radius:17px;border:1px solid #a8f4f45a;background:linear-gradient(145deg,#d9ffff20 0%,#174258a8 42%,#071b2bdc 100%);box-shadow:inset 0 1px 0 #ffffff35,inset 0 -12px 24px #06111b55,0 7px 17px #0004;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);isolation:isolate}
+.compact-facilities .facility-card:before{background:radial-gradient(circle at 82% 10%,#8dfaff35,transparent 42%),linear-gradient(115deg,transparent 30%,#ffffff0d 48%,transparent 68%);opacity:1}
+.compact-facilities .facility-card:after{width:72px;height:72px;left:-32px;bottom:-45px;box-shadow:0 0 0 8px #a9faff08,0 0 0 16px #a9faff05}
+.compact-facilities .facility-art{width:43px;height:43px;min-width:43px;margin:0;border-radius:13px;font-size:23px;background:linear-gradient(145deg,#d9ffff35,#43d5e51c 55%,#07182799);border:1px solid #c1ffff72;box-shadow:inset 0 1px #fff6,0 4px 12px #0005;animation:facilityFloat 4s ease-in-out infinite}
+.compact-facilities .facility-card:nth-child(2) .facility-art{animation-delay:.4s}.compact-facilities .facility-card:nth-child(3) .facility-art{animation-delay:.8s}.compact-facilities .facility-card:nth-child(4) .facility-art{animation-delay:1.2s}.compact-facilities .facility-card:nth-child(5) .facility-art{animation-delay:1.6s}
+@keyframes facilityFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.compact-facilities .facility-card b{font-size:12px;font-weight:900;color:#eaffff;text-shadow:0 1px 8px #4bdce955}
+.compact-facilities .facility-card small,.compact-facilities .facility-card i{display:none}
+.compact-facilities .facility-card:active{transform:scale(.97);filter:brightness(1.18)}
+@media(min-width:560px){.facility-grid.compact-facilities{grid-template-columns:repeat(5,minmax(0,1fr))}.compact-facilities .facility-card{height:82px;min-height:82px;flex-direction:column;justify-content:center;gap:5px;text-align:center;padding:8px 5px}.compact-facilities .facility-art{width:39px;height:39px;min-width:39px;font-size:21px}.compact-facilities .facility-card b{font-size:11px}}
+
+
+/* V15 — refined glass dashboard controls and compact cinematic facilities */
+.top-main{grid-template-columns:46px minmax(0,1fr) 39px 39px;gap:7px}
+.store-top-btn{position:relative;font-size:20px;color:#ffe4a0;border-color:#f5d17b77;background:linear-gradient(145deg,#fff1c72b,#6b4c1a55 55%,#0a2638);box-shadow:inset 0 1px #fff5,0 0 17px #e8bd5b33;animation:storePulse 3s ease-in-out infinite}
+.store-top-btn:before{content:"";position:absolute;inset:3px;border-radius:10px;border:1px solid #f5d17b33;pointer-events:none}
+.store-top-btn span{display:block;filter:drop-shadow(0 2px 6px #f4c76c99);animation:cartFloat 3s ease-in-out infinite}
+@keyframes storePulse{50%{box-shadow:inset 0 1px #fff5,0 0 22px #e8bd5b66}}
+@keyframes cartFloat{50%{transform:translateY(-2px) rotate(-5deg)}}
+.settings-btn{font-size:22px;color:#c9fbff}
+.clubname{font-size:clamp(16px,4.6vw,22px);font-weight:950;line-height:1.45;color:#f5ffff;text-shadow:0 1px 0 #b9ffff,0 2px 0 #286779,0 4px 0 #10384a,0 8px 18px #25d6e866;letter-spacing:-.25px}
+.statusgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.stat{min-width:0;min-height:77px;padding:9px 5px;border-radius:17px;background:linear-gradient(145deg,#ffffff19,#0b3045b8 55%,#061725e8);border:1px solid #9bf4f05c;box-shadow:inset 0 1px #fff4,0 8px 20px #0004;backdrop-filter:blur(16px)}
+.stat .symbol{font-size:20px;line-height:1.2;margin-bottom:3px;filter:drop-shadow(0 0 8px #4bdce966)}
+.stat b{font-size:12px;line-height:1.4}.stat small{font-size:8px;white-space:nowrap}
+.chat-mini{font-family:inherit;cursor:pointer;color:var(--ice);width:100%;transition:.2s}
+.chat-mini:active{transform:scale(.96)}
+.chat-mini .symbol{color:#8df7f7}
+.facility-grid.compact-facilities{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:9px 0 19px}
+.compact-facilities .facility-card{min-height:102px;height:102px;padding:9px 7px;border-radius:17px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:linear-gradient(145deg,#ffffff1b,#0d3449d9 48%,#061725f2);border-color:#a1f4f266;box-shadow:inset 0 1px #fff4,0 8px 18px #0005;backdrop-filter:blur(16px)}
+.compact-facilities .facility-card:before{background:radial-gradient(circle at 50% 0%,#a7ffff2c,transparent 58%),linear-gradient(120deg,transparent 25%,#fff1 48%,transparent 68%);animation:facilityGlow 5s ease-in-out infinite}
+.compact-facilities .facility-card:after{width:85px;height:85px;left:-42px;bottom:-52px}
+@keyframes facilityGlow{0%,100%{opacity:.55}50%{opacity:1}}
+.compact-facilities .facility-art{width:48px;height:45px;margin:0;border-radius:14px;font-size:27px;background:linear-gradient(145deg,#d9ffff35,#0b526a88);border-color:#b8ffff77;box-shadow:inset 0 1px #fff6,0 5px 13px #0005;animation:facilityIcon 4s ease-in-out infinite}
+@keyframes facilityIcon{50%{transform:translateY(-3px);filter:drop-shadow(0 0 9px #57dfe777)}}
+.compact-facilities .facility-card b{font-size:11px;white-space:nowrap}
+.compact-facilities .facility-card:active{transform:scale(.96)}
+.section-title{margin-top:17px}
+@media(max-width:390px){.top-main{grid-template-columns:39px minmax(0,1fr) 34px 34px;gap:5px}.store-top-btn,.settings-btn{width:34px;height:35px}.clubname{font-size:15px}.statusgrid{gap:5px}.stat{padding:8px 3px}.stat small{font-size:7px}.compact-facilities .facility-card{height:96px;min-height:96px}}
+.lastmatch-meta{grid-column:1/-1;text-align:center;color:#91b9c7;font-size:9px;margin-bottom:2px}.game-button{width:100%;font:inherit;color:inherit;text-align:center;cursor:pointer}.game-button:active{transform:scale(.985)}.game small{margin-top:4px}.match-modal{display:none;position:fixed;inset:0;z-index:90;background:#020b13d9;backdrop-filter:blur(12px);padding:18px;overflow:auto;align-items:center;justify-content:center}.match-modal.show{display:flex}.match-modal-card{width:min(100%,520px);max-height:90vh;overflow:auto;padding:20px;position:relative}.match-modal-card h2{font-size:18px;margin:12px 0 5px}.match-modal-card h3{font-size:13px;margin:18px 0 5px;color:var(--cyan)}.modal-close{position:sticky;top:0;float:left;border:1px solid #a6f5f044;background:#ffffff12;border-radius:10px;padding:7px 10px}.match-modal-card .primary{margin-top:18px}.game small{display:block;color:#86a8b7;font-size:8px}.game-button .club small{font-size:8px;color:#9eb8c4}.statusgrid button{cursor:pointer}.statusgrid .stat{font:inherit;color:var(--ice)}@media(max-width:420px){.statusgrid{gap:6px}.stat small{font-size:8px}}.top-tools .diamond-wallet{min-width:102px;border-color:#65e8f077;background:linear-gradient(135deg,#153f54,#061b2a);box-shadow:inset 0 1px #fff3,0 0 14px #55e8f033}.diamond-wallet b{color:#8df7ff!important;font-size:12px}.diamond-wallet .diamond-label{color:#a8cbd6;font-size:9px}.diamond-wallet .diamond-value{color:#f4d98f;font-weight:900;font-size:12px}@media(max-width:390px){.top-tools .wallet{min-width:112px}.top-tools .diamond-wallet{min-width:92px}}\n
+/* Unified premium wallet card: two rows, fixed bounds, no overflow */
+.top-tools{display:flex;align-items:center;gap:7px;min-width:0;max-width:100%;flex-wrap:nowrap;overflow:visible}
+.wallet-stack{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:0;width:clamp(112px,34vw,154px);min-width:0;flex:0 1 154px;height:68px;padding:4px 8px;border:1px solid #65e8f088;border-radius:12px;background:linear-gradient(145deg,#123b50 0%,#071b2b 62%,#182b3c 100%);box-shadow:inset 0 1px 0 #ffffff20,0 4px 14px #0005,0 0 12px #42dbe922;overflow:hidden}
+.wallet-stack .wallet{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;height:29px;min-width:0;min-height:0;padding:2px 2px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden;white-space:nowrap}
+.wallet-stack .wallet+.wallet{border-top:1px solid #8ce9ef30}
+.wallet-stack .wallet b{display:flex;align-items:center;gap:4px;min-width:0;max-width:100%;overflow:hidden;white-space:nowrap;font-size:clamp(9px,2.8vw,12px);line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums}
+.wallet-stack .wallet b span{display:inline-block;min-width:0;max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap;font-size:inherit;font-weight:900;letter-spacing:-.25px}
+.wallet-stack .diamond-wallet b{color:#8df7ff}
+.wallet-stack .diamond-wallet .diamond-value{color:#f4d98f}
+.wallet-stack .coin-wallet b{color:#f5d17b}
+.wallet-stack .wallet>span{flex:0 0 auto;font-size:9px;color:#b9dce4;white-space:nowrap}
+.wallet-stack .coin-wallet>span{color:#d7c18d}
+.wallet-stack .wallet-add{display:none!important}
+.top-tools .store-wallet-btn{box-sizing:border-box;width:40px;height:40px;min-width:40px;flex:none;border-color:#65e8f077;background:linear-gradient(145deg,#d9ffff,#48d4df);color:#062432;font-size:19px;font-weight:900;box-shadow:0 0 16px #42dbe944,inset 0 1px #fff}
+@media(max-width:390px){.top-tools{gap:5px}.wallet-stack{width:clamp(102px,31vw,124px);flex-basis:124px;padding:4px 6px}.top-tools .store-wallet-btn{width:35px;height:35px;min-width:35px}.top-tools>.iconbtn:not(.store-wallet-btn){width:32px;height:35px;min-width:32px}}
+@media(min-width:560px){.wallet-stack{width:154px;flex-basis:154px}}
+
+/* V17 — premium cinematic dashboard header */
+.top{
+ position:sticky;isolation:isolate;overflow:hidden;
+ padding:11px 12px;
+ border:1px solid #8ffaff77;
+ border-radius:21px;
+ background:
+  radial-gradient(ellipse at 8% 0%,#52e7ef30,transparent 42%),
+  radial-gradient(ellipse at 95% 100%,#eac56c18,transparent 38%),
+  linear-gradient(118deg,#123b50f5 0%,#09283bf5 48%,#061725f7 100%);
+ box-shadow:inset 0 1px 0 #ffffff35,inset 0 -1px 0 #42dbe922,0 13px 32px #0009,0 0 22px #36d8e51c;
+}
+.top:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(112deg,transparent 18%,#d9ffff0b 38%,transparent 58%),repeating-linear-gradient(135deg,#d9ffff06 0 1px,transparent 1px 13px);
+ opacity:.7;
+}
+.top:after{
+ content:"";position:absolute;right:13px;left:13px;top:0;height:1px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#c9ffffaa,#f2d18a88,transparent);
+}
+.top-main{position:relative;z-index:1;gap:8px}
+.top-tools{position:relative;z-index:1;gap:8px}
+.crest{
+ width:49px;height:55px;padding:3px;border-radius:15px;
+ background:linear-gradient(145deg,#bfffff30,#0b3348aa 65%,#e8c77720);
+ border:1px solid #aafaff66;
+ filter:drop-shadow(0 4px 8px #42dbe966);
+ box-shadow:inset 0 1px #fff4,0 0 15px #48dbe52b;
+}
+.crest svg{filter:drop-shadow(0 2px 3px #0008)}
+.identity{padding:2px 0 2px 4px}
+.clubname{
+ font-size:clamp(16px,4.7vw,22px);font-weight:950;letter-spacing:-.45px;
+ color:#f5ffff;
+ text-shadow:0 1px 0 #ffffffa6,0 2px 0 #397c8b,0 4px 0 #123e50,0 7px 15px #27d6e977;
+}
+.clubsub{
+ display:inline-flex;align-items:center;gap:5px;margin-top:3px;
+ padding:3px 8px;border:1px solid #8cecf033;border-radius:20px;
+ background:#03152280;color:#a8d7e2;font-size:8px;letter-spacing:.35px;
+}
+.clubsub:before{content:"";width:5px;height:5px;border-radius:50%;background:#65f0d2;box-shadow:0 0 8px #65f0d2}
+.top-main>.iconbtn{
+ position:relative;overflow:hidden;width:39px;height:40px;border-radius:14px;
+ border:1px solid #9af4f077;
+ background:linear-gradient(145deg,#ffffff2b,#15506a 48%,#092338);
+ box-shadow:inset 0 1px #fff5,0 5px 12px #0006,0 0 12px #36d8e51c;
+ transition:transform .18s,filter .18s,box-shadow .18s;
+}
+.top-main>.iconbtn:active,.top-tools>.iconbtn:active{transform:translateY(1px) scale(.94);filter:brightness(1.2)}
+.top-main>.settings-btn{color:#d9ffff;font-size:22px;border-color:#a9f6f477}
+.top-main>.store-wallet-btn{
+ color:#ffe3a0;border-color:#f5d17b99;
+ background:radial-gradient(circle at 50% 0%,#ffe8b74a,transparent 60%),linear-gradient(145deg,#765a2c,#26384a 55%,#0a2132);
+ box-shadow:inset 0 1px #fff6,0 5px 14px #0007,0 0 15px #e8bd5b30;
+}
+.wallet-stack{
+ border-color:#83f2f399;
+ background:linear-gradient(145deg,#16465b 0%,#09283b 52%,#061725 100%);
+ box-shadow:inset 0 1px 0 #ffffff38,inset 0 -1px 0 #55dfe522,0 6px 15px #0006,0 0 16px #42dbe927;
+}
+.wallet-stack .wallet{padding-inline:5px}
+.wallet-stack .diamond-wallet b{color:#a5fbff;text-shadow:0 0 9px #4de7f455}
+.wallet-stack .coin-wallet b{color:#ffe09a;text-shadow:0 0 9px #e8bd5b44}
+.top-tools>.iconbtn{
+ width:37px;height:39px;border-radius:13px;
+ border:1px solid #8cecf066;
+ background:linear-gradient(145deg,#ffffff26,#10405a 52%,#082238);
+ box-shadow:inset 0 1px #fff4,0 5px 12px #0005;
+ font-size:18px;
+}
+@media(max-width:390px){
+ .top{padding:9px 9px;border-radius:18px}
+ .top-main{gap:6px}
+ .crest{width:43px;height:49px}
+ .top-main>.iconbtn{width:35px;height:36px;border-radius:12px}
+ .top-tools{gap:5px}
+ .top-tools>.iconbtn{width:33px;height:35px}
+}
+
+
+/* OWN CLUB PROFILE */
+.profile-wrap{display:none!important;gap:12px}.profile-wrap.active{display:grid!important}
+.profile-top{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px;align-items:center}
+.profile-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.profile-crest{width:88px;height:96px;display:grid;place-items:center;flex:none;filter:drop-shadow(0 8px 14px #0008)}
+.profile-crest svg{width:100%;height:100%}
+.profile-name{font-size:clamp(18px,5vw,25px);font-weight:950;color:#f5ffff;line-height:1.5;overflow-wrap:anywhere}
+.profile-meta{font-size:10px;color:#a9c8d4;line-height:2}
+.profile-social{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.profile-social>div{border:1px solid #8cecf044;border-radius:12px;background:#ffffff0b;padding:8px 5px;color:#eaffff;font-size:10px;text-align:center}
+.profile-social b{display:block;color:#f5d58d;font-size:17px}
+.profile-side{display:grid;gap:8px;min-width:105px}
+.profile-score{padding:11px 9px;border:1px solid #f2c66d66;border-radius:15px;background:linear-gradient(145deg,#604b2366,#102b3b);text-align:center}
+.profile-score b{display:block;color:#f5d58d;font-size:21px}
+.profile-score small{font-size:9px;color:#c6dce2}
+.profile-union{display:flex;align-items:center;gap:12px;padding:12px 15px}
+.profile-union-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:14px;background:#1c5264;border:1px solid #8cecf055;font-size:25px}
+.profile-union b{display:block;font-size:12px}
+.profile-union small{color:#a9c8d4;font-size:9px}
+.profile-section{padding:14px}
+.profile-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;font-weight:900;font-size:13px}
+.profile-section-title span{color:#f2d184}
+.profile-honors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.profile-honor{padding:10px 4px;text-align:center;border:1px solid #d8bb7540;border-radius:13px;background:linear-gradient(145deg,#ffffff12,#091e2d)}
+.profile-honor i{font-style:normal;font-size:22px;display:block}
+.profile-honor b{display:block;font-size:17px;color:#f6d58b;margin:3px 0}
+.profile-honor small{display:block;font-size:8px;color:#b8d0d9;line-height:1.7}
+.profile-link{border:1px solid #e7c87888;background:linear-gradient(110deg,#f6df9e,#dcae50);color:#1b2931;border-radius:11px;padding:9px 12px;font-size:10px;font-weight:900}
+.profile-history{margin-top:10px;display:grid;gap:7px}
+.profile-history-row{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:8px;padding:10px;border:1px solid #9cecf02b;border-radius:12px;background:#ffffff09}
+.profile-history-row .trophy{font-size:22px}
+.profile-history-row b{font-size:10px}
+.profile-history-row small{display:block;color:#a9c8d4;font-size:9px;margin-top:3px}
+.profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.profile-stat{padding:11px 5px;text-align:center;border:1px solid #8cecf033;border-radius:13px;background:linear-gradient(145deg,#ffffff12,#082033)}
+.profile-stat b{display:block;font-size:19px;color:#f5fbff}
+.profile-stat small{font-size:9px;color:#a9c8d4}
+.profile-records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.profile-record{padding:12px 7px;text-align:center;border:1px solid #8cecf033;border-radius:13px;background:#ffffff09}
+.profile-record i{display:block;font-style:normal;font-size:21px}
+.profile-record b{display:block;font-size:15px;color:#f3d28a;margin:4px 0}
+.profile-record small{font-size:8px;color:#b2cbd5;line-height:1.6}
+.profile-kits{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.profile-kit{padding:12px 8px;text-align:center;border:1px solid #8cecf044;border-radius:16px;background:linear-gradient(145deg,#ffffff12,#082033)}
+.profile-kit svg{width:min(100%,115px);height:116px;display:block;margin:auto}
+.profile-kit b{display:block;font-size:11px;margin-top:5px}
+.profile-empty{padding:13px;text-align:center;color:#a9c8d4;font-size:10px;border:1px dashed #8cecf044;border-radius:12px}
+.profile-about{font-size:11px;line-height:2.1;color:#d7e8ed;white-space:pre-wrap;overflow-wrap:anywhere}
+.profile-about-empty{color:#8faebc}
+.settings-about{width:100%;min-height:105px;resize:vertical;border:1px solid #8cecf044;border-radius:13px;background:#031522;color:#efffff;padding:12px;font:inherit;font-size:11px;line-height:2;outline:none}
+.settings-about:focus{border-color:#68e5ed;box-shadow:0 0 0 3px #54dce51c}
+@media(max-width:430px){.profile-top{grid-template-columns:1fr}.profile-side{grid-template-columns:1fr 1fr}.profile-crest{width:74px;height:82px}.profile-honors{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-records{grid-template-columns:1fr 1fr 1fr}}
+
+
+/* COMPACT PROFILE LAYOUT */
+#profile.active.profile-wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+#profile .profile-top,#profile .profile-union,#profile .profile-section:nth-of-type(2),#profile .profile-section:nth-of-type(3),#profile .profile-section:last-of-type,#profile>.profile-meta{grid-column:1/-1}
+#profile .profile-top{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 12px}
+#profile .profile-crest{width:62px;height:68px}
+#profile .profile-identity{gap:8px}
+#profile .profile-name{font-size:18px;line-height:1.25}
+#profile .profile-meta{font-size:9px;line-height:1.5}
+#profile .profile-social{gap:5px;margin-top:6px}
+#profile .profile-social>div{padding:5px 3px;font-size:9px}
+#profile .profile-social b{font-size:14px}
+#profile .profile-side{grid-template-columns:1fr 1fr;gap:5px;min-width:150px}
+#profile .profile-score{padding:7px 5px;border-radius:10px}
+#profile .profile-score b{font-size:17px}
+#profile .profile-score small{font-size:8px}
+#profile .profile-union{padding:8px 11px;gap:8px}
+#profile .profile-union-icon{width:34px;height:34px;font-size:19px;border-radius:10px}
+#profile .profile-section{padding:9px;border-radius:14px;min-width:0}
+#profile .profile-section-title{font-size:11px;margin-bottom:7px}
+#profile .profile-honors{gap:4px}
+#profile .profile-honor{padding:6px 2px;border-radius:9px}
+#profile .profile-honor i{font-size:17px}
+#profile .profile-honor b{font-size:14px;margin:1px 0}
+#profile .profile-honor small{font-size:7px;line-height:1.4}
+#profile .profile-link{padding:6px 8px;font-size:8px}
+#profile .profile-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#profile .profile-stat{padding:7px 2px;border-radius:9px}
+#profile .profile-stat b{font-size:15px}
+#profile .profile-stat small{font-size:7px}
+#profile .profile-records{gap:4px}
+#profile .profile-record{padding:8px 3px;border-radius:9px}
+#profile .profile-record i{font-size:17px}
+#profile .profile-record b{font-size:13px;margin:2px 0}
+#profile .profile-record small{font-size:7px;line-height:1.4}
+#profile .profile-kits{gap:5px}
+#profile .profile-kit{padding:6px 4px;border-radius:10px}
+#profile .profile-kit svg{height:78px;width:min(100%,78px)}
+#profile .profile-kit b{font-size:9px;margin-top:2px}
+#profile .profile-about{font-size:10px;line-height:1.7}
+#profile .profile-history{gap:5px;margin-top:7px}
+#profile .profile-history-row{padding:7px;grid-template-columns:26px 1fr auto;gap:5px}
+#profile .profile-history-row .trophy{font-size:17px}
+#profile .profile-history-row b{font-size:9px}
+#profile .profile-history-row small{font-size:8px}
+#profile>.profile-meta{display:none}
+@media(max-width:430px){
+ #profile.active.profile-wrap{gap:7px}
+ #profile .profile-top{grid-template-columns:minmax(0,1fr) auto;padding:9px}
+ #profile .profile-crest{width:52px;height:58px}
+ #profile .profile-side{grid-template-columns:1fr;min-width:82px}
+ #profile .profile-score{padding:6px 4px}
+ #profile .profile-score b{font-size:15px}
+ #profile .profile-section{padding:8px}
+ #profile .profile-honors{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #profile .profile-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #profile .profile-records{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+
+/* CINEMATIC CLUB PROFILE — visual overhaul */
+#profile.active.profile-wrap{
+ position:relative;isolation:isolate;gap:11px;
+ padding:10px 9px 16px;border-radius:24px;overflow:hidden;
+ background:radial-gradient(ellipse at 12% 8%,#7e172c44,transparent 34%),radial-gradient(ellipse at 88% 25%,#b17a2830,transparent 32%),linear-gradient(180deg,#03070df2,#07101cf5 55%,#03070df7);
+}
+#profile.profile-wrap:before{
+ content:"";position:absolute;inset:0;z-index:-2;opacity:.23;
+ background:linear-gradient(180deg,#03070d55,#03070de8),url('assets/stadium.svg') center top/cover no-repeat;
+ pointer-events:none;
+}
+#profile.profile-wrap:after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.45;
+ background:radial-gradient(ellipse at 50% 0%,#d7a64b22,transparent 48%),linear-gradient(115deg,transparent 35%,#ff334018 50%,transparent 65%);
+}
+#profile .glass,#profile .profile-top,#profile .profile-union,#profile .profile-section{
+ position:relative;overflow:hidden;
+ border:1px solid #d5b36b55!important;border-radius:16px!important;
+ background:linear-gradient(145deg,#ffffff13 0%,#111a27ed 42%,#050a12f5 100%)!important;
+ box-shadow:inset 0 1px 0 #fff3,inset 0 -1px #d9aa4a18,0 12px 30px #000b,0 0 22px #d39b3210!important;
+ backdrop-filter:blur(16px);
+}
+#profile .profile-top:before,#profile .profile-section:before,#profile .profile-union:before{
+ content:"";position:absolute;inset:0 0 auto;height:2px;
+ background:linear-gradient(90deg,transparent,#e6c16c,#ff354e,#e6c16c,transparent);opacity:.85;
+}
+#profile .profile-top{padding:13px 12px!important;min-height:132px;background:linear-gradient(110deg,#190b13eF,#111622f5 52%,#080b13f5)!important}
+#profile .profile-crest{width:76px;height:82px;filter:drop-shadow(0 0 12px #e8b64d77) drop-shadow(0 8px 12px #000)}
+#profile .profile-name{color:#fff4d7;text-shadow:0 2px 15px #e9b84a55;font-size:clamp(19px,5vw,26px)}
+#profile .profile-meta{color:#b7c2d0}
+#profile .profile-social>div{border:1px solid #e5c16c44!important;background:linear-gradient(145deg,#ffffff12,#070b13dd)!important;box-shadow:inset 0 1px #fff2,0 5px 12px #0006}
+#profile .profile-social b,#profile .profile-score b{color:#f3cf78;text-shadow:0 0 14px #dba83f55}
+#profile .profile-score{border:1px solid #e9c36e88!important;background:linear-gradient(145deg,#61441e88,#17121af2)!important;box-shadow:inset 0 1px #fff4,0 0 20px #e0a83b20}
+#profile .profile-union-icon{background:linear-gradient(145deg,#6b182b,#160b14)!important;border:1px solid #e3b85d77!important;box-shadow:0 0 16px #b72c3c44}
+#profile .profile-section-title{color:#fff0c9;text-shadow:0 1px 12px #dca94344}
+#profile .profile-section-title span{color:#f4cd73}
+#profile .profile-honor{border:1px solid #d8b45c55!important;background:linear-gradient(145deg,#ffffff12,#17131a 65%,#090b11)!important;box-shadow:inset 0 1px #fff2,0 6px 14px #0007}
+#profile .profile-honor i{filter:drop-shadow(0 3px 5px #e5b94d66)}
+#profile .profile-honor b{color:#f5d27b;text-shadow:0 0 12px #dca63d44}
+#profile .profile-link{border:1px solid #ffe3a0!important;background:linear-gradient(110deg,#fff0b7,#d7a344 52%,#95631e)!important;color:#20170b!important;box-shadow:0 5px 18px #d49a3544,inset 0 1px #fff9}
+#profile .profile-stat,#profile .profile-record,#profile .profile-kit{
+ border:1px solid #c6a65c44!important;
+ background:linear-gradient(145deg,#ffffff12,#101722 55%,#060a11)!important;
+ box-shadow:inset 0 1px #fff2,0 7px 16px #0008!important;
+}
+#profile .profile-stat b,#profile .profile-record b{color:#f3d17d;text-shadow:0 0 10px #dba33e44}
+#profile .profile-stat i,#profile .profile-record i{filter:drop-shadow(0 3px 6px #e5b94d55)}
+#profile .profile-history-row{border:1px solid #d1ad5a44!important;background:linear-gradient(100deg,#ffffff12,#100e15eF)!important;box-shadow:0 5px 12px #0006}
+#profile .profile-about{color:#e6e0d4}
+#profile .profile-link:hover{filter:brightness(1.12);transform:translateY(-1px)}
+#profile .profile-section,#profile .profile-top,#profile .profile-union{animation:cinematicRise .55s both}
+#profile .profile-section:nth-child(2){animation-delay:.05s}
+#profile .profile-section:nth-child(3){animation-delay:.1s}
+@keyframes cinematicRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:430px){
+ #profile.active.profile-wrap{padding:7px 6px 13px;border-radius:19px}
+ #profile .profile-top{min-height:115px}
+ #profile .profile-crest{width:59px;height:65px}
+ #profile .profile-name{font-size:17px}
+ #profile .profile-section,#profile .profile-top,#profile .profile-union{border-radius:13px!important}
+}
+
+
+/* FOOTBALLINO NEXT-GEN VISUAL SYSTEM */
+#profile.active.profile-wrap{
+ display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;
+ padding:14px 10px 20px;border:1px solid #a8bdd22b;border-radius:26px;
+ background:
+  radial-gradient(ellipse at 8% 4%,#e3233b35 0,transparent 32%),
+  radial-gradient(ellipse at 92% 15%,#e6ad4730 0,transparent 28%),
+  radial-gradient(ellipse at 50% 100%,#143d6340 0,transparent 55%),
+  linear-gradient(160deg,#050912 0%,#0b1422 48%,#050811 100%);
+ box-shadow:0 24px 70px #0009,inset 0 1px #ffffff12;
+}
+#profile.profile-wrap:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.32;
+ background:
+  repeating-linear-gradient(0deg,transparent 0 39px,#b8d4ef09 40px),
+  repeating-linear-gradient(90deg,transparent 0 39px,#b8d4ef08 40px),
+  radial-gradient(ellipse at 50% -10%,#f5f8ff22,transparent 55%);
+ mask-image:linear-gradient(#000,transparent 85%);
+}
+#profile.profile-wrap:after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;
+ background:linear-gradient(115deg,transparent 0 42%,#ed26300b 50%,transparent 58%);
+}
+#profile>.profile-top{grid-column:1/-1;min-height:180px;padding:18px!important;
+ border:1px solid #d5b46c77!important;border-radius:22px!important;
+ background:
+  radial-gradient(ellipse at 15% 50%,#9d1e35a8,transparent 45%),
+  linear-gradient(110deg,#111a29f5,#080d17f5 65%,#20120ff2)!important;
+ box-shadow:inset 0 1px #fff3,0 18px 36px #0009,0 0 32px #b88b3822!important;
+}
+#profile>.profile-top:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.65;
+ background:linear-gradient(105deg,transparent 0 48%,#ffffff0b 49%,transparent 50% 100%),
+ repeating-linear-gradient(135deg,transparent 0 13px,#ffffff06 14px 15px);
+}
+#profile .profile-crest{width:104px;height:112px;display:grid;place-items:center;
+ border-radius:24px;position:relative;isolation:isolate;
+ background:radial-gradient(circle,#e5b94b2b,#971b3022 55%,transparent 72%);
+ filter:drop-shadow(0 0 18px #e6b54b77) drop-shadow(0 12px 16px #000b);
+}
+#profile .profile-identity{gap:16px}
+#profile .profile-name{font-size:clamp(22px,4vw,31px);font-weight:900;letter-spacing:-.6px;color:#fff;
+ text-shadow:0 3px 22px #fff4}
+#profile .profile-meta{font-size:11px;color:#b8c6d9;letter-spacing:.4px}
+#profile .profile-social{gap:8px;margin-top:13px}
+#profile .profile-social>div{min-width:104px;padding:9px 12px!important;border-radius:12px!important;
+ background:linear-gradient(145deg,#ffffff15,#070b14d9)!important;border:1px solid #ffffff24!important;
+ box-shadow:inset 0 1px #fff2,0 8px 18px #0006}
+#profile .profile-social b{font-size:18px;color:#f5d17d}
+#profile .profile-side{gap:8px;min-width:190px}
+#profile .profile-score{padding:12px 9px!important;border-radius:15px!important;
+ border:1px solid #e7bd6a88!important;
+ background:linear-gradient(145deg,#49351cdd,#15131af5 60%,#090d17)!important;
+ box-shadow:inset 0 1px #fff3,0 8px 20px #0007,0 0 20px #d69f3722!important}
+#profile .profile-score b{font-size:25px;color:#ffdc8b}
+#profile>.profile-union{grid-column:1/-1;padding:12px 16px!important;border-radius:16px!important;
+ background:linear-gradient(100deg,#12263a,#101827 60%,#21151a)!important;
+ border:1px solid #5b9db455!important;box-shadow:inset 0 1px #fff2,0 9px 24px #0007!important}
+#profile .profile-union-icon{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#e4b94d,#8f5b1b)!important;color:#170f07}
+#profile>.profile-section{min-width:0;padding:14px!important;border-radius:19px!important;
+ border:1px solid #a9bdd32e!important;
+ background:linear-gradient(145deg,#172235ed,#0a111df5 72%,#090d15)!important;
+ box-shadow:inset 0 1px #ffffff12,0 14px 28px #0008!important;backdrop-filter:blur(18px)}
+#profile>.profile-section:nth-of-type(3){grid-column:span 7}
+#profile>.profile-section:nth-of-type(4){grid-column:1/-1}
+#profile>.profile-section:nth-of-type(5){grid-column:span 5}
+#profile>.profile-section:nth-of-type(6){grid-column:span 7}
+#profile>.profile-section:nth-of-type(7){grid-column:1/-1}
+#profile .profile-section-title{font-size:14px;font-weight:900;color:#f8e5b6;margin-bottom:12px;
+ display:flex;align-items:center;justify-content:space-between;gap:8px}
+#profile .profile-section-title span{color:#f8e5b6}
+#profile .profile-honors{gap:8px}
+#profile .profile-honor{min-height:92px;padding:11px 5px!important;border-radius:14px!important;
+ border:1px solid #d5ae5c44!important;
+ background:linear-gradient(145deg,#392b1b88,#111a29 60%,#0b1019)!important;
+ box-shadow:inset 0 1px #fff2,0 8px 18px #0007!important}
+#profile .profile-honor i{font-size:25px;filter:drop-shadow(0 4px 8px #e5b94d77)}
+#profile .profile-honor b{font-size:20px;color:#f5d17d}
+#profile .profile-stats{gap:7px}
+#profile .profile-stat{padding:13px 6px!important;border-radius:13px!important;
+ border:1px solid #8caac42c!important;background:linear-gradient(145deg,#1a2a40,#0a111d)!important;
+ box-shadow:inset 0 1px #fff2,0 7px 16px #0006!important}
+#profile .profile-stat b{font-size:22px;color:#fff}
+#profile .profile-stat small{font-size:10px;color:#aebed0}
+#profile .profile-record{padding:12px 5px!important;border-radius:13px!important;
+ border:1px solid #e3b9583c!important;background:linear-gradient(145deg,#35261988,#101827)!important}
+#profile .profile-record i{font-size:24px}
+#profile .profile-record b{font-size:18px;color:#f5d17d}
+#profile .profile-kit{border-radius:15px!important;border:1px solid #a6bdd044!important;
+ background:radial-gradient(ellipse at 50% 30%,#ffffff16,transparent 65%),linear-gradient(145deg,#1c2c42,#080e18)!important}
+#profile .profile-kit svg{height:116px;filter:drop-shadow(0 12px 12px #0009)}
+#profile .profile-kit b{font-size:12px;color:#e9d7ad}
+#profile .profile-about{font-size:12px;line-height:2.1}
+#profile .profile-link{padding:9px 13px!important;border-radius:10px!important;font-size:10px;
+ background:linear-gradient(110deg,#f9df9b,#c48b35)!important;color:#201507!important;
+ border:1px solid #ffe8b1!important;box-shadow:0 5px 16px #c48b3544!important}
+#profile .profile-history-row{border-radius:12px!important;border:1px solid #ffffff1d!important;
+ background:linear-gradient(100deg,#1c2a3e,#0b111c)!important}
+@media(max-width:600px){
+ #profile.active.profile-wrap{gap:9px;padding:9px 7px 15px;border-radius:19px}
+ #profile>.profile-top{min-height:0;padding:12px!important;border-radius:16px!important}
+ #profile .profile-crest{width:67px;height:74px}
+ #profile .profile-identity{gap:9px}
+ #profile .profile-name{font-size:19px}
+ #profile .profile-social>div{min-width:0;padding:6px 8px!important}
+ #profile .profile-social b{font-size:15px}
+ #profile .profile-side{min-width:85px;grid-template-columns:1fr}
+ #profile .profile-score{padding:7px 5px!important}
+ #profile .profile-score b{font-size:18px}
+ #profile>.profile-section:nth-of-type(3),
+ #profile>.profile-section:nth-of-type(5),
+ #profile>.profile-section:nth-of-type(6){grid-column:1/-1}
+ #profile>.profile-section{padding:11px!important;border-radius:15px!important}
+ #profile .profile-section-title{font-size:12px}
+ #profile .profile-honor{min-height:78px;padding:8px 3px!important}
+ #profile .profile-honor i{font-size:21px}
+ #profile .profile-honor b{font-size:17px}
+ #profile .profile-honor small{font-size:8px}
+ #profile .profile-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #profile .profile-stat{padding:9px 2px!important}
+ #profile .profile-stat b{font-size:17px}
+ #profile .profile-stat small{font-size:8px}
+ #profile .profile-record{padding:9px 3px!important}
+ #profile .profile-record i{font-size:20px}
+ #profile .profile-record b{font-size:15px}
+ #profile .profile-record small{font-size:8px}
+ #profile .profile-kit svg{height:92px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #profile>.profile-top,#profile>.profile-union,#profile>.profile-section{animation:footballinoEntrance .5s cubic-bezier(.2,.8,.2,1) both}
+ #profile>.profile-section:nth-of-type(3){animation-delay:.04s}
+ #profile>.profile-section:nth-of-type(4){animation-delay:.08s}
+ #profile>.profile-section:nth-of-type(5){animation-delay:.12s}
+ @keyframes footballinoEntrance{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+}
+
+
+/* Interactive follower and following lists */
+.profile-follow-count{appearance:none;border:1px solid #ffffff20;background:linear-gradient(145deg,#ffffff12,#ffffff05);color:inherit;border-radius:12px;padding:9px 14px;min-width:105px;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;cursor:pointer;transition:.2s}
+.profile-follow-count b{font-size:18px;color:#ffe2a0;line-height:1.1}
+.profile-follow-count span{font-size:10px;color:#c6d0da}
+.profile-follow-count:active{transform:scale(.97)}
+.follow-modal{display:none;position:fixed;inset:0;z-index:10050;background:#030711d9;backdrop-filter:blur(12px);padding:18px;align-items:center;justify-content:center}
+.follow-modal.show{display:flex}
+.follow-modal-card{position:relative;width:min(100%,430px);max-height:min(78vh,650px);overflow:auto;padding:22px 16px 16px;border:1px solid #d5aa5a55;border-radius:22px;background:linear-gradient(150deg,#171a25f7,#090e18fa);box-shadow:0 24px 90px #000b}
+.follow-modal-card h2{margin:8px 0 16px;font-size:19px;color:#ffe4a5}
+.follow-list{display:grid;gap:8px}
+.follow-person{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid #ffffff12;border-radius:13px;background:linear-gradient(110deg,#ffffff0c,#ffffff04)}
+.follow-avatar{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#7d2535,#202b40);border:1px solid #e4bd7155;color:#ffe4a5;font-size:18px}
+.follow-person-info{min-width:0;display:grid;gap:3px}
+.follow-person-info b{font-size:12px;color:#f4f5f7}
+.follow-person-info small{font-size:9px;color:#9eacbd}
+.follow-empty{padding:22px 12px;text-align:center;color:#9eacbd;font-size:12px;border:1px dashed #ffffff25;border-radius:14px}
+
+
+/* FOOTBALLINO KIT LAB */
+.kit-lab{padding:14px;margin:10px 0 14px;background:linear-gradient(145deg,#102f45,#061522 72%);border:1px solid #78e7ee44;border-radius:22px;box-shadow:inset 0 1px #fff2,0 16px 35px #0005}
+.kit-tabs,.kit-view-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+.kit-tabs button,.kit-view-tabs button,.kit-pattern,.kit-preset{border:1px solid #8cecf044;background:linear-gradient(145deg,#ffffff13,#061827);color:#cceaf0;border-radius:12px;padding:10px 7px;font-size:10px;font-weight:800}
+.kit-tabs button.active,.kit-view-tabs button.active,.kit-pattern.active,.kit-preset.active{border-color:#e8d18c;background:linear-gradient(135deg,#e9d69a,#a77b38);color:#17212a;box-shadow:0 0 16px #e8c87944}
+.kit-stage{position:relative;display:grid;place-items:center;min-height:260px;overflow:hidden;border:1px solid #83e9ed33;border-radius:18px;background:radial-gradient(ellipse at 50% 35%,#1d5268,#0a2638 55%,#04121e);padding:12px}
+.kit-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,#dfffff0c 50%,transparent 65%);pointer-events:none}
+.kit-stage svg{width:min(100%,260px);height:235px;filter:drop-shadow(0 15px 14px #0009);position:relative}
+.kit-stage.back svg .kit-number{display:block}
+.kit-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.kit-field{padding:10px;border:1px solid #8cecf033;border-radius:13px;background:#061a29aa;min-width:0}
+.kit-field label{display:block;color:#a9cbd5;font-size:9px;margin-bottom:7px}
+.kit-field input[type=color]{width:100%;height:35px;border:1px solid #ffffff33;border-radius:9px;background:transparent;padding:2px}
+.kit-field select{width:100%;background:#092338;color:#eaffff;border:1px solid #8cecf044;border-radius:9px;padding:8px;font:10px Vazirmatn}
+.kit-patterns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
+.kit-pattern{padding:9px 3px;font-size:9px}
+.kit-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+.kit-preset{text-align:right;display:flex;align-items:center;gap:8px}
+.kit-swatch{width:24px;height:24px;border-radius:8px;border:1px solid #fff7;flex:none}
+.kit-save-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.kit-save-row button{padding:11px;border-radius:12px;font-size:10px;font-weight:900}
+.kit-save{border:0;background:linear-gradient(110deg,#f3d993,#c28d43);color:#17212a}
+.kit-reset{border:1px solid #8cecf044;background:#ffffff0b;color:#c7e9ef}
+.kit-note{font-size:9px;line-height:1.9;color:#91b5c2;margin:10px 2px 0}
+@media(min-width:560px){.kit-options{grid-template-columns:repeat(4,minmax(0,1fr))}.kit-stage{min-height:300px}.kit-stage svg{height:270px}}
+/* Profile must never render inside the dashboard feed; it opens only from the club-name control. */
+#dashboard #profile,#dashboard .profile-wrap,#dashboard .profile-preview,#dashboard .profile-card{display:none!important}
+
+/* CINEMATIC KIT ATELIER — premium compact redesign */
+.kit-cinema{position:relative;isolation:isolate;overflow:hidden;padding:0!important;border:1px solid #8ce9ef30!important;border-radius:25px!important;background:radial-gradient(ellipse at 85% 0%,#1b5870 0%,transparent 42%),linear-gradient(155deg,#0b2031,#06111e 70%)!important;box-shadow:0 22px 55px #0008,inset 0 1px #ffffff18!important}
+.kit-cinema:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;background-image:linear-gradient(#8eeaff12 1px,transparent 1px),linear-gradient(90deg,#8eeaff12 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+.kit-hero{display:flex;align-items:center;justify-content:space-between;padding:18px 17px 12px}.kit-hero-copy h2{font-size:20px;margin:6px 0;color:#f5fbff;letter-spacing:-.5px}.kit-hero-copy p{font-size:10px;color:#9bb9c7;margin:0}.kit-hero-mark{font-size:38px;color:#e8ce91;text-shadow:0 0 24px #e8ce9166}
+.kit-cinema .eyebrow{font-size:8px;letter-spacing:2px;color:#7ddbe4;font-weight:900}
+.kit-cinema .kit-tabs{padding:0 14px;margin:8px 0 14px;gap:8px}.kit-cinema .kit-tabs button{position:relative;display:grid;grid-template-columns:30px 1fr;align-items:center;text-align:right;gap:0 8px;padding:12px;border-radius:14px;background:#ffffff08;border:1px solid #a9eaff24;color:#c5dbe5;font-size:12px}.kit-cinema .kit-tabs button span{grid-row:span 2;font-size:17px;color:#7997a7}.kit-cinema .kit-tabs button small{font-size:8px;color:#829ba8}.kit-cinema .kit-tabs button.active{background:linear-gradient(120deg,#d9c18a,#a77b45);border-color:#f4dfae;color:#17212a;box-shadow:0 5px 22px #d5b87933}.kit-cinema .kit-tabs button.active span,.kit-cinema .kit-tabs button.active small{color:#24313a}
+.kit-preview-head{display:flex;align-items:center;justify-content:space-between;padding:0 17px 8px;color:#d9eaf0;font-size:10px;font-weight:800}.kit-live-dot{font-size:7px;letter-spacing:1.5px;color:#8ce4cb}.kit-live-dot:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#71e4b7;box-shadow:0 0 9px #71e4b7;margin-left:6px}
+.kit-cinema-stage{min-height:320px!important;margin:0 11px;padding:18px 10px 24px!important;border-radius:19px!important;border:1px solid #9deaff25!important;background:radial-gradient(ellipse at 50% 43%,#225a70 0%,#123247 42%,#071725 78%)!important;box-shadow:inset 0 0 50px #0006,0 12px 30px #0004}
+.kit-stage-grid{position:absolute;inset:0;background:linear-gradient(transparent 95%,#a7f4ff13 96%),linear-gradient(90deg,transparent 95%,#a7f4ff10 96%);background-size:26px 26px;opacity:.22;mask-image:linear-gradient(transparent,#000 35%,#000 80%,transparent)}
+.kit-stage-glow{position:absolute;width:190px;height:190px;top:50%;left:50%;transform:translate(-50%,-55%);border-radius:50%;background:#67d8ed22;filter:blur(32px)}
+.kit-cinema-stage svg{z-index:2;width:min(100%,285px)!important;height:265px!important;filter:drop-shadow(0 22px 20px #000b) drop-shadow(0 0 13px #8eefff22)}
+.kit-stage-caption,.kit-stage-bottom{position:absolute;z-index:3;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;font-size:7px;letter-spacing:1.5px;color:#9ec4d0}.kit-stage-caption{top:12px}.kit-stage-caption b{color:#e5d09c;font-size:8px}.kit-stage-bottom{bottom:11px;color:#779aa9}
+.kit-cinema .kit-view-tabs{margin:10px 11px 16px;gap:7px}.kit-cinema .kit-view-tabs button{padding:10px;border-radius:11px;background:#ffffff08;border:1px solid #9deaff20;color:#a8c3ce;font-size:10px}.kit-cinema .kit-view-tabs button.active{background:#d7c18e;color:#17232b;border-color:#f1dba8;box-shadow:0 4px 16px #d7c18e2b}
+.kit-section-head{display:flex;justify-content:space-between;align-items:end;padding:0 16px 8px}.kit-section-head h3{margin:4px 0 0;font-size:13px;color:#f1f7fa}.kit-count{font-size:8px;color:#91acb8}
+.kit-cinema .kit-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0 12px;margin:0 0 14px}.kit-cinema .kit-preset{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:right;padding:8px 7px;border-radius:13px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);border:1px solid #a7eaff20;color:#d8e9ee;font-size:9px;min-height:68px}.kit-cinema .kit-preset.active{border-color:#e8d18c;background:linear-gradient(145deg,#d9c18a24,#ffffff08);color:#f4dfae;box-shadow:0 0 16px #e8c87918}.kit-cinema .kit-swatch{width:100%;height:23px;border-radius:7px;border:1px solid #ffffff25}
+.kit-customizer{margin:0 12px 12px;border:1px solid #a4e7f020;border-radius:14px;background:#ffffff06;overflow:hidden}.kit-customizer summary{list-style:none;cursor:pointer;padding:13px;display:flex;align-items:center;justify-content:space-between;color:#e5f3f6;font-size:10px;font-weight:900}.kit-customizer summary::-webkit-details-marker{display:none}.kit-customizer summary:after{content:"＋";color:#e6ce95;font-size:17px}.kit-customizer[open] summary:after{content:"−"}.kit-customizer summary small{font-size:8px;color:#8aa8b4;font-weight:500;margin-right:auto;margin-left:9px}
+.kit-cinema .kit-options{padding:0 10px 10px;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}.kit-cinema .kit-field{background:#071927;border-color:#9bdfea20;border-radius:11px;padding:9px}.kit-cinema .kit-field label{font-size:9px;color:#a9c7d0}.kit-cinema .kit-field input[type=color]{height:38px;cursor:pointer}.kit-cinema .kit-field select{font-size:10px;padding:9px}.kit-cinema .kit-pattern-field{margin:0 10px 10px!important}.kit-cinema .kit-patterns{grid-template-columns:repeat(3,minmax(0,1fr))}.kit-cinema .kit-pattern{padding:9px 3px;border-radius:9px;font-size:9px}
+.kit-cinema .kit-save-row{padding:0 12px;margin:10px 0 0;gap:8px}.kit-cinema .kit-save-row button{min-height:43px;border-radius:12px;font-size:10px}.kit-cinema .kit-save{background:linear-gradient(110deg,#f3dfa9,#b78c50);box-shadow:0 6px 20px #d3b36b24}.kit-cinema .kit-reset{background:#ffffff08;border-color:#9deaff2b}.kit-cinema .kit-note{padding:0 14px 14px;margin:9px 0 0;font-size:8px;color:#789aa8}
+@media(min-width:560px){.kit-cinema-stage{min-height:370px!important}.kit-cinema-stage svg{height:310px!important}.kit-cinema .kit-presets{grid-template-columns:repeat(6,minmax(0,1fr))}.kit-cinema .kit-options{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* GLOBAL PAGE VISIBILITY FIX: profile layout must never override inactive page state. */
+main#game>.page:not(.active){display:none!important;visibility:hidden!important;pointer-events:none!important}
+main#game>.page.active{visibility:visible!important;pointer-events:auto!important}
+main#game>#profile.page.active{display:grid!important}
+
+/* Hard isolation for page sections: inactive pages never render. */
+#game>.page[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#game>.page:not(.active){display:none!important;visibility:hidden!important;pointer-events:none!important}
+#game>#profile.page:not(.active){display:none!important}
+#settingsBadgeModal{z-index:120}#settingsBadgeModal .follow-modal-card{max-height:88vh;overflow:auto;width:min(100%,620px)}#settingsBadgeGrid{max-height:42vh;overflow:auto;padding:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#settingsBadgeGrid .badgecard{min-width:0;font-size:8px;padding:7px}#settingsBadgeGrid .badgecard svg{width:48px;height:50px}#settingsBadgePreview{display:flex;align-items:center;gap:12px;min-height:75px;padding:10px;border:1px solid #9deaff35;border-radius:16px;background:linear-gradient(120deg,#0d3044,#071725)}#settingsBadgePreview svg{width:55px;height:58px}.kit-cinema{border:1px solid #74efff66!important;background:radial-gradient(ellipse at 50% 0%,#1b637b 0%,#0b263a 43%,#040e19 100%)!important;box-shadow:0 24px 60px #000b,inset 0 1px #fff3!important}.kit-cinema .kit-hero{padding:25px 20px 20px!important;background:radial-gradient(circle at 90% 15%,#9dfaff25,transparent 35%),linear-gradient(125deg,#17465c,#071827 70%)!important;min-height:150px}.kit-cinema .kit-hero h2{font-size:clamp(22px,6vw,32px)!important;text-shadow:0 5px 25px #54dce955}.kit-cinema-stage{min-height:390px!important;margin:0 14px!important;background:radial-gradient(ellipse at 50% 40%,#347b91 0%,#17445b 35%,#061523 78%)!important;border:1px solid #a7faff55!important;box-shadow:inset 0 0 75px #0008,0 16px 40px #0008,0 0 28px #4bddeb22!important}.kit-cinema-stage svg{width:min(100%,340px)!important;height:315px!important;filter:drop-shadow(0 28px 22px #000c) drop-shadow(0 0 22px #8eefff38)!important}.kit-cinema .kit-tabs{padding:0 15px!important}.kit-cinema .kit-tabs button{min-height:67px!important;border-radius:17px!important;font-size:13px!important}.kit-cinema .kit-presets{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;padding:0 14px!important}.kit-cinema .kit-preset{min-height:86px!important;padding:10px!important;font-size:10px!important;border-radius:15px!important}.kit-cinema .kit-customizer{margin:12px 14px!important;border:1px solid #9cecf044!important;border-radius:17px!important;background:linear-gradient(145deg,#153b50,#071725)!important;overflow:hidden}.kit-cinema .kit-customizer summary{padding:16px!important;font-size:13px!important;cursor:pointer;background:linear-gradient(110deg,#17475c,#0a2335)!important}.kit-cinema .kit-options{padding:12px!important;gap:10px!important}.kit-cinema .kit-field{padding:12px!important;border:1px solid #9deaff35!important;border-radius:14px!important;background:#071b2be8!important}.kit-cinema .kit-field input[type=color]{height:48px!important;width:100%!important}.kit-cinema .kit-field select{min-height:42px!important}.kit-cinema .kit-patterns{gap:7px!important}.kit-cinema .kit-pattern{min-height:42px!important;font-size:10px!important}.kit-cinema .kit-save-row{padding:0 14px!important}.kit-cinema .kit-save-row button{min-height:50px!important;font-size:12px!important;border-radius:15px!important}@media(min-width:560px){.kit-cinema-stage{min-height:460px!important}.kit-cinema-stage svg{height:365px!important}.kit-cinema .kit-presets{grid-template-columns:repeat(6,minmax(0,1fr))!important}}</style></head><body>
+<div id="loading"><div class="loadbg"></div><div class="beams"></div><div class="loadbox"><div class="ball">⚽</div><div class="brand">FOOTBALLINO</div><div class="brandtag">FOOTBALL MANAGEMENT</div><p id="loadtext" style="font-size:12px;color:#d9edf0;margin:20px 0 0">ورود به دنیای فوتبالینو...</p><div class="loadline"><div class="loadfill" id="loadfill"></div></div><div class="loadmeta"><span id="loadstage">آماده‌سازی استادیوم</span><b id="loadpct">۰٪</b></div><div class="loadsteps"><span>استادیوم</span><span>مدیریت باشگاه</span><span>شروع رقابت</span></div></div></div>
+<div id="auth"><div class="authcard"><div class="authbrand">FOOTBALLINO</div><div class="authsub">BUILD YOUR LEGACY</div><h2 id="authtitle" style="font-size:19px;margin:0">به فوتبالینو خوش آمدی</h2><p class="muted" id="authdesc">وارد حساب خودت شو یا باشگاهت را بساز.</p><div class="tabs"><button class="active" id="loginTab" onclick="authMode('login')">ورود</button><button id="registerTab" onclick="authMode('register')">ساخت باشگاه</button></div>
+<form id="loginForm" onsubmit="return doLogin(event)"><div class="field"><label>ایمیل</label><input id="loginEmail" type="email" placeholder="name@example.com" required></div><div class="field"><label>رمز عبور</label><div class="passrow"><input id="loginPass" type="password" placeholder="رمز عبور" required><button type="button" onclick="togglePass('loginPass',this)">نمایش</button></div></div><div class="formmsg" id="loginMsg"></div><button class="primary">ورود به بازی</button><button type="button" class="more" style="display:block;margin:12px auto" onclick="forgotPassword()">فراموشی رمز عبور؟</button></form>
+<form id="registerForm" class="hidden" onsubmit="return doRegister(event)"><div class="field"><label>نام باشگاه</label><input id="clubInput" maxlength="24" placeholder="نام اختصاصی باشگاه" required></div><div class="field"><label>انتخاب نشان باشگاه · ۲۰۰ اثر تخیلی</label><div class="badge-tools"><input id="badgeSearch" placeholder="جست‌وجوی نشان..." oninput="filterBadges()"><select id="badgeCat" onchange="filterBadges()"><option value="all">همه دسته‌ها</option><option value="beast">جانوران افسانه‌ای</option><option value="football">فوتبالی</option><option value="royal">سلطنتی</option><option value="nature">طبیعت</option><option value="cosmic">کیهانی</option></select></div><div class="badgepreview" id="badgePreview"></div><div class="badgegrid" id="badgeGrid"></div></div><div class="field"><label>ایمیل</label><input id="regEmail" type="email" placeholder="name@example.com" required></div><div class="field"><label>رمز عبور</label><input id="regPass" type="password" minlength="8" placeholder="حداقل ۸ کاراکتر" oninput="strengthCheck()" required><div class="strength"><i id="strengthBar"></i></div><div class="authhint" id="strengthText">قدرت رمز عبور</div></div><div class="field"><label>تکرار رمز عبور</label><input id="regPass2" type="password" minlength="8" required></div><div class="formmsg" id="regMsg"></div><button class="primary">ساخت باشگاه</button></form><div class="authfoot">حساب و اطلاعات باشگاهت به‌صورت امن روی سرور فوتبالینو نگهداری می‌شود.</div></div></div>
+<main class="wrap" id="game" style="display:none">
+<header class="top">
+<div class="top-main"><div class="crest"><svg viewBox="0 0 64 72"><path d="M32 3 58 13v23c0 16-11 26-26 33C17 62 6 52 6 36V13Z" fill="#092338" stroke="#75e8ef" stroke-width="3"/><path d="M32 10 51 17v18c0 13-8 22-19 28-11-6-19-15-19-28V17Z" fill="#0c3045" stroke="#bafcff"/><path d="m32 18 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#d9ffff"/></svg></div><div class="identity" onclick="openPage('profile')"><div class="clubname" id="headerClub">—</div><div class="clubsub">پروفایل باشگاه</div></div><button class="iconbtn store-wallet-btn" aria-label="فروشگاه" title="فروشگاه" onclick="openPage('store')">🛒</button><button class="iconbtn settings-btn" aria-label="تنظیمات" onclick="openPage('settings')">⚙</button></div>
+<div class="top-tools"><div class="wallet-stack" aria-label="کیف پول باشگاه"><div class="wallet diamond-wallet" aria-label="💎"><b>💎 <span class="diamond-value" id="diamondBalance">…</span></b></div><div class="wallet coin-wallet" aria-label="🪙"><b>🪙 <span id="coinBalance">۰</span></b></div></div><button class="iconbtn" aria-label="ماموریت‌ها" onclick="openPage('missions')">🗒️</button><button class="iconbtn" aria-label="پیام‌رسان" onclick="openPage('messages')">🗨️</button></div>
+</header>
+<section id="dashboard" class="page active"><div class="club-dashboard-nav" id="clubDashboardNav">
+<button class="active" onclick="openPage('dashboard')"><span>▦</span>داشبورد</button>
+<button onclick="openPage('competitions')"><span>🏟</span>مسابقات</button>
+<button onclick="openPage('lineup')"><span>⚽</span>ترکیب</button>
+<button onclick="openPage('training')"><span>✥</span>تمرین</button>
+<button onclick="openPage('transfers')"><span>⇄</span>نقل‌وانتقالات</button>
+<button onclick="openPage('assets')"><span>♜</span>تالار دارایی‌ها</button>
+</div><div id="festivalBanner" class="festival glass" onclick="openPage('festival')"><div class="festival-copy"><div class="eyebrow">FOOTBALLINO EVENT</div><h2>جشنواره و جوایز فوتبالینو</h2><p>جشنواره‌های ویژه، جوایز هیجان‌انگیز و شانس برنده شدن</p><span class="chance">🎟　 مشاهده جشنواره و شانس‌ها</span></div><div class="festival-art">🏆</div></div>
+<section class="match glass" id="nextMatchCard"><div class="match-head"><span>مسابقه بعدی</span><span id="nextMatchDate">—</span><strong id="nextMatchStatus">—</strong></div><div class="teams"><div><div class="teamcrest">🛡️</div><div class="teamname" id="teamMatch">—</div></div><div><div class="countdown" id="timer">—</div><div class="countlabel" id="nextMatchCountLabel">تا شروع مسابقه</div><div class="versus">VS</div></div><div><div class="teamcrest">⚽</div><div class="teamname" id="nextOpponent">—</div></div></div><button class="primary" onclick="openPage('lineup')">▦　 چیدمان ترکیب</button></section>
+<div class="lastmatch glass" id="lastMatchCard"><div class="lastmatch-meta" id="lastMatchMeta">بازی قبلی: هنوز مسابقه‌ای ثبت نشده</div><div class="side">🛡️ <span id="lastTeam">—</span></div><div class="score" id="lastMatchScore">—</div><div class="side" id="lastOpponent">—</div><button class="replay" id="lastReplayBtn" type="button" disabled>▶　 تماشای بازپخش آخرین بازی</button></div>
+<div class="statusgrid"><div class="stat glass"><div class="symbol">⚡</div><b id="teamEnergy">۱۰۰٪</b><small>انرژی تیم</small></div><button class="stat glass" onclick="openPage('training')"><div class="symbol">🏋️</div><b id="trainingLeft">۴</b><small>تمرین باقی‌مانده · ورود به تمرین</small></button><button class="stat glass chat-mini" onclick="openPage('support')"><div class="symbol">🎧</div><b>پشتیبانی</b><small>راهنمایی و ارتباط با ما</small></button></div>
+<div class="section-title"><h2>امکانات باشگاه</h2><span class="eyebrow">CLUB FACILITIES</span></div>
+<div class="facility-grid compact-facilities">
+<button class="facility-card stadium-card" onclick="openPage('stadium')"><span class="facility-art">🏟️</span><b>ورزشگاه</b></button>
+<button class="facility-card coach-card" onclick="openPage('coach')"><span class="facility-art">🧑‍🏫</span><b>مربی</b></button>
+<button class="facility-card doctor-card" onclick="openPage('doctor')"><span class="facility-art">🩺</span><b>پزشک</b></button>
+
+</div>
+<div class="section-title"><h2>آخرین مسابقات</h2><span class="eyebrow">اطلاعات ثبت‌شده</span><button class="more" onclick="openPage('history')">مشاهده همه ←</button></div><div class="history" id="recent"></div></section>
+
+<section id="league" class="page"><div class="herohead glass"><div class="big">🏆</div><h2>لیگ فوتبالینو</h2><p class="muted">رقابت برای رسیدن به صدر جدول</p></div><div class="subnav"><button class="active" onclick="leagueTab(this,'table')">جدول</button><button onclick="leagueTab(this,'matches')">بازی‌ها</button><button onclick="leagueTab(this,'scorers')">آقای گل</button><button onclick="leagueTab(this,'assists')">آقای پاس گل</button></div><div id="leagueContent" class="panel glass"></div></section>
+<section id="social" class="page"><div class="herohead glass"><div class="big">🌐</div><h2>اجتماعی فوتبالینو</h2><p class="muted">ارتباط، رقابت و دنبال‌کردن دنیای فوتبالینو</p></div><div class="tilegrid"><button class="tile" onclick="socialOpen('روزنامه فوتبالینو','آخرین خبرها و رویدادهای دنیای فوتبالینو')"><b>📰</b>روزنامه فوتبالینو</button><button class="tile" onclick="socialOpen('برترین‌ها','برترین باشگاه‌ها و مدیران')"><b>🌟</b>برترین‌ها</button><button class="tile" onclick="socialOpen('دیوار','گفت‌وگو و انتشار مطلب')"><b>🧱</b>دیوار</button><button class="tile" onclick="openPage('messages')"><b>💬</b>چت و پیام‌رسان</button></div><div id="socialInfo" class="panel glass"><h3>به جامعه فوتبالینو خوش آمدی</h3><p class="muted">یکی از بخش‌ها را انتخاب کن.</p></div></section>
+<section id="cup" class="page"><div class="herohead glass"><div class="big">🏆</div><h2>جام حذفی فوتبالینو</h2><p class="muted">مسیر قهرمانی از دور اول تا فینال</p></div><div class="panel glass"><h3>وضعیت جام</h3><div class="rowitem"><span>دوره بعدی</span><b>در انتظار برنامه‌ریزی</b></div><div class="rowitem"><span>مرحله</span><b>—</b></div><div class="rowitem"><span>قرعه‌کشی</span><b>هنوز آغاز نشده</b></div></div></section>
+<section id="alliance" class="page"><div class="herohead glass"><div class="big">🛡️</div><h2>اتحادها</h2><p class="muted">قدرت باشگاه‌ها در کنار یکدیگر</p></div><div class="tilegrid"><div class="tile"><b>🤝</b>اتحادهای من</div><div class="tile"><b>⚔️</b>جنگ اتحادها</div><div class="tile"><b>🔎</b>جست‌وجوی اتحاد</div><div class="tile"><b>💬</b>گفت‌وگوی اتحاد</div></div></section>
+<section id="festival" class="page panel glass" style="text-align:center"><div class="big" style="font-size:52px">🏆</div><h2>جشنواره و جوایز فوتبالینو</h2><p class="muted">در رویدادهای ویژه شرکت کن و شانس‌های خود را افزایش بده.</p><div class="tile"><b id="festivalChances">۰ شانس</b>شانس‌های باقی‌مانده</div></section>
+<section id="history" class="page"><div class="section-title"><h2>۲۰ مسابقه اخیر</h2></div><div class="history" id="allgames"></div></section>
+<section id="profile" class="page profile-wrap">
+ <div class="profile-top glass">
+  <div>
+   <div class="profile-identity"><div class="profile-crest" id="ownProfileCrest">🛡️</div><div><div class="profile-name" id="profileClub">—</div><div class="profile-meta">باشگاه فوتبالینو</div></div></div>
+   <div class="profile-social">
+    <button class="profile-follow-count" type="button" onclick="openClubFollowList('followers')"><b id="profileFollowers">۰</b><span>دنبال‌کننده</span></button>
+    <button class="profile-follow-count" type="button" onclick="openClubFollowList('following')"><b id="profileFollowing">۰</b><span>دنبال‌شونده</span></button>
+   </div>
+  </div>
+  <div class="profile-side">
+   <div class="profile-score"><small>امتیاز باشگاه</small><b id="profileScore">—</b><small>جزئیات در بخش برترین‌ها</small></div>
+   <div class="profile-score"><small>رتبه بهترین‌ها</small><b id="profileRank">—</b><small>رده‌بندی امتیاز</small></div>
+  </div>
+ </div>
+ <div class="profile-union glass"><div class="profile-union-icon">🤝</div><div><b id="profileUnion">بدون اتحاد</b><small>اتحاد باشگاه</small></div></div>
+ <div class="profile-section glass">
+  <div class="profile-section-title"><span>🏆 افتخارات باشگاه</span><button class="profile-link" type="button" onclick="toggleOwnHonors()">مشاهده تاریخچه افتخارات</button></div>
+  <div class="profile-honors">
+   <div class="profile-honor"><i>🏆</i><b id="profileLeagueTitles">۰</b><small>قهرمانی لیگ</small></div>
+   <div class="profile-honor"><i>🥈</i><b id="profileLeagueRunners">۰</b><small>نایب‌قهرمانی لیگ</small></div>
+   <div class="profile-honor"><i>🏆</i><b id="profileCupTitles">۰</b><small>قهرمانی جام حذفی</small></div>
+   <div class="profile-honor"><i>🥈</i><b id="profileCupRunners">۰</b><small>نایب‌قهرمانی جام حذفی</small></div>
+  </div>
+  <div id="ownHonorsHistory" class="profile-history hidden"></div>
+ </div>
+ <div class="profile-section glass">
+  <div class="profile-section-title"><span>📊 آمار کلی باشگاه</span><small class="muted" id="profileJoined">تاریخ عضویت: —</small></div>
+  <div class="profile-stats">
+   <div class="profile-stat"><b id="profilePlayed">۰</b><small>کل بازی‌ها</small></div>
+   <div class="profile-stat"><b id="profileWins">۰</b><small>برد</small></div>
+   <div class="profile-stat"><b id="profileDraws">۰</b><small>مساوی</small></div>
+   <div class="profile-stat"><b id="profileLosses">۰</b><small>باخت</small></div>
+   <div class="profile-stat"><b id="profileWinRate">۰٪</b><small>درصد برد</small></div>
+   <div class="profile-stat"><b id="profileGoalsFor">۰</b><small>گل زده</small></div>
+   <div class="profile-stat"><b id="profileGoalsAgainst">۰</b><small>گل خورده</small></div>
+   <div class="profile-stat"><b id="profileGoalDiff">۰</b><small>تفاضل گل</small></div>
+  </div>
+ </div>
+ <div class="profile-section glass">
+  <div class="profile-section-title"><span>⭐ رکوردهای باشگاه</span></div>
+  <div class="profile-records">
+   <div class="profile-record"><i>🔥</i><b id="profileWinStreak">۰</b><small>بیشترین برد متوالی</small></div>
+   <div class="profile-record"><i>⚽</i><b id="profileBestWin">—</b><small>بهترین نتیجه پیروزی</small></div>
+   <div class="profile-record"><i>⛔</i><b id="profileLossStreak">۰</b><small>بیشترین باخت متوالی</small></div>
+  </div>
+ </div>
+ <div class="profile-section glass">
+  <div class="profile-section-title"><span>🎽 لباس‌های رسمی باشگاه</span></div>
+  <div class="profile-kits">
+   <div class="profile-kit"><svg viewBox="0 0 120 120" role="img" aria-label="لباس اول"><path d="M37 15 17 26 5 48 22 59 31 45 31 108 89 108 89 45 98 59 115 48 103 26 83 15Q60 28 37 15Z" fill="#b51e2b" stroke="#f2d18a" stroke-width="2"/><path d="M45 18Q60 31 75 18L75 108H45Z" fill="#071a2b"/><path d="M31 45V108M89 45V108" stroke="#f7e5b5" stroke-width="3"/><path d="M45 20Q60 34 75 20" fill="none" stroke="#f7e5b5" stroke-width="3"/></svg><b>لباس اول</b></div>
+   <div class="profile-kit"><svg viewBox="0 0 120 120" role="img" aria-label="لباس دوم"><path d="M37 15 17 26 5 48 22 59 31 45 31 108 89 108 89 45 98 59 115 48 103 26 83 15Q60 28 37 15Z" fill="#e9eef0" stroke="#72dce5" stroke-width="2"/><path d="M45 18Q60 31 75 18L75 108H45Z" fill="#b9c8d1"/><path d="M31 45V108M89 45V108" stroke="#1c4659" stroke-width="3"/><path d="M45 20Q60 34 75 20" fill="none" stroke="#1c4659" stroke-width="3"/></svg><b>لباس دوم</b></div>
+  </div>
+ </div>
+ <div class="profile-section glass">
+  <div class="profile-section-title"><span>🏟️ درباره باشگاه</span></div>
+  <div class="profile-about profile-about-empty" id="profileAbout">هنوز بیوگرافی برای باشگاه ثبت نشده است. از قسمت تنظیمات می‌توانی آن را اضافه کنی.</div>
+ </div>
+ <div class="profile-meta" style="text-align:center;padding:4px 0 8px">تاریخ عضویت: <b id="profileJoinedBottom">—</b></div>
+</section>
+<section id="missions" class="page panel glass"><h2>📋 مأموریت‌ها و چالش‌ها</h2><p class="muted">هنوز مأموریتی برای این باشگاه ثبت نشده است.</p></section>
+<section id="messages" class="page panel glass"><h2>💬 پیام‌رسان فوتبالینو</h2><p class="muted">گفت‌وگوهای باشگاه و پیام‌های دریافتی</p><div class="rowitem">پیام‌های سیستم <b>۰ پیام خوانده‌نشده</b></div><div class="rowitem">گفت‌وگوها <b>هنوز گفت‌وگویی ندارید</b></div></section>
+<section id="stadium" class="page"><div class="facility-hero stadium-hero"><div class="eyebrow">HOME OF YOUR CLUB</div><div class="facility-hero-icon">🏟️</div><h2>ورزشگاه باشگاه</h2><p>خانه هواداران و میدان افتخار باشگاهت</p></div><div class="tilegrid"><div class="tile"><b>🏟️</b>ظرفیت فعلی<strong id="stadiumCapacity">ثبت نشده</strong></div><div class="tile"><b>⭐</b>سطح ورزشگاه<strong id="stadiumLevel">۰</strong></div></div><div class="panel glass"><h3>مدیریت ورزشگاه</h3><div class="rowitem">جایگاه تماشاگران <b id="stadiumSeats">ثبت نشده</b></div><div class="rowitem">نورپردازی <b id="stadiumLights">ثبت نشده</b></div><div class="rowitem">چمن مسابقه <b id="stadiumPitch">ثبت نشده</b></div><button class="primary" onclick="toast('ارتقای ورزشگاه در نسخه متصل فعال می‌شود')">ارتقای ورزشگاه</button></div></section>
+<section id="coach" class="page"><div class="facility-hero coach-hero"><div class="eyebrow">TECHNICAL STAFF</div><div class="facility-hero-icon">🧑‍🏫</div><h2>مرکز مربیگری</h2><p>ساخت هویت فنی و تاکتیکی باشگاه</p></div><div class="panel glass"><h3>سرمربی باشگاه</h3><div class="rowitem">وضعیت قرارداد <b>در انتظار انتخاب</b></div><div class="rowitem">سبک مربیگری <b>قابل انتخاب</b></div><button class="primary" onclick="toast('فهرست مربیان در نسخه بعدی تکمیل می‌شود')">مشاهده مربیان</button></div></section>
+<section id="doctor" class="page"><div class="facility-hero doctor-hero"><div class="eyebrow">CLUB MEDICAL CENTER</div><div class="facility-hero-icon">🩺</div><h2>مرکز پزشکی باشگاه</h2><p>پایش سلامت، ریکاوری و آمادگی بازیکنان</p></div><div class="panel glass"><h3>وضعیت پزشکی تیم</h3><div class="rowitem">بازیکنان آماده <b>۲۳ نفر</b></div><div class="rowitem">بازیکنان تحت درمان <b>۰ نفر</b></div><div class="rowitem">ریکاوری تیم <b>۱۰۰٪</b></div><button class="primary" onclick="toast('استخدام پزشک در نسخه متصل فعال می‌شود')">استخدام پزشک</button></div></section>
+<section id="support" class="page"><div class="facility-hero chat-hero"><div class="eyebrow">FOOTBALLINO SUPPORT</div><div class="facility-hero-icon">🎧</div><h2>پشتیبانی فوتبالینو</h2><p>برای راهنمایی و پیگیری مشکلات در کنار شما هستیم</p></div><div class="panel glass"><h3>مرکز پشتیبانی</h3><p class="muted">برای دریافت راهنمایی درباره حساب کاربری یا مشکلات بازی با پشتیبانی فوتبالینو در ارتباط باشید.</p><div class="rowitem">ایمیل پشتیبانی <b>Footballino.Support@gmail.com</b></div><a class="primary" style="display:block;text-align:center;text-decoration:none" href="mailto:Footballino.Support@gmail.com?subject=Footballino%20Support">ارسال ایمیل به پشتیبانی</a></div></section>
+<section id="publicchat" class="page"><div class="facility-hero chat-hero"><div class="eyebrow">FOOTBALLINO COMMUNITY</div><div class="facility-hero-icon">🗨️</div><h2>گپ عمومی فوتبالینو</h2><p>گفت‌وگو با مدیران و جامعه فوتبالینو</p></div><div class="panel glass"><h3>تالار گفت‌وگوی عمومی</h3><p class="muted">این بخش در نسخه مستقل، پیش‌نمایش رابط کاربری است و برای ارسال پیام واقعی به سرور متصل نیست.</p><div class="rowitem">قوانین گفتگو <b>مشاهده</b></div><div class="rowitem">اتاق عمومی <b>آماده ورود</b></div><button class="primary" onclick="toast('ارسال پیام پس از اتصال سرور فعال می‌شود')">ورود به اتاق عمومی</button></div></section>
+<section id="store" class="page"><div class="panel glass store-placeholder"><div style="font-size:42px;margin-bottom:12px">🛒</div><div class="eyebrow">FOOTBALLINO STORE</div><h2>فروشگاه فوتبالینو</h2><p class="muted">صفحه فروشگاه آماده است؛ طراحی و امکانات آن در مرحله بعدی اضافه می‌شود.</p></div></section>
+<section id="settings" class="page">
+  <div class="panel glass"><h2>⚙️ تنظیمات باشگاه</h2><p class="muted">مدیریت هویت و ظاهر باشگاه</p><div class="rowitem">ایمیل حساب <b id="settingsEmail">در حال دریافت...</b></div><div class="rowitem"><span>ایمیل غیرقابل‌تغییر</span><small class="muted">فقط جهت نمایش</small></div></div>
+   <div class="panel glass"><h3>🏷️ تغییر نام باشگاه</h3><p class="muted">هزینه تغییر نام: 💎 ۱۵ الماس</p><div class="field"><label for="settingsClubName">نام جدید باشگاه</label><input id="settingsClubName" maxlength="24" placeholder="نام جدید باشگاه"></div><button class="primary" type="button" onclick="saveClubName()">تغییر نام با ۱۵ الماس</button></div><div class="panel glass"><h3>🛡️ تغییر نشان باشگاه</h3><p class="muted">هزینه تغییر نشان: 💎 ۵ الماس</p><div class="badgepreview" id="settingsBadgePreview"></div><button class="primary" type="button" onclick="openSettingsBadgePicker()">انتخاب نشان جدید · ۵ الماس</button></div>
+  <div class="panel glass"><h3>🔔 اعلان و هشدار</h3><div class="rowitem"><span>اعلان ۱۵ دقیقه پیش از شروع مسابقه</span><label style="display:flex;align-items:center;gap:8px"><input id="matchNotifications" type="checkbox" onchange="saveMatchNotifications(this.checked)"> فعال</label></div><p class="muted">این انتخاب فعلاً روی همین دستگاه ذخیره می‌شود؛ ارسال اعلان واقعی به سرویس اعلان سرور نیاز دارد.</p></div>
+  <div class="panel glass"><h3>🔐 تغییر رمز عبور</h3><div class="field"><label for="settingsCurrentPassword">رمز عبور فعلی</label><input id="settingsCurrentPassword" type="password" autocomplete="current-password" placeholder="رمز فعلی" required></div><div class="field"><label for="settingsNewPassword">رمز عبور جدید</label><input id="settingsNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="حداقل ۸ نویسه"></div><div class="field"><label for="settingsRepeatPassword">تکرار رمز عبور جدید</label><input id="settingsRepeatPassword" type="password" minlength="8" autocomplete="new-password" placeholder="تکرار رمز جدید"></div><button class="primary" type="button" onclick="changeAccountPassword()">ثبت رمز جدید</button></div>
+  <div class="panel glass"><h3>🚪 نشست‌های فعال</h3><p class="muted">با این کار همه نشست‌های ورود، از جمله همین دستگاه، باطل می‌شوند و از حساب خارج خواهی شد.</p><button class="primary" type="button" style="background:linear-gradient(100deg,#ffb2a7,#e65c61);border-color:#ffb2a7;color:#351016" onclick="revokeAllSessions()">حذف همه نشست‌های فعال</button></div>
+  <div class="kit-lab kit-cinema">
+   <div class="kit-hero"><div class="kit-hero-copy"><div class="eyebrow">FOOTBALLINO / KIT ATELIER</div><h2>لباس رسمی باشگاه</h2><p>هویت باشگاهت را طراحی کن؛ از رنگ تا جزئیات پارچه.</p></div><div class="kit-hero-mark">✦</div></div>
+   <div class="kit-tabs"><button type="button" class="active" id="kitHomeTab" onclick="selectKit('home')"><span>01</span> لباس اول <small>میزبان</small></button><button type="button" id="kitAwayTab" onclick="selectKit('away')"><span>02</span> لباس دوم <small>میهمان</small></button></div>
+   <div class="kit-preview-head"><span>پیش‌نمایش سه‌بعدی</span><span class="kit-live-dot">LIVE DESIGN</span></div>
+   <div class="kit-stage kit-cinema-stage" id="kitStage"><div class="kit-stage-grid"></div><div class="kit-stage-glow"></div><div class="kit-stage-caption"><span>FOOTBALLINO</span><b id="kitStageLabel">HOME · 2026</b></div><svg id="kitSvg" viewBox="0 0 240 250" role="img" aria-label="پیش‌نمایش لباس فوتبال"></svg><div class="kit-stage-bottom"><span>OFFICIAL CLUB KIT</span><span>2026 / 27</span></div></div>
+   <div class="kit-view-tabs"><button type="button" class="active" id="kitFrontTab" onclick="setKitView('front')">◉ نمای جلو</button><button type="button" id="kitBackTab" onclick="setKitView('back')">نمای پشت ◉</button></div>
+   <div class="kit-section-head"><div><span class="eyebrow">CURATED COLLECTION</span><h3>طرح‌های پیشنهادی</h3></div><span class="kit-count">۰۶ طرح</span></div>
+   <div class="kit-presets" id="kitPresets"></div>
+   <details class="kit-customizer"><summary><span>✦ شخصی‌سازی حرفه‌ای</span><small>رنگ‌ها، الگو و جزئیات لباس</small></summary>
+    <div class="kit-options">
+     <div class="kit-field"><label for="kitPrimary">رنگ اصلی</label><input id="kitPrimary" type="color" value="#123b67" oninput="changeKitColor('primary',this.value)"></div>
+     <div class="kit-field"><label for="kitSecondary">رنگ دوم</label><input id="kitSecondary" type="color" value="#f0d17a" oninput="changeKitColor('secondary',this.value)"></div>
+     <div class="kit-field"><label for="kitAccent">رنگ جزئیات</label><input id="kitAccent" type="color" value="#ffffff" oninput="changeKitColor('accent',this.value)"></div>
+     <div class="kit-field"><label for="kitCollar">مدل یقه</label><select id="kitCollar" onchange="changeKitOption('collar',this.value)"><option value="round">گرد</option><option value="v">هفت</option><option value="classic">کلاسیک</option></select></div>
+     <div class="kit-field"><label for="kitSleeve">نوع آستین</label><select id="kitSleeve" onchange="changeKitOption('sleeve',this.value)"><option value="short">کوتاه</option><option value="long">بلند</option></select></div>
+    </div>
+    <div class="kit-field kit-pattern-field"><label>الگوی پارچه</label><div class="kit-patterns"><button type="button" class="kit-pattern active" data-pattern="solid" onclick="changeKitPattern('solid')">ساده</button><button type="button" class="kit-pattern" data-pattern="stripes" onclick="changeKitPattern('stripes')">راه‌راه</button><button type="button" class="kit-pattern" data-pattern="diagonal" onclick="changeKitPattern('diagonal')">مورب</button><button type="button" class="kit-pattern" data-pattern="geo" onclick="changeKitPattern('geo')">هندسی</button><button type="button" class="kit-pattern" data-pattern="hoop" onclick="changeKitPattern('hoop')">افقی</button><button type="button" class="kit-pattern" data-pattern="split" onclick="changeKitPattern('split')">دو تکه</button></div></div>
+   </details>
+   <div class="kit-save-row"><button type="button" class="kit-save" onclick="saveKitDesign()">✓ ذخیره لباس رسمی</button><button type="button" class="kit-reset" onclick="resetKitDesign()">بازگشت به ذخیره</button></div>
+   <p class="kit-note">تغییرات را زنده ببین و پس از رضایت ذخیره کن. ذخیره فعلی روی همین دستگاه انجام می‌شود.</p>
+  </div>
+  <div class="panel glass"><h3>🛡️ بیوگرافی باشگاه</h3><p class="muted">این متن در پروفایل باشگاه نمایش داده می‌شود و برای دیگر بازیکنان نیز قابل مشاهده خواهد بود.</p><textarea id="settingsClubAbout" class="settings-about" maxlength="300" placeholder="درباره باشگاهت بنویس..."></textarea><div class="rowitem"><small id="aboutCharCount">۰ از ۳۰۰ نویسه</small><b>حداکثر ۳۰۰ نویسه</b></div><button class="primary" id="saveClubAboutBtn" type="button" onclick="saveClubAbout()">ذخیره بیوگرافی</button></div>
+  <div class="panel glass"><button class="primary" onclick="logout()">خروج از حساب</button></div>
+ </section>
+<section id="competitions" class="page panel glass"><h2>مسابقات باشگاه</h2><p class="muted">برنامه مسابقات و نتایج در این بخش نمایش داده می‌شود.</p></section><section id="lineup" class="page panel glass"><h2>ترکیب تیم</h2><div class="herohead glass">⚽<p>زمین مسابقه · ۴-۳-۳</p>دروازه‌بان　 مدافعان　 هافبک‌ها　 مهاجمان</div></section><section id="training" class="page panel glass"><h2>تمرین تیم</h2><div class="tilegrid"><div class="tile">🏃<br>آمادگی جسمانی</div><div class="tile">⚽<br>مهارت فنی</div><div class="tile">🧠<br>تاکتیک</div><div class="tile">🛡️<br>دفاع</div></div></section><section id="transfers" class="page panel glass"><h2>نقل‌وانتقالات</h2><p class="muted">بازار بازیکنان و مدیریت قراردادها</p></section><section id="assets" class="page panel glass"><h2>تالار دارایی‌ها</h2><div class="tilegrid"><div class="tile">💰<br>دارایی مالی</div><div class="tile">🏟️<br>امکانات باشگاه</div><div class="tile">🏆<br>افتخارات</div><div class="tile">🎒<br>آیتم‌ها</div></div></section>
+<div class="follow-modal" id="settingsBadgeModal" onclick="if(event.target===this)closeSettingsBadgePicker()"><div class="follow-modal-card glass"><button class="modal-close" type="button" onclick="closeSettingsBadgePicker()">✕</button><h2>انتخاب نشان باشگاه</h2><div class="badge-tools"><input id="settingsBadgeSearch" placeholder="جست‌وجوی نشان..." oninput="filterSettingsBadges()"><select id="settingsBadgeCat" onchange="filterSettingsBadges()"><option value="all">همه دسته‌ها</option><option value="beast">جانوران افسانه‌ای</option><option value="football">فوتبالی</option><option value="royal">سلطنتی</option><option value="nature">طبیعت</option><option value="cosmic">کیهانی</option></select></div><div class="badgepreview" id="settingsBadgePickerPreview"></div><div class="badgegrid" id="settingsBadgeGrid"></div><button class="primary" type="button" onclick="saveClubBadge()">تأیید نشان · ۵ الماس</button></div></div><div class="follow-modal" id="clubFollowModal" onclick="if(event.target===this)closeClubFollowList()"><div class="follow-modal-card glass"><button class="modal-close" type="button" onclick="closeClubFollowList()">✕</button><div class="eyebrow">CLUB COMMUNITY</div><h2 id="clubFollowTitle">دنبال‌کنندگان</h2><div class="follow-list" id="clubFollowList"><div class="profile-empty">در حال دریافت فهرست...</div></div></div></div>
+ <div class="match-modal" id="matchDetails" onclick="if(event.target===this)closeGameDetails()"><div class="match-modal-card glass"><button class="modal-close" onclick="closeGameDetails()">✕</button><div class="eyebrow">MATCH REPORT</div><h2 id="matchDetailsTitle"></h2><p class="muted" id="matchDetailsMeta"></p><h3>گل‌زنان</h3><div id="matchScorers"></div><h3>پاس‌گل‌ها</h3><div id="matchAssists"></div><h3>جدول رویدادهای بازی</h3><div id="matchEvents"></div><button class="primary" onclick="toast('بازپخش کامل پس از اتصال موتور مسابقه فعال می‌شود')">▶ تماشای بازپخش</button></div></div></main><nav class="bottom" id="bottom"><button class="navitem active" onclick="nav(this,'club')"><span>♜</span>کلاب من</button><button class="navitem" onclick="nav(this,'league')"><span>◎</span>لیگ</button><button class="navitem" onclick="nav(this,'social')"><span>▤</span>اجتماعی</button><button class="navitem" onclick="nav(this,'cup')"><span>🏆</span>جام</button><button class="navitem" onclick="nav(this,'alliance')"><span>⬡</span>اتحاد</button></nav><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $=id=>document.getElementById(id);let selectedBadge=0,attempts=0;
+function toast(m){let t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
+function showGame(){ $('auth').style.display='none';$('game').style.display='block';$('bottom').style.display='grid';openPage('dashboard');loadSettingsAccountEmail();}
+function openPage(id){
+ if(id==='club') id='dashboard';
+ const target=$(id);
+ if(!target||!target.classList.contains('page')){console.warn('صفحه پیدا نشد:',id);toast('این بخش هنوز آماده نیست.');return}
+ document.querySelectorAll('#game>.page').forEach(p=>{
+  const active=p===target;
+  p.classList.toggle('active',active);
+  p.hidden=!active;
+  p.setAttribute('aria-hidden',active?'false':'true');
+ });
+ const clubPages=['dashboard','competitions','lineup','training','transfers','assets','profile','settings','stadium','coach','doctor','publicchat','support','history','store'];
+ const parent=clubPages.includes(id)?'club':id;
+ document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('active',n.getAttribute('onclick')?.includes("'"+parent+"'")));
+ document.querySelectorAll('#clubDashboardNav button').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick')?.includes("'"+id+"'")));
+ window.scrollTo({top:0,behavior:'smooth'});
+ $('bottom').style.display='grid';
+}
+function nav(el,id){openPage(id==='club'?'dashboard':id)}
+function subPage(btn,id){openPage(id)}
+function leagueTab(btn,id){btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');let c=$('leagueContent');let titles={table:'جدول لیگ',matches:'برنامه و نتایج بازی‌ها',scorers:'آقای گل',assists:'آقای پاس گل'};c.innerHTML='<h3>'+titles[id]+'</h3>'+emptyHTML('اطلاعات این بخش هنوز در سامانه مسابقات ثبت نشده است.')}
+function socialOpen(title,desc){$('socialInfo').innerHTML='<h3>'+title+'</h3><p class="muted">'+desc+'</p><p class="muted">این قسمت در نسخه آزمایشی به‌صورت نمایشی است.</p>'}
+
+let games=[],gameEventsById={},nextMatchAt=null,secs=0;
+const matchTypeFa={league:'لیگ',friendly:'دوستانه',cup:'حذفی'};
+function fitWalletNumbers(){for(const id of ['diamondBalance','coinBalance']){const el=$(id);if(!el)continue;const n=String(el.textContent||'').length;el.style.fontSize=Math.max(7,Math.min(12,12-(n>7?(n-7)*.65:0)))+'px'}}
+function fmtDateFa(v){if(!v)return 'تاریخ تعیین نشده';return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(v))}
+function fmtTimeFa(v){if(!v)return '';return new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit'}).format(new Date(v))}
+function emptyHTML(msg){return '<div class="panel glass" style="text-align:center;padding:18px;color:#a8cbd6">'+msg+'</div>'}
+function renderGames(){
+ const html=games.slice(0,3).map((g,i)=>gameHTML(g,i)).join('');
+ $('recent').innerHTML=html||emptyHTML('هنوز مسابقه‌ای ثبت نشده است.');
+ $('allgames').innerHTML=games.slice(0,20).map((g,i)=>gameHTML(g,i)).join('')||emptyHTML('هنوز مسابقه‌ای برای نمایش وجود ندارد.');
+}
+function gameHTML(g,i){const score=(g.home_score==null||g.away_score==null)?'—':String(g.home_score)+' - '+String(g.away_score);return '<button class="game game-button" type="button" onclick="showGameDetails('+i+')"><span class="club">'+escapeHTML(g.home_club)+'</span><span><span class="result">'+score+'</span><small>'+fmtDateFa(g.kickoff_at||g.completed_at)+' · '+(matchTypeFa[g.match_type]||'مسابقه')+'</small></span><span class="club">'+escapeHTML(g.away_club)+'<small>'+(g.status==='completed'?'پایان‌یافته':'')+'</small></span></button>'}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showGameDetails(i){const g=games[i];if(!g)return;const ev=gameEventsById[g.id]||[];$('matchDetailsTitle').textContent=g.home_club+' '+(g.home_score??'—')+' - '+(g.away_score??'—')+' '+g.away_club;$('matchDetailsMeta').textContent=fmtDateFa(g.kickoff_at||g.completed_at)+' · '+(matchTypeFa[g.match_type]||'مسابقه')+' · '+(g.status==='completed'?'پایان‌یافته':'');const scorers=ev.filter(x=>x.event_type==='goal'),assists=ev.filter(x=>x.event_type==='assist');$('matchScorers').innerHTML=scorers.map(x=>'<div class="rowitem">'+escapeHTML(x.player_name)+' · دقیقه '+(x.minute??'—')+'</div>').join('')||emptyHTML('گل‌زنی ثبت نشده است.');$('matchAssists').innerHTML=assists.map(x=>'<div class="rowitem">'+escapeHTML(x.player_name)+'</div>').join('')||emptyHTML('پاس‌گلی ثبت نشده است.');$('matchEvents').innerHTML=ev.map(x=>'<div class="rowitem">دقیقه '+(x.minute??'—')+' · '+escapeHTML(x.details||x.player_name)+'</div>').join('')||emptyHTML('رویدادی برای این مسابقه ثبت نشده است.');const replay=$('matchDetails').querySelector('.primary');replay.disabled=!g.replay_url;replay.textContent=g.replay_url?'▶ تماشای بازپخش':'بازپخشی ثبت نشده است';replay.onclick=()=>{if(g.replay_url)window.open(g.replay_url,'_blank','noopener')};$('matchDetails').classList.add('show')}
+function closeGameDetails(){$('matchDetails').classList.remove('show')}
+function renderNextMatch(g){
+ if(!g){$('nextMatchDate').textContent='تعیین نشده';$('nextMatchStatus').textContent='بدون برنامه';$('teamMatch').textContent=$('headerClub').textContent;$('nextOpponent').textContent='حریفی تعیین نشده';$('timer').textContent='—';$('nextMatchCountLabel').textContent='مسابقه بعدی ثبت نشده';nextMatchAt=null;return}
+ $('nextMatchDate').textContent=fmtDateFa(g.kickoff_at)+' · '+fmtTimeFa(g.kickoff_at);$('nextMatchStatus').textContent=g.status==='live'?'● زنده':'● برنامه‌ریزی‌شده';$('teamMatch').textContent=g.home_club;$('nextOpponent').textContent=g.away_club;nextMatchAt=g.kickoff_at?new Date(g.kickoff_at).getTime():null;updateCountdown()
+}
+function renderPreviousMatch(g){
+ if(!g){$('lastMatchMeta').textContent='بازی قبلی: هنوز مسابقه‌ای ثبت نشده';$('lastTeam').textContent=$('headerClub').textContent;$('lastMatchScore').textContent='—';$('lastOpponent').textContent='حریفی ثبت نشده';$('lastReplayBtn').disabled=true;$('lastReplayBtn').textContent='بازپخش موجود نیست';return}
+ $('lastMatchMeta').textContent='بازی قبلی · '+(matchTypeFa[g.match_type]||'مسابقه')+' · '+fmtDateFa(g.kickoff_at||g.completed_at);$('lastTeam').textContent=g.home_club;$('lastMatchScore').textContent=(g.home_score??'—')+' - '+(g.away_score??'—');$('lastOpponent').textContent=g.away_club;$('lastReplayBtn').disabled=!g.replay_url;$('lastReplayBtn').textContent=g.replay_url?'▶ تماشای بازپخش آخرین بازی':'بازپخش ثبت نشده';$('lastReplayBtn').onclick=()=>{if(g.replay_url)window.open(g.replay_url,'_blank','noopener');else toast('برای این مسابقه بازپخشی ثبت نشده است.')}
+}
+function updateCountdown(){if(!nextMatchAt){$('timer').textContent='—';return}const remain=Math.max(0,Math.floor((nextMatchAt-Date.now())/1000));const h=String(Math.floor(remain/3600)).padStart(2,'0'),m=String(Math.floor(remain%3600/60)).padStart(2,'0'),sec=String(remain%60).padStart(2,'0');$('timer').textContent=h+':'+m+':'+sec}
+
+let ownClubProfileUserId=null;
+function profileNum(v){return Number(v||0).toLocaleString('fa-IR')}
+function profileDate(v){return v?new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric'}).format(new Date(v)):'—'}
+function renderOwnProfileStats(matches,clubName){
+ const rows=(matches||[]).map(m=>{
+  const home=String(m.home_club||'').trim(),away=String(m.away_club||'').trim();
+  const isHome=home===clubName,isAway=away===clubName;
+  if(!isHome&&!isAway)return null;
+  if(m.home_score==null||m.away_score==null)return null;
+  const gf=Number(isHome?m.home_score:m.away_score),ga=Number(isHome?m.away_score:m.home_score);
+  return {gf,ga,date:new Date(m.completed_at||m.kickoff_at||m.created_at||0).getTime(),result:gf>ga?'W':gf<ga?'L':'D'};
+ }).filter(Boolean).sort((a,b)=>a.date-b.date);
+ let wins=0,draws=0,losses=0,gf=0,ga=0,bestWin=null,winRun=0,lossRun=0,maxWin=0,maxLoss=0;
+ for(const m of rows){
+  gf+=m.gf;ga+=m.ga;
+  if(m.result==='W'){wins++;winRun++;lossRun=0;maxWin=Math.max(maxWin,winRun);if(!bestWin||m.gf-m.ga>bestWin.gf-bestWin.ga)bestWin=m}
+  else if(m.result==='L'){losses++;lossRun++;winRun=0;maxLoss=Math.max(maxLoss,lossRun)}
+  else{draws++;winRun=0;lossRun=0}
+ }
+ const played=rows.length;
+ const vals={profilePlayed:played,profileWins:wins,profileDraws:draws,profileLosses:losses,profileWinRate:played?((wins/played)*100).toFixed(1).replace('.0','')+'٪':'۰٪',profileGoalsFor:gf,profileGoalsAgainst:ga,profileGoalDiff:(gf-ga)>0?'+'+(gf-ga):(gf-ga),profileWinStreak:maxWin,profileLossStreak:maxLoss,profileBestWin:bestWin?(bestWin.gf+' - '+bestWin.ga):'—'};
+ Object.entries(vals).forEach(([id,v])=>{if($(id))$(id).textContent=typeof v==='number'?profileNum(v):String(v)});
+}
+function renderOwnHonors(rows){
+ const box=$('ownHonorsHistory');if(!box)return;
+ if(!rows?.length){box.innerHTML='<div class="profile-empty">هنوز افتخاری در تاریخچه باشگاه ثبت نشده است.</div>';return}
+ box.innerHTML=rows.map(h=>'<div class="profile-history-row"><span class="trophy">'+escapeHTML(h.emblem||'🏆')+'</span><div><b>'+escapeHTML(h.title||'افتخار باشگاه')+'</b><small>'+escapeHTML(h.season||'فصل نامشخص')+' · '+(h.competition_type==='league'?'لیگ':'جام حذفی')+'</small></div><span>🏅</span></div>').join('');
+}
+function toggleOwnHonors(){
+ const box=$('ownHonorsHistory');if(!box)return;
+ box.classList.toggle('hidden');
+ if(!box.dataset.loaded&&ownClubProfileUserId){box.dataset.loaded='1';loadOwnHonors(ownClubProfileUserId).catch(e=>{box.dataset.loaded='';box.innerHTML='<div class="profile-empty">دریافت تاریخچه افتخارات ناموفق بود.</div>'})}
+}
+async function loadOwnHonors(userId){
+ const q=await sb.from('club_honors').select('season,competition_type,title,emblem,created_at').eq('user_id',userId).order('created_at',{ascending:false});
+ if(q.error)throw q.error;renderOwnHonors(q.data||[]);
+}
+async function loadOwnClubProfile(userId){
+ ownClubProfileUserId=userId;
+ const [clubQ,profileQ,followersQ,followingQ,matchesQ]=await Promise.all([
+  sb.from('clubs').select('id,name,emblem,created_at').eq('owner_id',userId).maybeSingle(),
+  sb.from('club_profiles').select('club_name,badge_id,about,league_titles,league_runner_ups,cup_titles,cup_runner_ups').eq('user_id',userId).maybeSingle(),
+  sb.from('club_follows').select('id',{count:'exact',head:true}).eq('followed_user_id',userId),
+  sb.from('club_follows').select('id',{count:'exact',head:true}).eq('follower_user_id',userId),
+  sb.from('club_matches').select('home_club,away_club,home_score,away_score,completed_at,kickoff_at,created_at').eq('owner_user_id',userId).eq('status','completed').order('completed_at',{ascending:true})
+ ]);
+ for(const q of [clubQ,profileQ,followersQ,followingQ,matchesQ])if(q.error)throw q.error;
+ const club=clubQ.data||{},p=profileQ.data||{};
+ const name=club.name||p.club_name||'باشگاه من';
+ $('profileClub').textContent=name;
+ $('ownProfileCrest').innerHTML=crestSVG(Number(p.badge_id??String(club.emblem||'').split('|').pop())||0);
+ $('profileFollowers').textContent=profileNum(followersQ.count||0);
+ $('profileFollowing').textContent=profileNum(followingQ.count||0);
+ $('profileJoined').textContent='عضویت: '+profileDate(club.created_at);
+ $('profileJoinedBottom').textContent=profileDate(club.created_at);
+ $('profileAbout').textContent=(p.about||'').trim()||'هنوز بیوگرافی برای باشگاه ثبت نشده است. از قسمت تنظیمات می‌توانی آن را اضافه کنی.';
+ $('profileAbout').classList.toggle('profile-about-empty',!String(p.about||'').trim());
+ $('settingsClubAbout').value=p.about||'';$('settingsClubName').value=name;$('settingsBadgeId').value=Number(p.badge_id??String(club.emblem||'').split('|').pop())||0;
+ updateAboutCounter();
+ $('profileLeagueTitles').textContent=profileNum(p.league_titles);
+ $('profileLeagueRunners').textContent=profileNum(p.league_runner_ups);
+ $('profileCupTitles').textContent=profileNum(p.cup_titles);
+ $('profileCupRunners').textContent=profileNum(p.cup_runner_ups);
+ $('profileUnion').textContent='اطلاعات اتحاد هنوز ثبت نشده';
+ $('profileScore').textContent='—';$('profileRank').textContent='—';
+ renderOwnProfileStats(matchesQ.data||[],name);
+}
+
+async function openClubFollowList(kind){
+ const modal=$('clubFollowModal'),list=$('clubFollowList'),title=$('clubFollowTitle');
+ if(!modal||!ownClubProfileUserId)return;
+ const followers=kind==='followers';
+ title.textContent=followers?'دنبال‌کنندگان باشگاه':'باشگاه‌هایی که دنبال می‌کنیم';
+ list.innerHTML='<div class="follow-empty">در حال دریافت اسامی...</div>';
+ modal.classList.add('show');
+ try{
+  const key=followers?'follower_user_id':'followed_user_id';
+  const q=await sb.from('club_follows').select(key).eq(followers?'followed_user_id':'follower_user_id',ownClubProfileUserId);
+  if(q.error)throw q.error;
+  const ids=[...new Set((q.data||[]).map(x=>x[key]).filter(Boolean))];
+  if(!ids.length){list.innerHTML='<div class="follow-empty">هنوز موردی در این فهرست ثبت نشده است.</div>';return}
+  const [profilesQ,clubsQ]=await Promise.all([
+   sb.from('club_profiles').select('user_id,club_name').in('user_id',ids),
+   sb.from('clubs').select('owner_id,name,emblem').in('owner_id',ids)
+  ]);
+  if(profilesQ.error)throw profilesQ.error;
+  if(clubsQ.error)throw clubsQ.error;
+  const profiles=new Map((profilesQ.data||[]).map(x=>[x.user_id,x]));
+  const clubs=new Map((clubsQ.data||[]).map(x=>[x.owner_id,x]));
+  list.innerHTML=ids.map(id=>{
+   const p=profiles.get(id)||{},club=clubs.get(id)||{};
+   const name=club.name||p.club_name||'باشگاه بدون نام';
+   const emblem=String(club.emblem||'').split('|')[0]||'🛡️';
+   return '<div class="follow-person"><div class="follow-avatar">'+escapeHTML(emblem.length<5?emblem:'🛡️')+'</div><div class="follow-person-info"><b>'+escapeHTML(name)+'</b><small>عضو فوتبالینو</small></div></div>';
+  }).join('');
+ }catch(err){
+  console.error('club follow list:',err);
+  list.innerHTML='<div class="follow-empty">دریافت فهرست اسامی با خطا روبه‌رو شد. دوباره تلاش کن.</div>';
+ }
+}
+function closeClubFollowList(){$('clubFollowModal')?.classList.remove('show')}
+
+
+const kitDefaults={home:{primary:'#123b67',secondary:'#f0d17a',accent:'#ffffff',pattern:'stripes',collar:'v',sleeve:'short'},away:{primary:'#f0eee6',secondary:'#a52c3b',accent:'#182b40',pattern:'diagonal',collar:'round',sleeve:'short'}};
+let kitDesigns=JSON.parse(localStorage.getItem('footballinoKitDesigns')||'null')||JSON.parse(JSON.stringify(kitDefaults));
+let activeKit='home',kitView='front',savedKitDesigns=JSON.parse(JSON.stringify(kitDesigns));
+const kitPresets=[{name:'سلطنتی',primary:'#123b67',secondary:'#f0d17a',accent:'#ffffff',pattern:'stripes',collar:'v'},{name:'آتشین',primary:'#8e1728',secondary:'#171b27',accent:'#f2c66d',pattern:'diagonal',collar:'round'},{name:'یخی',primary:'#dceff0',secondary:'#287c91',accent:'#102a40',pattern:'geo',collar:'classic'},{name:'شب الماسی',primary:'#171a2d',secondary:'#7255a6',accent:'#e9d6ff',pattern:'hoop',collar:'v'},{name:'زمردی',primary:'#12634d',secondary:'#d8bd69',accent:'#f4fff5',pattern:'split',collar:'classic'},{name:'گرافیتی',primary:'#292d35',secondary:'#e35d35',accent:'#f5e8d5',pattern:'geo',collar:'round'}];
+function kitCurrent(){return kitDesigns[activeKit]}
+function selectKit(which){activeKit=which;$('kitStageLabel').textContent=which==='home'?'HOME · 2026':'AWAY · 2026';$('kitHomeTab').classList.toggle('active',which==='home');$('kitAwayTab').classList.toggle('active',which==='away');renderKitControls()}
+function setKitView(which){kitView=which;$('kitFrontTab').classList.toggle('active',which==='front');$('kitBackTab').classList.toggle('active',which==='back');renderKit()}
+function changeKitColor(key,value){kitCurrent()[key]=value;renderKit()}
+function changeKitOption(key,value){kitCurrent()[key]=value;renderKit()}
+function changeKitPattern(value){kitCurrent().pattern=value;renderKitControls()}
+function applyKitPreset(i){const p=kitPresets[i];kitCurrent().primary=p.primary;kitCurrent().secondary=p.secondary;kitCurrent().accent=p.accent;kitCurrent().pattern=p.pattern;kitCurrent().collar=p.collar;renderKitControls()}
+function renderKitControls(){
+ const d=kitCurrent();$('kitPrimary').value=d.primary;$('kitSecondary').value=d.secondary;$('kitAccent').value=d.accent;$('kitCollar').value=d.collar;$('kitSleeve').value=d.sleeve;
+ document.querySelectorAll('.kit-pattern').forEach(b=>b.classList.toggle('active',b.dataset.pattern===d.pattern));
+ $('kitPresets').innerHTML=kitPresets.map((p,i)=>'<button type="button" class="kit-preset '+(d.primary===p.primary&&d.secondary===p.secondary&&d.pattern===p.pattern?'active':'')+'" onclick="applyKitPreset('+i+')"><span class="kit-swatch" style="background:linear-gradient(135deg,'+p.primary+' 50%,'+p.secondary+' 50%)"></span><b>'+p.name+'</b></button>').join('');
+ renderKit();
+}
+function renderKit(){
+ const d=kitCurrent(),p=d.primary,s=d.secondary,a=d.accent,back=kitView==='back';
+ const pattern=d.pattern==='stripes'?'<path d="M75 48 L91 48 120 190 104 190Z M111 48 L127 48 156 190 140 190Z" fill="'+s+'" opacity=".9"/>':d.pattern==='diagonal'?'<path d="M68 55 L87 55 130 190 111 190Z M104 50 L122 50 165 190 147 190Z" fill="'+s+'" opacity=".9"/>':d.pattern==='geo'?'<path d="M83 56 105 78 83 100 61 78Z M151 106 174 129 151 152 128 129Z M118 130 136 148 118 166 100 148Z" fill="'+s+'" opacity=".8"/>':d.pattern==='hoop'?'<path d="M64 93H176V112H64Z M70 145H170V164H70Z" fill="'+s+'" opacity=".9"/>':d.pattern==='split'?'<path d="M120 43H180L164 190H120Z" fill="'+s+'" opacity=".9"/>':'';
+ const collar=d.collar==='v'?'<path d="M98 42 120 65 142 42" fill="none" stroke="'+a+'" stroke-width="8" stroke-linejoin="round"/>':d.collar==='classic'?'<path d="M96 42Q120 70 144 42" fill="none" stroke="'+a+'" stroke-width="8"/><path d="M106 47 120 63 134 47" fill="none" stroke="'+s+'" stroke-width="3"/>':'<path d="M102 42Q120 62 138 42" fill="none" stroke="'+a+'" stroke-width="7"/>';
+ const sleeves=d.sleeve==='long'?'<path d="M72 48 39 62 22 150 47 157 76 89Z M168 48 201 62 218 150 193 157 164 89Z" fill="'+p+'" stroke="'+a+'" stroke-width="3"/>':'<path d="M75 48 39 62 25 112 52 123 82 82Z M165 48 201 62 215 112 188 123 158 82Z" fill="'+p+'" stroke="'+a+'" stroke-width="3"/>';
+ $('kitSvg').innerHTML='<defs><linearGradient id="kitShirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+a+'" stop-opacity=".18"/><stop offset=".35" stop-color="'+p+'"/><stop offset="1" stop-color="'+p+'"/></linearGradient><clipPath id="kitClip"><path d="M88 38Q120 65 152 38L178 53 166 195Q120 211 74 195L62 53Z"/></clipPath></defs>'+sleeves+'<path d="M88 38Q120 65 152 38L178 53 166 195Q120 211 74 195L62 53Z" fill="url(#kitShirt)" stroke="'+a+'" stroke-width="3"/><g clip-path="url(#kitClip)">'+pattern+'</g>'+collar+'<path d="M73 187Q120 199 167 187" fill="none" stroke="'+a+'" stroke-width="2" opacity=".8"/>'+(back?'<text class="kit-number" x="120" y="130" text-anchor="middle" font-size="51" font-weight="900" fill="'+a+'" stroke="'+p+'" stroke-width="2" paint-order="stroke">10</text><text x="120" y="91" text-anchor="middle" font-size="10" font-weight="900" fill="'+a+'">FOOTBALLINO</text>':'<path d="M137 79 150 84 147 101 134 96Z" fill="'+a+'" stroke="'+s+'" stroke-width="2"/><text x="120" y="137" text-anchor="middle" font-size="13" font-weight="900" fill="'+a+'">10</text><text x="120" y="159" text-anchor="middle" font-size="7" font-weight="800" fill="'+a+'">FOOTBALLINO</text>')+'<path d="M89 39 75 49M151 39 165 49" stroke="'+s+'" stroke-width="3"/>';
+}
+function saveKitDesign(){try{localStorage.setItem('footballinoKitDesigns',JSON.stringify(kitDesigns));savedKitDesigns=JSON.parse(JSON.stringify(kitDesigns));toast('طرح لباس‌ها روی این دستگاه ذخیره شد.')}catch(e){toast('ذخیره‌سازی در این دستگاه انجام نشد.')} }
+function resetKitDesign(){kitDesigns=JSON.parse(JSON.stringify(savedKitDesigns));renderKitControls();toast('به آخرین طرح ذخیره‌شده برگشتی.')}
+
+function saveMatchNotifications(enabled){try{localStorage.setItem('footballinoMatchNotifications',enabled?'1':'0');toast(enabled?'اعلان مسابقه فعال شد.':'اعلان مسابقه غیرفعال شد.')}catch(e){toast('ذخیره تنظیم اعلان انجام نشد.')}}
+async function spendDiamonds(userId,cost){const w=await sb.from('player_wallets').select('diamonds').eq('user_id',userId).maybeSingle();if(w.error)throw w.error;const balance=Number(w.data?.diamonds||0);if(balance<cost)throw new Error('الماس کافی نداری. موجودی لازم: '+cost+' الماس.');const d=await sb.from('player_wallets').update({diamonds:balance-cost}).eq('user_id',userId).eq('diamonds',balance).select('diamonds').maybeSingle();if(d.error)throw d.error;if(!d.data)throw new Error('موجودی الماس تغییر کرده؛ دوباره تلاش کن.')}
+async function saveClubName(){const name=$('settingsClubName').value.trim();if(!isValidClubName(name)){toast('نام باید با حرف شروع شود و حداقل ۲ نویسه داشته باشد.');return}const btn=$('settingsClubName').closest('.panel').querySelector('button');btn.disabled=true;try{const {data:{user},error}=await sb.auth.getUser();if(error)throw error;if(!user)throw new Error('ابتدا وارد حساب شو.');await spendDiamonds(user.id,15);const p=await sb.from('club_profiles').update({club_name:name,updated_at:new Date().toISOString()}).eq('user_id',user.id);if(p.error)throw p.error;const c=await sb.from('clubs').update({name}).eq('owner_id',user.id);if(c.error)throw c.error;setClub(name);toast('نام باشگاه با موفقیت تغییر کرد.')}catch(e){toast(authErrorFa(e))}finally{btn.disabled=false}}
+let settingsSelectedBadge=0;function openSettingsBadgePicker(){settingsSelectedBadge=Number(window.currentClubBadge||0);$('settingsBadgeGrid').innerHTML=Array.from({length:200},(_,i)=>'<button type="button" class="badgecard '+(i===settingsSelectedBadge?'selected':'')+'" data-i="'+i+'" data-cat="'+badgeCat(i)+'" onclick="chooseSettingsBadge('+i+')">'+crestSVG(i)+badgeName(i)+'</button>').join('');$('settingsBadgePickerPreview').innerHTML=crestSVG(settingsSelectedBadge)+'<b>'+badgeName(settingsSelectedBadge)+'</b>';$('settingsBadgeModal').classList.add('show')}
+function chooseSettingsBadge(i){settingsSelectedBadge=i;$('settingsBadgeGrid').querySelectorAll('.badgecard').forEach(b=>b.classList.toggle('selected',+b.dataset.i===i));$('settingsBadgePickerPreview').innerHTML=crestSVG(i)+'<b>'+badgeName(i)+'</b>'}function filterSettingsBadges(){const q=$('settingsBadgeSearch').value.toLowerCase(),cat=$('settingsBadgeCat').value;$('settingsBadgeGrid').querySelectorAll('.badgecard').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('hidden',!(badgeName(i).toLowerCase().includes(q)||String(i+1).includes(q))||(cat!=='all'&&badgeCat(i)!==cat))})}function closeSettingsBadgePicker(){$('settingsBadgeModal').classList.remove('show')}
+async function saveClubBadge(){try{const {data:{user},error}=await sb.auth.getUser();if(error)throw error;if(!user)throw new Error('ابتدا وارد حساب شو.');if(settingsSelectedBadge===Number(window.currentClubBadge||0)){toast('این نشان در حال حاضر نشان باشگاه است.');return}await spendDiamonds(user.id,5);const p=await sb.from('club_profiles').update({badge_id:settingsSelectedBadge,updated_at:new Date().toISOString()}).eq('user_id',user.id);if(p.error)throw p.error;window.currentClubBadge=settingsSelectedBadge;$('ownProfileCrest').innerHTML=crestSVG(settingsSelectedBadge);$('settingsBadgePreview').innerHTML=crestSVG(settingsSelectedBadge)+'<b>'+badgeName(settingsSelectedBadge)+'</b>';closeSettingsBadgePicker();toast('نشان باشگاه با موفقیت تغییر کرد.')}catch(e){toast(authErrorFa(e))}}
+async function changeAccountPassword(){const old=$('settingsCurrentPassword').value,a=$('settingsNewPassword').value,b=$('settingsRepeatPassword').value;if(!old){toast('ابتدا رمز عبور فعلی را وارد کن.');return}if(a.length<8){toast('رمز جدید باید حداقل ۸ نویسه باشد.');return}if(a!==b){toast('تکرار رمز عبور مطابقت ندارد.');return}try{const {data:{user},error:userError}=await sb.auth.getUser();if(userError)throw userError;if(!user?.email)throw new Error('اطلاعات حساب دریافت نشد.');const check=await sb.auth.signInWithPassword({email:user.email,password:old});if(check.error)throw new Error('رمز عبور فعلی اشتباه است.');const {error}=await sb.auth.updateUser({password:a});if(error)throw error;$('settingsCurrentPassword').value='';$('settingsNewPassword').value='';$('settingsRepeatPassword').value='';toast('رمز عبور با موفقیت تغییر کرد.')}catch(e){toast(authErrorFa(e))}}
+async function saveClubAbout(){
+ const btn=$('saveClubAboutBtn'),about=$('settingsClubAbout').value.trim();
+ if(about.length>300){toast('بیوگرافی حداکثر ۳۰۰ نویسه باشد.');return}
+ btn.disabled=true;btn.textContent='در حال ذخیره...';
+ try{
+  const {data:{user},error:userError}=await sb.auth.getUser();if(userError)throw userError;if(!user)throw new Error('نشست کاربری معتبر نیست.');
+  const {error}=await sb.from('club_profiles').update({about,updated_at:new Date().toISOString()}).eq('user_id',user.id);
+  if(error)throw error;
+  $('profileAbout').textContent=about||'هنوز بیوگرافی برای باشگاه ثبت نشده است. از قسمت تنظیمات می‌توانی آن را اضافه کنی.';
+  $('profileAbout').classList.toggle('profile-about-empty',!about);
+  toast('بیوگرافی باشگاه ذخیره شد.');
+ }catch(e){toast(authErrorFa(e))}
+ finally{btn.disabled=false;btn.textContent='ذخیره بیوگرافی'}
+}
+
+async function loadClubDashboard(userId){
+ const [wallet,state,scheduled,completed,history,facilities]=await Promise.all([
+  sb.from('player_wallets').select('diamonds,coins').eq('user_id',userId).maybeSingle(),
+  sb.from('club_game_state').select('team_energy,training_remaining').eq('user_id',userId).maybeSingle(),
+  sb.from('club_matches').select('*').eq('owner_user_id',userId).in('status',['scheduled','live']).order('kickoff_at',{ascending:true}).limit(1),
+  sb.from('club_matches').select('*').eq('owner_user_id',userId).eq('status','completed').order('completed_at',{ascending:false}).limit(1),
+  sb.from('club_matches').select('*').eq('owner_user_id',userId).eq('status','completed').order('completed_at',{ascending:false}).limit(20),
+  sb.from('club_facilities').select('facility_type,level').eq('owner_user_id',userId)
+ ]);
+ for(const q of [wallet,state,scheduled,completed,history,facilities])if(q.error)throw q.error;
+ $('diamondBalance').textContent=Number(wallet.data?.diamonds??0).toLocaleString('fa-IR');
+ $('coinBalance').textContent=Number(wallet.data?.coins??0).toLocaleString('fa-IR');
+ fitWalletNumbers();
+ $('teamEnergy').textContent=Number(state.data?.team_energy??0).toLocaleString('fa-IR')+'٪';
+ $('trainingLeft').textContent=Number(state.data?.training_remaining??0).toLocaleString('fa-IR');
+ const upcoming=scheduled.data?.[0]||null,previous=completed.data?.[0]||null;
+ renderNextMatch(upcoming);renderPreviousMatch(previous);
+ games=history.data||[];
+ const ids=games.map(g=>g.id);
+ gameEventsById={};
+ if(ids.length){const ev=await sb.from('club_match_events').select('*').eq('owner_user_id',userId).in('match_id',ids).order('minute',{ascending:true});if(ev.error)throw ev.error;for(const e of ev.data||[])(gameEventsById[e.match_id]??=[]).push(e)}
+ renderGames();
+ const f={};for(const x of facilities.data||[])f[x.facility_type]=x.level;
+ $('stadiumLevel').textContent=Number(f.stadium||0).toLocaleString('fa-IR');
+ $('stadiumCapacity').textContent='ثبت نشده';$('stadiumSeats').textContent='ثبت نشده';$('stadiumLights').textContent='ثبت نشده';$('stadiumPitch').textContent='ثبت نشده';
+ $('stadiumLevel').closest('.tile').querySelector('strong').textContent=Number(f.stadium||0).toLocaleString('fa-IR');
+ $('coach').querySelector('.rowitem b').textContent=Number(f.coach||0)>0?'سطح '+Number(f.coach):'استخدام نشده';
+ $('doctor').querySelector('.rowitem b').textContent=Number(f.doctor||0)>0?'سطح '+Number(f.doctor):'استخدام نشده';
+ await loadOwnClubProfile(userId);
+}
+function togglePass(id,b){let e=$(id);e.type=e.type==='password'?'text':'password';b.textContent=e.type==='password'?'نمایش':'مخفی'}
+function authMode(mode){$('loginForm').classList.toggle('hidden',mode!=='login');$('registerForm').classList.toggle('hidden',mode!=='register');$('loginTab').classList.toggle('active',mode==='login');$('registerTab').classList.toggle('active',mode==='register');$('authtitle').textContent=mode==='login'?'ورود به فوتبالینو':'ساخت باشگاه';$('authdesc').textContent=mode==='login'?'به مسیر مدیریت باشگاهت برگرد.':'نام و نشان اختصاصی باشگاهت را انتخاب کن.';$('loginMsg').textContent='';$('regMsg').textContent=''}
+function authErrorFa(err){let m=String(err&&err.message||err||'').toLowerCase();if(/could not find the table|schema cache|pgrst205|pgrst204/.test(m))return 'ارتباط با اطلاعات باشگاه برقرار نشد؛ چند لحظه بعد دوباره تلاش کن یا با پشتیبانی تماس بگیر.';if(/invalid login credentials|invalid password|wrong password|user not found/.test(m))return 'ایمیل یا رمز عبور درست نیست.';if(/email not confirmed/.test(m))return 'ابتدا ایمیلت را تأیید کن.';if(/already registered|user already exists/.test(m))return 'این ایمیل قبلاً ثبت شده؛ وارد حساب شو.';if(/too many requests|rate limit/.test(m))return 'تعداد تلاش‌ها زیاد است؛ کمی بعد دوباره امتحان کن.';if(/fetch|network|load failed|networkerror/.test(m))return 'ارتباط با سرور برقرار نشد؛ اینترنت را بررسی کن.';if(/duplicate key|unique constraint|23505/.test(m))return 'این نام یا اطلاعات قبلاً ثبت شده؛ مقدار دیگری انتخاب کن.';if(/row-level security|permission denied|unauthorized|forbidden|42501/.test(m))return 'اجازه انجام این عملیات وجود ندارد؛ دوباره وارد حساب شو.';if(/jwt expired|invalid jwt|session.*expired/.test(m))return 'نشست شما منقضی شده؛ دوباره وارد حساب شو.';if(/password.*(weak|short)|weak password/.test(m))return 'رمز عبور ضعیف است؛ رمز قوی‌تری انتخاب کن.';if(/invalid email/.test(m))return 'فرمت ایمیل معتبر نیست.';if(/[a-z]{3,}/i.test(m))return 'در انجام عملیات مشکلی پیش آمد؛ دوباره تلاش کن یا با پشتیبانی تماس بگیر.';return m||'عملیات انجام نشد؛ دوباره تلاش کن.'}
+function isValidClubName(name){const value=String(name||'').trim();return value.length>=2&&value.length<=24&&/^[\p{L}][\p{L}\p{N}\s\u200c]*$/u.test(value)}
+async function saveClubProfile(user,club,badge){let {error}=await sb.from('club_profiles').upsert({user_id:user.id,club_name:club,badge_id:Number(badge)||0,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;setClub(club);}
+async function doLogin(e){e.preventDefault();let em=$('loginEmail').value.trim(),p=$('loginPass').value,btn=$('loginForm').querySelector('button.primary');btn.disabled=true;btn.textContent='در حال ورود...';try{let {data,error}=await sb.auth.signInWithPassword({email:em,password:p});if(error)throw error;let q=await sb.from('club_profiles').select('club_name').eq('user_id',data.user.id).maybeSingle();if(q.error)throw q.error;if(q.data)setClub(q.data.club_name);else{let club=data.user.user_metadata.club_name||'باشگاه تازه‌وارد';await saveClubProfile(data.user,club,data.user.user_metadata.badge_id||0)}await loadClubDashboard(data.user.id);showGame()}catch(err){$('loginMsg').textContent=authErrorFa(err)}finally{btn.disabled=false;btn.textContent='ورود به بازی'}return false}
+async function doRegister(e){e.preventDefault();let p=$('regPass').value,club=$('clubInput').value.trim(),email=$('regEmail').value.trim(),btn=$('registerForm').querySelector('button.primary');if(p!==$('regPass2').value){$('regMsg').textContent='رمزها با هم مطابقت ندارند.';return false}if(p.length<8||!isValidClubName(club)){$('regMsg').textContent='نام باشگاه باید با حرف شروع شود و حداقل ۲ نویسه داشته باشد؛ فقط عدد یا شروع نام با عدد مجاز نیست.';return false}btn.disabled=true;btn.textContent='در حال ساخت حساب...';try{let {data,error}=await sb.auth.signUp({email,password:p,options:{emailRedirectTo:location.origin+location.pathname,data:{club_name:club,badge_id:selectedBadge}}});if(error)throw error;if(data.session&&data.user){await saveClubProfile(data.user,club,selectedBadge);await loadClubDashboard(data.user.id);showGame()}else{authMode('login');$('loginEmail').value=email;$('loginMsg').textContent='حساب ساخته شد؛ ایمیل تأیید را باز کن و سپس وارد شو.'}}catch(err){$('regMsg').textContent=authErrorFa(err)}finally{btn.disabled=false;btn.textContent='ساخت باشگاه'}return false}
+async function forgotPassword(){let email=$('loginEmail').value.trim();if(!email){$('loginMsg').textContent='ابتدا ایمیلت را وارد کن.';return}try{let {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;$('loginMsg').textContent='پیوند بازیابی رمز به ایمیلت ارسال شد.'}catch(err){$('loginMsg').textContent=authErrorFa(err)}}
+async function loadSettingsAccountEmail(){const el=$('settingsEmail');if(!el)return;el.textContent='در حال دریافت...';try{const {data:{user},error}=await sb.auth.getUser();if(error)throw error;el.textContent=user?.email||'ایمیل ثبت نشده';if(!user)return;const p=await sb.from('club_profiles').select('badge_id').eq('user_id',user.id).maybeSingle();window.currentClubBadge=Number(p.data?.badge_id??user.user_metadata?.badge_id??0);$('settingsBadgePreview').innerHTML=crestSVG(window.currentClubBadge)+'<b>'+badgeName(window.currentClubBadge)+'</b>'}catch(e){el.textContent='دریافت ایمیل ناموفق بود';console.error('settings email',e)}}
+function setClub(name){$('headerClub').textContent=name;$('teamMatch').textContent=name;$('lastTeam').textContent=name;$('profileClub').textContent=name}
+async function loadDiamondBalance(userId){await loadClubDashboard(userId)}
+
+async function logout(){await sb.auth.signOut();$('game').style.display='none';$('bottom').style.display='none';$('auth').style.display='block';authMode('login');toast('با موفقیت از حساب خارج شدی.')}
+function strengthCheck(){let p=$('regPass').value,s=0;if(p.length>=8)s++;if(/[A-Z]/.test(p)||/[آ-ی]/.test(p))s++;if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9آ-ی]/.test(p))s++;$('strengthBar').style.width=(s*25)+'%';$('strengthText').textContent=['بسیار ضعیف','ضعیف','متوسط','خوب','قوی'][s]}
+const categories=['beast','football','royal','nature','cosmic'],names=['اژدهای آذرخش','شاهین سپیده','گرگ سایه','شیر آتشین','ققنوس زرین','عقاب توفان','گوزن کهکشانی','نگهبان دروازه','توپ ستاره‌ای','تاج آهنین','نیزه آبی','پلنگ شب'];const colors=[['#d9b45c','#8a421e','#25130e'],['#7de4ee','#14516d','#071d31'],['#e8e2d0','#8d263e','#24101a'],['#86c89c','#16563f','#08271e'],['#bd9cff','#483078','#160e2b'],['#f28a58','#852b22','#250c14']];function crestSVG(i){let c=colors[i%colors.length],shape=i%5;let outer=shape===0?'M50 4 L88 17 L84 62 Q79 84 50 98 Q21 84 16 62 L12 17Z':shape===1?'M50 3 Q90 4 91 42 Q90 78 50 97 Q10 78 9 42 Q10 4 50 3Z':shape===2?'M50 4 L91 30 L78 83 L50 97 L22 83 L9 30Z':shape===3?'M50 4 L88 22 L78 70 L50 96 L22 70 L12 22Z':'M50 4 C90 5 95 25 85 61 L50 97 L15 61 C5 25 10 5 50 4Z';let sym=['♞','🦅','🐺','🦁','🔥','⚡','🦌','🛡️','⚽','♛','⚔','🐆'][i%12];return `<svg viewBox="0 0 100 105" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="a${i}" x2="1" y2="1"><stop stop-color="${c[0]}"/><stop offset=".48" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient><filter id="s${i}"><feGaussianBlur stdDeviation="2"/></filter></defs><path d="${outer}" fill="#000" opacity=".6" transform="translate(0 3)"/><path d="${outer}" fill="url(#a${i})" stroke="${c[0]}" stroke-width="4"/><path d="${outer}" fill="none" stroke="#fff9" stroke-width="1.5" transform="translate(0 0) scale(.86) translate(8 8)"/><path d="M50 14 L80 29 L74 62 L50 85 L26 62 L20 29Z" fill="${c[2]}" stroke="${c[0]}" stroke-width="1.5"/><text x="50" y="61" text-anchor="middle" font-size="${i%3===0?37:33}" fill="${c[0]}" stroke="#fff6" stroke-width=".7">${sym}</text><path d="M25 75 Q50 87 75 75" fill="none" stroke="${c[0]}" stroke-width="2"/><circle cx="50" cy="12" r="3" fill="#fff5"/></svg>`}
+function badgeName(i){return names[i%names.length]+' · '+String(i+1).padStart(3,'0')}function badgeCat(i){return categories[i%5]}function renderBadges(){let html='';for(let i=0;i<200;i++)html+=`<button type="button" class="badgecard ${i===selectedBadge?'selected':''}" data-i="${i}" data-cat="${badgeCat(i)}" onclick="selectBadge(${i})">${crestSVG(i)}${badgeName(i)}</button>`;$('badgeGrid').innerHTML=html;updatePreview()}
+function updatePreview(){$('badgePreview').innerHTML=crestSVG(selectedBadge)+'<div><b>'+badgeName(selectedBadge)+'</b><div class="muted">نشان اختصاصی انتخاب‌شده</div></div>'}
+function selectBadge(i){selectedBadge=i;document.querySelectorAll('.badgecard').forEach(b=>b.classList.toggle('selected',+b.dataset.i===i));updatePreview()}
+function filterBadges(){let q=$('badgeSearch').value.toLowerCase(),cat=$('badgeCat').value;document.querySelectorAll('.badgecard').forEach((b)=>{let i=+b.dataset.i;b.classList.toggle('hidden',!(badgeName(i).toLowerCase().includes(q)||String(i+1).includes(q))||(cat!=='all'&&badgeCat(i)!==cat))})}
+const SUPABASE_URL='https://mstifsraunfsnuxyhgpi.supabase.co';
+const SUPABASE_KEY='sb_publishable_W5ndTOeNJYI3PfSKk81Sgw_CVYuG3l4';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let loadBusy=false,loadingRun=0;
+function withTimeout(promise,ms,label){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label||'timeout')),ms)})]).finally(()=>clearTimeout(timer))}
+function setLoadProgress(value,label){$('loadfill').style.width=value+'%';$('loadpct').textContent=value.toLocaleString('fa-IR')+'٪';$('loadstage').textContent=label;$('loadtext').textContent=label}
+function loadingError(title,desc){$('loadtext').textContent=title;$('loadstage').textContent='بارگذاری متوقف شد';$('loadpct').textContent='نیاز به تلاش دوباره';$('loadfill').style.width='0%';let box=document.querySelector('.loadbox'),panel=$('loadError');if(!panel){panel=document.createElement('div');panel.id='loadError';panel.style.cssText='margin-top:16px;padding:13px;border:1px solid #f2c66d66;border-radius:15px;background:#061522e8;color:#e8fbff;font-size:12px;line-height:2';panel.innerHTML='<div id="loadErrorText"></div><button id="loadRetry" type="button" style="margin-top:10px;width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(100deg,#f2c66d,#ffe3a1);color:#102333;font:700 13px Vazirmatn,Tahoma">تلاش دوباره</button>';box.appendChild(panel);$('loadRetry').addEventListener('click',startLoading)}$('loadErrorText').textContent=desc}
+async function startLoading(){
+ if(loadBusy)return;loadBusy=true;const run=++loadingRun;
+ $('loadError')?.remove();$('loading').classList.remove('out');$('loading').style.display='grid';$('auth').style.display='none';$('game').style.display='none';$('bottom').style.display='none';
+ setLoadProgress(4,'در حال شروع فوتبالینو...');
+ try{
+  if(!navigator.onLine)throw new Error('offline');
+  const tasks=[
+   {url:SUPABASE_URL+'/auth/v1/health',opts:{headers:{apikey:SUPABASE_KEY},cache:'no-store'},label:'برقراری ارتباط با سرور'},
+   {url:'assets/tunnel.svg',opts:{cache:'no-store'},label:'دریافت تصویر فضای بازی'},
+   {url:'assets/stadium.svg',opts:{cache:'no-store'},label:'آماده‌سازی استادیوم'},
+   {url:'assets/game-art.svg',opts:{cache:'no-store'},label:'بارگذاری جلوه‌های بازی'}
+  ];
+  for(let i=0;i<tasks.length;i++){
+   if(run!==loadingRun)return;
+   setLoadProgress([8,28,47,66][i],tasks[i].label+'...');
+   const response=await withTimeout(fetch(tasks[i].url,tasks[i].opts),9000,'timeout');
+   if(!response.ok)throw new Error(i===0?'server':'asset');
+   if(i>0){const body=await withTimeout(response.text(),5000,'timeout');if(!body.trim())throw new Error('asset')}
+   setLoadProgress([22,42,61,78][i],tasks[i].label+' انجام شد');
+  }
+  setLoadProgress(84,'در حال بررسی حساب کاربری...');
+  const q=await withTimeout(sb.auth.getSession(),9000,'timeout');if(q.error)throw q.error;
+  const session=q.data.session;
+  if(session&&session.user){
+   setLoadProgress(90,'در حال دریافت اطلاعات باشگاه...');
+   const p=await withTimeout(sb.from('club_profiles').select('club_name,badge_id').eq('user_id',session.user.id).maybeSingle(),9000,'timeout');
+   if(p.error)throw p.error;
+   if(p.data){setClub(p.data.club_name);await loadClubDashboard(session.user.id);showGame()}
+   else{authMode('register');$('auth').style.display='block';$('regEmail').value=session.user.email||'';$('regMsg').textContent='حسابت تأیید شده؛ نام باشگاه و نشانت را تکمیل کن.'}
+  }else{$('auth').style.display='block';$('game').style.display='none';$('bottom').style.display='none';authMode('login')}
+  if(run!==loadingRun)return;
+  setLoadProgress(100,'همه‌چیز آماده است؛ خوش آمدی!');
+  await new Promise(resolve=>setTimeout(resolve,300));
+  if(run===loadingRun)$('loading').classList.add('out');
+ }catch(err){
+  if(run!==loadingRun)return;
+  const offline=!navigator.onLine||err.message==='offline';
+  const timed=err.message==='timeout';
+  loadingError(offline?'ارتباط اینترنت برقرار نیست':timed?'اتصال بیش از حد طول کشید':'آماده‌سازی بازی کامل نشد',offline?'اتصال اینترنت را بررسی کن و دوباره تلاش کن.':timed?'پاسخ سرور دیر رسید. دوباره تلاش کن؛ این بار بارگذاری پس از زمان مشخص متوقف نمی‌ماند.':'دریافت اطلاعات یا فایل‌های ضروری بازی با مشکل روبه‌رو شد. کمی بعد دوباره تلاش کن.');
+ }finally{if(run===loadingRun)loadBusy=false}
+}
+window.addEventListener('online',()=>{if($('loadError'))startLoading()});
+window.addEventListener('offline',()=>{if(!$('loading').classList.contains('out'))loadingError('ارتباط با دنیای فوتبال قطع شده!','اینترنتت را بررسی کن تا دوباره به فوتبالینو متصل شویم.')});
+sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){let np=prompt('رمز عبور جدید (حداقل ۸ نویسه):');if(np&&np.length>=8)sb.auth.updateUser({password:np}).then(({error})=>toast(error?authErrorFa(error):'رمز عبور با موفقیت تغییر کرد.'))}});
+$('settingsClubAbout')?.addEventListener('input',updateAboutCounter);
+renderBadges();renderKitControls();$('matchNotifications').checked=localStorage.getItem('footballinoMatchNotifications')==='1';startLoading();
+setInterval(updateCountdown,1000);
+</script></body></html>
