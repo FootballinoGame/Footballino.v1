@@ -1034,6 +1034,10 @@ window.addEventListener('online',()=>{if($('loadError'))startLoading()});
 window.addEventListener('offline',()=>{if(!$('loading').classList.contains('out'))loadingError('ارتباط با دنیای فوتبال قطع شده!','اینترنتت را بررسی کن تا دوباره به فوتبالینو متصل شویم.')});
 sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){let np=prompt('رمز عبور جدید (حداقل ۸ نویسه):');if(np&&np.length>=8)sb.auth.updateUser({password:np}).then(({error})=>toast(error?authErrorFa(error):'رمز عبور با موفقیت تغییر کرد.'))}});
 $('settingsClubAbout')?.addEventListener('input',updateAboutCounter);
-renderBadges();renderKitControls();$('matchNotifications').checked=localStorage.getItem('footballinoMatchNotifications')==='1';startLoading();
+startLoading();
+// UI extras must never block the startup loader.
+try{if($('badgeGrid'))renderBadges()}catch(e){console.error('badge UI init:',e)}
+try{if($('kitPrimary')&&$('kitSecondary')&&$('kitAccent')&&$('kitCollar')&&$('kitSleeve')&&$('kitPresets'))renderKitControls()}catch(e){console.error('kit UI init:',e)}
+try{if($('matchNotifications'))$('matchNotifications').checked=localStorage.getItem('footballinoMatchNotifications')==='1'}catch(e){console.error('notification init:',e)}
 setInterval(updateCountdown,1000);
 </script></body></html>
