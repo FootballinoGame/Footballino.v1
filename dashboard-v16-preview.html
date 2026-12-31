@@ -215,7 +215,7 @@
 .profile-name{font-size:clamp(18px,5vw,25px);font-weight:950;color:#f5ffff;line-height:1.5;overflow-wrap:anywhere}
 .profile-meta{font-size:10px;color:#a9c8d4;line-height:2}
 .profile-social{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
-.profile-social button{border:1px solid #8cecf044;border-radius:12px;background:#ffffff0b;padding:8px 5px;color:#eaffff;font-size:10px}
+.profile-social>div{border:1px solid #8cecf044;border-radius:12px;background:#ffffff0b;padding:8px 5px;color:#eaffff;font-size:10px;text-align:center}
 .profile-social b{display:block;color:#f5d58d;font-size:17px}
 .profile-side{display:grid;gap:8px;min-width:105px}
 .profile-score{padding:11px 9px;border:1px solid #f2c66d66;border-radius:15px;background:linear-gradient(145deg,#604b2366,#102b3b);text-align:center}
@@ -300,8 +300,8 @@
   <div>
    <div class="profile-identity"><div class="profile-crest" id="ownProfileCrest">🛡️</div><div><div class="profile-name" id="profileClub">—</div><div class="profile-meta">باشگاه فوتبالینو</div></div></div>
    <div class="profile-social">
-    <button type="button"><b id="profileFollowers">۰</b>دنبال‌کننده</button>
-    <button type="button"><b id="profileFollowing">۰</b>دنبال‌شونده</button>
+    <div><b id="profileFollowers">۰</b>دنبال‌کننده</div>
+    <div><b id="profileFollowing">۰</b>دنبال‌شونده</div>
    </div>
   </div>
   <div class="profile-side">
