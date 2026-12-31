@@ -888,7 +888,7 @@ async function messengerSearchClubs(){
 }
 async function messengerStartDirect(peerId){
  if(!messengerUserId||peerId===messengerUserId)return;
- const a=messengerUserId<b?messengerUserId:peerId,b=messengerUserId<b?peerId:messengerUserId;
+ const a=messengerUserId<peerId?messengerUserId:peerId,b=messengerUserId<peerId?peerId:messengerUserId;
  const existing=await sb.from('messenger_conversations').select('id').eq('kind','direct').eq('participant_a',a).eq('participant_b',b).maybeSingle();
  if(existing.error){toast('ایجاد گفتگو ناموفق بود.');return}
  let id=existing.data?.id;
