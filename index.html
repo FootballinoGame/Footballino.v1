@@ -186,6 +186,36 @@ button,.btn{ -webkit-tap-highlight-color:transparent}
 .field input:focus{background:linear-gradient(145deg,rgba(189,235,244,.15),rgba(3,19,29,.7));border-color:#91f2f4;box-shadow:inset 0 1px 8px #0003,0 0 0 4px #72e8ef19,0 0 26px #39cbd51c}
 .support-link{display:inline-block;text-decoration:none;padding:1px 4px;border-bottom:1px solid #9af4f0aa}
 @media(prefers-reduced-motion:reduce){.tab,.submit,.retry-btn,#emblemGrid button{transition:none}}
+
+/* FINAL CINEMATIC GLASS PASS — auth and loading */
+#loading .loadbox{width:min(92vw,510px);min-height:350px;padding:42px 30px 32px;border-radius:32px;border:1px solid rgba(183,246,255,.42);background:linear-gradient(145deg,rgba(15,54,69,.76),rgba(3,17,29,.82));box-shadow:0 35px 110px #000c,0 0 90px #39d5e633,inset 0 1px 0 #fff5;backdrop-filter:blur(26px) saturate(145%);-webkit-backdrop-filter:blur(26px) saturate(145%)}
+#loading .loadline{height:13px;margin-top:27px;border:1px solid #a9f7f355;background:rgba(3,17,28,.72);box-shadow:inset 0 3px 9px #0009,0 0 20px #2ed2df18}
+#loading .loadfill{right:0;left:auto;width:0;transition:width .13s linear;background:linear-gradient(90deg,#29b9cc 0%,#70e9ec 48%,#ffe5a0 100%);box-shadow:0 0 18px #75f4f2,0 0 34px #36cddb88}
+#loading .loadbox:after{height:2px;box-shadow:0 0 22px #4de8f0}
+#loading .brand{letter-spacing:6px;font-size:clamp(29px,8vw,45px)}
+#loading .ball{filter:drop-shadow(0 0 18px #7beef0aa)}
+#loading .loadsteps{color:#b4d7df;letter-spacing:.2px}
+#auth .tab,#auth .submit,#auth .retry-btn,#auth .toggle-pass,#auth .text-btn,#auth #openEmblems{
+ position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(207,249,255,.38)!important;
+ background:linear-gradient(145deg,rgba(221,250,255,.23),rgba(83,170,188,.11) 46%,rgba(5,24,37,.62))!important;
+ color:#eaffff!important;border-radius:15px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.28),0 0 25px rgba(67,215,229,.12)!important;
+ backdrop-filter:blur(20px) saturate(165%);-webkit-backdrop-filter:blur(20px) saturate(165%);
+ transition:transform .22s ease,filter .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+#auth .tab:after,#auth .submit:after,#auth .retry-btn:after,#auth #openEmblems:after{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 38%,transparent 68%,rgba(122,239,247,.11))
+}
+#auth .tab.active,#auth .submit{
+ color:#05202a!important;border-color:rgba(220,255,255,.86)!important;
+ background:linear-gradient(120deg,rgba(220,255,255,.94),rgba(103,229,236,.84) 56%,rgba(40,176,196,.78))!important;
+ box-shadow:inset 0 1px 0 #fff,0 13px 35px #32cbd64a,0 0 34px #4ce4ed2e!important;
+}
+#auth .tab:hover,#auth .submit:hover,#auth .retry-btn:hover,#auth #openEmblems:hover{transform:translateY(-2px);filter:brightness(1.08);border-color:#d8ffff!important}
+#auth .tab:active,#auth .submit:active{transform:scale(.985)}
+#auth .field input{background:linear-gradient(145deg,rgba(189,235,244,.13),rgba(3,19,29,.58));border:1px solid rgba(174,234,242,.28);box-shadow:inset 0 2px 12px #0004,0 1px #fff1}
+#auth .auth-support-note{padding:12px 15px;margin-top:17px;border:1px solid rgba(172,236,242,.17);border-radius:14px;background:linear-gradient(145deg,rgba(205,250,255,.08),rgba(4,20,32,.36));backdrop-filter:blur(14px)}
+@media(max-width:760px){#loading .loadbox{width:min(91vw,440px);min-height:330px;padding:35px 22px 27px;border-radius:27px}}
 </style>
 </head>
 <body>
@@ -246,7 +276,7 @@ async function animateProgress(target,label,run){
   if(run!==bootRun)return;
   shownProgress=Math.min(target,shownProgress+1);
   fill.style.width=shownProgress+'%';percent.textContent=faNumber(shownProgress)+'٪';
-  await pause(48);
+  await pause(110);
  }
 }
 function showAuth(){loading.classList.add('out');setTimeout(()=>{loading.style.display='none';auth.style.display='grid'},820)}
