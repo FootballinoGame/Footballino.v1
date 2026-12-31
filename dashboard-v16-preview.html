@@ -205,6 +205,60 @@
  .top-tools>.iconbtn{width:33px;height:35px}
 }
 
+
+/* OWN CLUB PROFILE */
+.profile-wrap{display:grid;gap:12px}
+.profile-top{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px;align-items:center}
+.profile-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.profile-crest{width:88px;height:96px;display:grid;place-items:center;flex:none;filter:drop-shadow(0 8px 14px #0008)}
+.profile-crest svg{width:100%;height:100%}
+.profile-name{font-size:clamp(18px,5vw,25px);font-weight:950;color:#f5ffff;line-height:1.5;overflow-wrap:anywhere}
+.profile-meta{font-size:10px;color:#a9c8d4;line-height:2}
+.profile-social{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.profile-social>div{border:1px solid #8cecf044;border-radius:12px;background:#ffffff0b;padding:8px 5px;color:#eaffff;font-size:10px;text-align:center}
+.profile-social b{display:block;color:#f5d58d;font-size:17px}
+.profile-side{display:grid;gap:8px;min-width:105px}
+.profile-score{padding:11px 9px;border:1px solid #f2c66d66;border-radius:15px;background:linear-gradient(145deg,#604b2366,#102b3b);text-align:center}
+.profile-score b{display:block;color:#f5d58d;font-size:21px}
+.profile-score small{font-size:9px;color:#c6dce2}
+.profile-union{display:flex;align-items:center;gap:12px;padding:12px 15px}
+.profile-union-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:14px;background:#1c5264;border:1px solid #8cecf055;font-size:25px}
+.profile-union b{display:block;font-size:12px}
+.profile-union small{color:#a9c8d4;font-size:9px}
+.profile-section{padding:14px}
+.profile-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;font-weight:900;font-size:13px}
+.profile-section-title span{color:#f2d184}
+.profile-honors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.profile-honor{padding:10px 4px;text-align:center;border:1px solid #d8bb7540;border-radius:13px;background:linear-gradient(145deg,#ffffff12,#091e2d)}
+.profile-honor i{font-style:normal;font-size:22px;display:block}
+.profile-honor b{display:block;font-size:17px;color:#f6d58b;margin:3px 0}
+.profile-honor small{display:block;font-size:8px;color:#b8d0d9;line-height:1.7}
+.profile-link{border:1px solid #e7c87888;background:linear-gradient(110deg,#f6df9e,#dcae50);color:#1b2931;border-radius:11px;padding:9px 12px;font-size:10px;font-weight:900}
+.profile-history{margin-top:10px;display:grid;gap:7px}
+.profile-history-row{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:8px;padding:10px;border:1px solid #9cecf02b;border-radius:12px;background:#ffffff09}
+.profile-history-row .trophy{font-size:22px}
+.profile-history-row b{font-size:10px}
+.profile-history-row small{display:block;color:#a9c8d4;font-size:9px;margin-top:3px}
+.profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.profile-stat{padding:11px 5px;text-align:center;border:1px solid #8cecf033;border-radius:13px;background:linear-gradient(145deg,#ffffff12,#082033)}
+.profile-stat b{display:block;font-size:19px;color:#f5fbff}
+.profile-stat small{font-size:9px;color:#a9c8d4}
+.profile-records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.profile-record{padding:12px 7px;text-align:center;border:1px solid #8cecf033;border-radius:13px;background:#ffffff09}
+.profile-record i{display:block;font-style:normal;font-size:21px}
+.profile-record b{display:block;font-size:15px;color:#f3d28a;margin:4px 0}
+.profile-record small{font-size:8px;color:#b2cbd5;line-height:1.6}
+.profile-kits{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.profile-kit{padding:12px 8px;text-align:center;border:1px solid #8cecf044;border-radius:16px;background:linear-gradient(145deg,#ffffff12,#082033)}
+.profile-kit svg{width:min(100%,115px);height:116px;display:block;margin:auto}
+.profile-kit b{display:block;font-size:11px;margin-top:5px}
+.profile-empty{padding:13px;text-align:center;color:#a9c8d4;font-size:10px;border:1px dashed #8cecf044;border-radius:12px}
+.profile-about{font-size:11px;line-height:2.1;color:#d7e8ed;white-space:pre-wrap;overflow-wrap:anywhere}
+.profile-about-empty{color:#8faebc}
+.settings-about{width:100%;min-height:105px;resize:vertical;border:1px solid #8cecf044;border-radius:13px;background:#031522;color:#efffff;padding:12px;font:inherit;font-size:11px;line-height:2;outline:none}
+.settings-about:focus{border-color:#68e5ed;box-shadow:0 0 0 3px #54dce51c}
+@media(max-width:430px){.profile-top{grid-template-columns:1fr}.profile-side{grid-template-columns:1fr 1fr}.profile-crest{width:74px;height:82px}.profile-honors{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-records{grid-template-columns:1fr 1fr 1fr}}
+
 </style></head><body>
 <div id="loading"><div class="loadbg"></div><div class="beams"></div><div class="loadbox"><div class="ball">⚽</div><div class="brand">FOOTBALLINO</div><div class="brandtag">FOOTBALL MANAGEMENT</div><p id="loadtext" style="font-size:12px;color:#d9edf0;margin:20px 0 0">ورود به دنیای فوتبالینو...</p><div class="loadline"><div class="loadfill" id="loadfill"></div></div><div class="loadmeta"><span id="loadstage">آماده‌سازی استادیوم</span><b id="loadpct">۰٪</b></div><div class="loadsteps"><span>استادیوم</span><span>مدیریت باشگاه</span><span>شروع رقابت</span></div></div></div>
 <div id="auth"><div class="authcard"><div class="authbrand">FOOTBALLINO</div><div class="authsub">BUILD YOUR LEGACY</div><h2 id="authtitle" style="font-size:19px;margin:0">به فوتبالینو خوش آمدی</h2><p class="muted" id="authdesc">وارد حساب خودت شو یا باشگاهت را بساز.</p><div class="tabs"><button class="active" id="loginTab" onclick="authMode('login')">ورود</button><button id="registerTab" onclick="authMode('register')">ساخت باشگاه</button></div>
@@ -241,7 +295,65 @@
 <section id="alliance" class="page"><div class="herohead glass"><div class="big">🛡️</div><h2>اتحادها</h2><p class="muted">قدرت باشگاه‌ها در کنار یکدیگر</p></div><div class="tilegrid"><div class="tile"><b>🤝</b>اتحادهای من</div><div class="tile"><b>⚔️</b>جنگ اتحادها</div><div class="tile"><b>🔎</b>جست‌وجوی اتحاد</div><div class="tile"><b>💬</b>گفت‌وگوی اتحاد</div></div></section>
 <section id="festival" class="page panel glass" style="text-align:center"><div class="big" style="font-size:52px">🏆</div><h2>جشنواره و جوایز فوتبالینو</h2><p class="muted">در رویدادهای ویژه شرکت کن و شانس‌های خود را افزایش بده.</p><div class="tile"><b id="festivalChances">۰ شانس</b>شانس‌های باقی‌مانده</div></section>
 <section id="history" class="page"><div class="section-title"><h2>۲۰ مسابقه اخیر</h2></div><div class="history" id="allgames"></div></section>
-<section id="profile" class="page"><div class="herohead glass"><div style="font-size:60px">🛡️</div><h2 id="profileClub">—</h2><p class="muted">پروفایل باشگاه · نمای عمومی</p></div><div class="tilegrid"><div class="tile"><b>🏆</b>افتخارات</div><div class="tile"><b>📊</b>آمار باشگاه</div><div class="tile"><b>👥</b>اعضای باشگاه</div><div class="tile"><b>📜</b>تاریخچه</div></div></section>
+<section id="profile" class="page profile-wrap">
+ <div class="profile-top glass">
+  <div>
+   <div class="profile-identity"><div class="profile-crest" id="ownProfileCrest">🛡️</div><div><div class="profile-name" id="profileClub">—</div><div class="profile-meta">باشگاه فوتبالینو</div></div></div>
+   <div class="profile-social">
+    <div><b id="profileFollowers">۰</b>دنبال‌کننده</div>
+    <div><b id="profileFollowing">۰</b>دنبال‌شونده</div>
+   </div>
+  </div>
+  <div class="profile-side">
+   <div class="profile-score"><small>امتیاز باشگاه</small><b id="profileScore">—</b><small>جزئیات در بخش برترین‌ها</small></div>
+   <div class="profile-score"><small>رتبه بهترین‌ها</small><b id="profileRank">—</b><small>رده‌بندی امتیاز</small></div>
+  </div>
+ </div>
+ <div class="profile-union glass"><div class="profile-union-icon">🤝</div><div><b id="profileUnion">بدون اتحاد</b><small>اتحاد باشگاه</small></div></div>
+ <div class="profile-section glass">
+  <div class="profile-section-title"><span>🏆 افتخارات باشگاه</span><button class="profile-link" type="button" onclick="toggleOwnHonors()">مشاهده تاریخچه افتخارات</button></div>
+  <div class="profile-honors">
+   <div class="profile-honor"><i>🏆</i><b id="profileLeagueTitles">۰</b><small>قهرمانی لیگ</small></div>
+   <div class="profile-honor"><i>🥈</i><b id="profileLeagueRunners">۰</b><small>نایب‌قهرمانی لیگ</small></div>
+   <div class="profile-honor"><i>🏆</i><b id="profileCupTitles">۰</b><small>قهرمانی جام حذفی</small></div>
+   <div class="profile-honor"><i>🥈</i><b id="profileCupRunners">۰</b><small>نایب‌قهرمانی جام حذفی</small></div>
+  </div>
+  <div id="ownHonorsHistory" class="profile-history hidden"></div>
+ </div>
+ <div class="profile-section glass">
+  <div class="profile-section-title"><span>📊 آمار کلی باشگاه</span><small class="muted" id="profileJoined">تاریخ عضویت: —</small></div>
+  <div class="profile-stats">
+   <div class="profile-stat"><b id="profilePlayed">۰</b><small>کل بازی‌ها</small></div>
+   <div class="profile-stat"><b id="profileWins">۰</b><small>برد</small></div>
+   <div class="profile-stat"><b id="profileDraws">۰</b><small>مساوی</small></div>
+   <div class="profile-stat"><b id="profileLosses">۰</b><small>باخت</small></div>
+   <div class="profile-stat"><b id="profileWinRate">۰٪</b><small>درصد برد</small></div>
+   <div class="profile-stat"><b id="profileGoalsFor">۰</b><small>گل زده</small></div>
+   <div class="profile-stat"><b id="profileGoalsAgainst">۰</b><small>گل خورده</small></div>
+   <div class="profile-stat"><b id="profileGoalDiff">۰</b><small>تفاضل گل</small></div>
+  </div>
+ </div>
+ <div class="profile-section glass">
+  <div class="profile-section-title"><span>⭐ رکوردهای باشگاه</span></div>
+  <div class="profile-records">
+   <div class="profile-record"><i>🔥</i><b id="profileWinStreak">۰</b><small>بیشترین برد متوالی</small></div>
+   <div class="profile-record"><i>⚽</i><b id="profileBestWin">—</b><small>بهترین نتیجه پیروزی</small></div>
+   <div class="profile-record"><i>⛔</i><b id="profileLossStreak">۰</b><small>بیشترین باخت متوالی</small></div>
+  </div>
+ </div>
+ <div class="profile-section glass">
+  <div class="profile-section-title"><span>🎽 لباس‌های رسمی باشگاه</span></div>
+  <div class="profile-kits">
+   <div class="profile-kit"><svg viewBox="0 0 120 120" role="img" aria-label="لباس اول"><path d="M37 15 17 26 5 48 22 59 31 45 31 108 89 108 89 45 98 59 115 48 103 26 83 15Q60 28 37 15Z" fill="#b51e2b" stroke="#f2d18a" stroke-width="2"/><path d="M45 18Q60 31 75 18L75 108H45Z" fill="#071a2b"/><path d="M31 45V108M89 45V108" stroke="#f7e5b5" stroke-width="3"/><path d="M45 20Q60 34 75 20" fill="none" stroke="#f7e5b5" stroke-width="3"/></svg><b>لباس اول</b></div>
+   <div class="profile-kit"><svg viewBox="0 0 120 120" role="img" aria-label="لباس دوم"><path d="M37 15 17 26 5 48 22 59 31 45 31 108 89 108 89 45 98 59 115 48 103 26 83 15Q60 28 37 15Z" fill="#e9eef0" stroke="#72dce5" stroke-width="2"/><path d="M45 18Q60 31 75 18L75 108H45Z" fill="#b9c8d1"/><path d="M31 45V108M89 45V108" stroke="#1c4659" stroke-width="3"/><path d="M45 20Q60 34 75 20" fill="none" stroke="#1c4659" stroke-width="3"/></svg><b>لباس دوم</b></div>
+  </div>
+ </div>
+ <div class="profile-section glass">
+  <div class="profile-section-title"><span>🏟️ درباره باشگاه</span></div>
+  <div class="profile-about profile-about-empty" id="profileAbout">هنوز بیوگرافی برای باشگاه ثبت نشده است. از قسمت تنظیمات می‌توانی آن را اضافه کنی.</div>
+ </div>
+ <div class="profile-meta" style="text-align:center;padding:4px 0 8px">تاریخ عضویت: <b id="profileJoinedBottom">—</b></div>
+</section>
 <section id="missions" class="page panel glass"><h2>📋 مأموریت‌ها و چالش‌ها</h2><p class="muted">هنوز مأموریتی برای این باشگاه ثبت نشده است.</p></section>
 <section id="messages" class="page panel glass"><h2>💬 پیام‌رسان فوتبالینو</h2><p class="muted">گفت‌وگوهای باشگاه و پیام‌های دریافتی</p><div class="rowitem">پیام‌های سیستم <b>۰ پیام خوانده‌نشده</b></div><div class="rowitem">گفت‌وگوها <b>هنوز گفت‌وگویی ندارید</b></div></section>
 <section id="stadium" class="page"><div class="facility-hero stadium-hero"><div class="eyebrow">HOME OF YOUR CLUB</div><div class="facility-hero-icon">🏟️</div><h2>ورزشگاه باشگاه</h2><p>خانه هواداران و میدان افتخار باشگاهت</p></div><div class="tilegrid"><div class="tile"><b>🏟️</b>ظرفیت فعلی<strong id="stadiumCapacity">ثبت نشده</strong></div><div class="tile"><b>⭐</b>سطح ورزشگاه<strong id="stadiumLevel">۰</strong></div></div><div class="panel glass"><h3>مدیریت ورزشگاه</h3><div class="rowitem">جایگاه تماشاگران <b id="stadiumSeats">ثبت نشده</b></div><div class="rowitem">نورپردازی <b id="stadiumLights">ثبت نشده</b></div><div class="rowitem">چمن مسابقه <b id="stadiumPitch">ثبت نشده</b></div><button class="primary" onclick="toast('ارتقای ورزشگاه در نسخه متصل فعال می‌شود')">ارتقای ورزشگاه</button></div></section>
@@ -250,7 +362,11 @@
 <section id="support" class="page"><div class="facility-hero chat-hero"><div class="eyebrow">FOOTBALLINO SUPPORT</div><div class="facility-hero-icon">🎧</div><h2>پشتیبانی فوتبالینو</h2><p>برای راهنمایی و پیگیری مشکلات در کنار شما هستیم</p></div><div class="panel glass"><h3>مرکز پشتیبانی</h3><p class="muted">برای دریافت راهنمایی درباره حساب کاربری یا مشکلات بازی با پشتیبانی فوتبالینو در ارتباط باشید.</p><div class="rowitem">ایمیل پشتیبانی <b>Footballino.Support@gmail.com</b></div><a class="primary" style="display:block;text-align:center;text-decoration:none" href="mailto:Footballino.Support@gmail.com?subject=Footballino%20Support">ارسال ایمیل به پشتیبانی</a></div></section>
 <section id="publicchat" class="page"><div class="facility-hero chat-hero"><div class="eyebrow">FOOTBALLINO COMMUNITY</div><div class="facility-hero-icon">🗨️</div><h2>گپ عمومی فوتبالینو</h2><p>گفت‌وگو با مدیران و جامعه فوتبالینو</p></div><div class="panel glass"><h3>تالار گفت‌وگوی عمومی</h3><p class="muted">این بخش در نسخه مستقل، پیش‌نمایش رابط کاربری است و برای ارسال پیام واقعی به سرور متصل نیست.</p><div class="rowitem">قوانین گفتگو <b>مشاهده</b></div><div class="rowitem">اتاق عمومی <b>آماده ورود</b></div><button class="primary" onclick="toast('ارسال پیام پس از اتصال سرور فعال می‌شود')">ورود به اتاق عمومی</button></div></section>
 <section id="store" class="page"><div class="facility-hero store-hero"><div class="eyebrow">FOOTBALLINO STORE</div><div class="facility-hero-icon">🛍️</div><h2>فروشگاه فوتبالینو</h2><p>تجهیزات و آیتم‌های توسعه باشگاه</p></div><div class="tilegrid"><div class="tile"><b>🏟️</b>امکانات ورزشگاه</div><div class="tile"><b>⚽</b>تجهیزات تمرین</div><div class="tile"><b>🎨</b>شخصی‌سازی باشگاه</div><div class="tile"><b>💎</b>آیتم‌های ویژه</div></div><div class="panel glass"><p class="muted">فروشگاه در این نسخه فقط نمایشی است؛ هیچ خرید یا پرداختی انجام نمی‌شود.</p></div></section>
-<section id="settings" class="page panel glass"><h2>⚙️ تنظیمات</h2><div class="rowitem">حساب کاربری <b>مدیریت</b></div><div class="rowitem">اعلان‌ها <b>روشن</b></div><div class="rowitem">صدا و جلوه‌ها <b>روشن</b></div><button class="primary" onclick="logout()">خروج از حساب آزمایشی</button></section>
+<section id="settings" class="page">
+ <div class="panel glass"><h2>⚙️ تنظیمات</h2><div class="rowitem">حساب کاربری <b>مدیریت</b></div><div class="rowitem">اعلان‌ها <b>روشن</b></div><div class="rowitem">صدا و جلوه‌ها <b>روشن</b></div></div>
+ <div class="panel glass"><h3>🛡️ بیوگرافی باشگاه</h3><p class="muted">این متن در پروفایل باشگاه نمایش داده می‌شود و برای دیگر بازیکنان نیز قابل مشاهده خواهد بود.</p><textarea id="settingsClubAbout" class="settings-about" maxlength="300" placeholder="درباره باشگاهت بنویس..."></textarea><div class="rowitem"><small id="aboutCharCount">۰ از ۳۰۰ نویسه</small><b>حداکثر ۳۰۰ نویسه</b></div><button class="primary" id="saveClubAboutBtn" type="button" onclick="saveClubAbout()">ذخیره بیوگرافی</button></div>
+ <div class="panel glass"><button class="primary" onclick="logout()">خروج از حساب</button></div>
+</section>
 <section id="competitions" class="page panel glass"><h2>مسابقات باشگاه</h2><p class="muted">برنامه مسابقات و نتایج در این بخش نمایش داده می‌شود.</p></section><section id="lineup" class="page panel glass"><h2>ترکیب تیم</h2><div class="herohead glass">⚽<p>زمین مسابقه · ۴-۳-۳</p>دروازه‌بان　 مدافعان　 هافبک‌ها　 مهاجمان</div></section><section id="training" class="page panel glass"><h2>تمرین تیم</h2><div class="tilegrid"><div class="tile">🏃<br>آمادگی جسمانی</div><div class="tile">⚽<br>مهارت فنی</div><div class="tile">🧠<br>تاکتیک</div><div class="tile">🛡️<br>دفاع</div></div></section><section id="transfers" class="page panel glass"><h2>نقل‌وانتقالات</h2><p class="muted">بازار بازیکنان و مدیریت قراردادها</p></section><section id="assets" class="page panel glass"><h2>تالار دارایی‌ها</h2><div class="tilegrid"><div class="tile">💰<br>دارایی مالی</div><div class="tile">🏟️<br>امکانات باشگاه</div><div class="tile">🏆<br>افتخارات</div><div class="tile">🎒<br>آیتم‌ها</div></div></section>
 <div class="match-modal" id="matchDetails" onclick="if(event.target===this)closeGameDetails()"><div class="match-modal-card glass"><button class="modal-close" onclick="closeGameDetails()">✕</button><div class="eyebrow">MATCH REPORT</div><h2 id="matchDetailsTitle"></h2><p class="muted" id="matchDetailsMeta"></p><h3>گل‌زنان</h3><div id="matchScorers"></div><h3>پاس‌گل‌ها</h3><div id="matchAssists"></div><h3>جدول رویدادهای بازی</h3><div id="matchEvents"></div><button class="primary" onclick="toast('بازپخش کامل پس از اتصال موتور مسابقه فعال می‌شود')">▶ تماشای بازپخش</button></div></div></main><nav class="bottom" id="bottom"><button class="navitem active" onclick="nav(this,'club')"><span>♜</span>کلاب من</button><button class="navitem" onclick="nav(this,'league')"><span>◎</span>لیگ</button><button class="navitem" onclick="nav(this,'social')"><span>▤</span>اجتماعی</button><button class="navitem" onclick="nav(this,'cup')"><span>🏆</span>جام</button><button class="navitem" onclick="nav(this,'alliance')"><span>⬡</span>اتحاد</button></nav><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -298,6 +414,93 @@ function renderPreviousMatch(g){
  $('lastMatchMeta').textContent='بازی قبلی · '+(matchTypeFa[g.match_type]||'مسابقه')+' · '+fmtDateFa(g.kickoff_at||g.completed_at);$('lastTeam').textContent=g.home_club;$('lastMatchScore').textContent=(g.home_score??'—')+' - '+(g.away_score??'—');$('lastOpponent').textContent=g.away_club;$('lastReplayBtn').disabled=!g.replay_url;$('lastReplayBtn').textContent=g.replay_url?'▶ تماشای بازپخش آخرین بازی':'بازپخش ثبت نشده';$('lastReplayBtn').onclick=()=>{if(g.replay_url)window.open(g.replay_url,'_blank','noopener');else toast('برای این مسابقه بازپخشی ثبت نشده است.')}
 }
 function updateCountdown(){if(!nextMatchAt){$('timer').textContent='—';return}const remain=Math.max(0,Math.floor((nextMatchAt-Date.now())/1000));const h=String(Math.floor(remain/3600)).padStart(2,'0'),m=String(Math.floor(remain%3600/60)).padStart(2,'0'),sec=String(remain%60).padStart(2,'0');$('timer').textContent=h+':'+m+':'+sec}
+
+let ownClubProfileUserId=null;
+function profileNum(v){return Number(v||0).toLocaleString('fa-IR')}
+function profileDate(v){return v?new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric'}).format(new Date(v)):'—'}
+function renderOwnProfileStats(matches,clubName){
+ const rows=(matches||[]).map(m=>{
+  const home=String(m.home_club||'').trim(),away=String(m.away_club||'').trim();
+  const isHome=home===clubName,isAway=away===clubName;
+  if(!isHome&&!isAway)return null;
+  if(m.home_score==null||m.away_score==null)return null;
+  const gf=Number(isHome?m.home_score:m.away_score),ga=Number(isHome?m.away_score:m.home_score);
+  return {gf,ga,date:new Date(m.completed_at||m.kickoff_at||m.created_at||0).getTime(),result:gf>ga?'W':gf<ga?'L':'D'};
+ }).filter(Boolean).sort((a,b)=>a.date-b.date);
+ let wins=0,draws=0,losses=0,gf=0,ga=0,bestWin=null,winRun=0,lossRun=0,maxWin=0,maxLoss=0;
+ for(const m of rows){
+  gf+=m.gf;ga+=m.ga;
+  if(m.result==='W'){wins++;winRun++;lossRun=0;maxWin=Math.max(maxWin,winRun);if(!bestWin||m.gf-m.ga>bestWin.gf-bestWin.ga)bestWin=m}
+  else if(m.result==='L'){losses++;lossRun++;winRun=0;maxLoss=Math.max(maxLoss,lossRun)}
+  else{draws++;winRun=0;lossRun=0}
+ }
+ const played=rows.length;
+ const vals={profilePlayed:played,profileWins:wins,profileDraws:draws,profileLosses:losses,profileWinRate:played?((wins/played)*100).toFixed(1).replace('.0','')+'٪':'۰٪',profileGoalsFor:gf,profileGoalsAgainst:ga,profileGoalDiff:(gf-ga)>0?'+'+(gf-ga):(gf-ga),profileWinStreak:maxWin,profileLossStreak:maxLoss,profileBestWin:bestWin?(bestWin.gf+' - '+bestWin.ga):'—'};
+ Object.entries(vals).forEach(([id,v])=>{if($(id))$(id).textContent=typeof v==='number'?profileNum(v):String(v)});
+}
+function renderOwnHonors(rows){
+ const box=$('ownHonorsHistory');if(!box)return;
+ if(!rows?.length){box.innerHTML='<div class="profile-empty">هنوز افتخاری در تاریخچه باشگاه ثبت نشده است.</div>';return}
+ box.innerHTML=rows.map(h=>'<div class="profile-history-row"><span class="trophy">'+escapeHTML(h.emblem||'🏆')+'</span><div><b>'+escapeHTML(h.title||'افتخار باشگاه')+'</b><small>'+escapeHTML(h.season||'فصل نامشخص')+' · '+(h.competition_type==='league'?'لیگ':'جام حذفی')+'</small></div><span>🏅</span></div>').join('');
+}
+function toggleOwnHonors(){
+ const box=$('ownHonorsHistory');if(!box)return;
+ box.classList.toggle('hidden');
+ if(!box.dataset.loaded&&ownClubProfileUserId){box.dataset.loaded='1';loadOwnHonors(ownClubProfileUserId).catch(e=>{box.dataset.loaded='';box.innerHTML='<div class="profile-empty">دریافت تاریخچه افتخارات ناموفق بود.</div>'})}
+}
+async function loadOwnHonors(userId){
+ const q=await sb.from('club_honors').select('season,competition_type,title,emblem,created_at').eq('user_id',userId).order('created_at',{ascending:false});
+ if(q.error)throw q.error;renderOwnHonors(q.data||[]);
+}
+async function loadOwnClubProfile(userId){
+ ownClubProfileUserId=userId;
+ const [clubQ,profileQ,followersQ,followingQ,matchesQ]=await Promise.all([
+  sb.from('clubs').select('id,name,emblem,created_at').eq('owner_id',userId).maybeSingle(),
+  sb.from('club_profiles').select('club_name,badge_id,about,league_titles,league_runner_ups,cup_titles,cup_runner_ups').eq('user_id',userId).maybeSingle(),
+  sb.from('club_follows').select('id',{count:'exact',head:true}).eq('followed_user_id',userId),
+  sb.from('club_follows').select('id',{count:'exact',head:true}).eq('follower_user_id',userId),
+  sb.from('club_matches').select('home_club,away_club,home_score,away_score,completed_at,kickoff_at,created_at').eq('owner_user_id',userId).eq('status','completed').order('completed_at',{ascending:true})
+ ]);
+ for(const q of [clubQ,profileQ,followersQ,followingQ,matchesQ])if(q.error)throw q.error;
+ const club=clubQ.data||{},p=profileQ.data||{};
+ const name=club.name||p.club_name||'باشگاه من';
+ $('profileClub').textContent=name;
+ $('ownProfileCrest').innerHTML=crestSVG(Number(p.badge_id??String(club.emblem||'').split('|').pop())||0);
+ $('profileFollowers').textContent=profileNum(followersQ.count||0);
+ $('profileFollowing').textContent=profileNum(followingQ.count||0);
+ $('profileJoined').textContent='عضویت: '+profileDate(club.created_at);
+ $('profileJoinedBottom').textContent=profileDate(club.created_at);
+ $('profileAbout').textContent=(p.about||'').trim()||'هنوز بیوگرافی برای باشگاه ثبت نشده است. از قسمت تنظیمات می‌توانی آن را اضافه کنی.';
+ $('profileAbout').classList.toggle('profile-about-empty',!String(p.about||'').trim());
+ $('settingsClubAbout').value=p.about||'';
+ updateAboutCounter();
+ $('profileLeagueTitles').textContent=profileNum(p.league_titles);
+ $('profileLeagueRunners').textContent=profileNum(p.league_runner_ups);
+ $('profileCupTitles').textContent=profileNum(p.cup_titles);
+ $('profileCupRunners').textContent=profileNum(p.cup_runner_ups);
+ $('profileUnion').textContent='اطلاعات اتحاد هنوز ثبت نشده';
+ $('profileScore').textContent='—';$('profileRank').textContent='—';
+ renderOwnProfileStats(matchesQ.data||[],name);
+}
+function updateAboutCounter(){
+ const el=$('settingsClubAbout'),counter=$('aboutCharCount');if(!el||!counter)return;
+ counter.textContent=profileNum(el.value.length)+' از ۳۰۰ نویسه';
+}
+async function saveClubAbout(){
+ const btn=$('saveClubAboutBtn'),about=$('settingsClubAbout').value.trim();
+ if(about.length>300){toast('بیوگرافی حداکثر ۳۰۰ نویسه باشد.');return}
+ btn.disabled=true;btn.textContent='در حال ذخیره...';
+ try{
+  const {data:{user},error:userError}=await sb.auth.getUser();if(userError)throw userError;if(!user)throw new Error('نشست کاربری معتبر نیست.');
+  const {error}=await sb.from('club_profiles').update({about,updated_at:new Date().toISOString()}).eq('user_id',user.id);
+  if(error)throw error;
+  $('profileAbout').textContent=about||'هنوز بیوگرافی برای باشگاه ثبت نشده است. از قسمت تنظیمات می‌توانی آن را اضافه کنی.';
+  $('profileAbout').classList.toggle('profile-about-empty',!about);
+  toast('بیوگرافی باشگاه ذخیره شد.');
+ }catch(e){toast(authErrorFa(e))}
+ finally{btn.disabled=false;btn.textContent='ذخیره بیوگرافی'}
+}
+
 async function loadClubDashboard(userId){
  const [wallet,state,scheduled,completed,history,facilities]=await Promise.all([
   sb.from('player_wallets').select('diamonds,coins').eq('user_id',userId).maybeSingle(),
@@ -326,6 +529,7 @@ async function loadClubDashboard(userId){
  $('stadiumLevel').closest('.tile').querySelector('strong').textContent=Number(f.stadium||0).toLocaleString('fa-IR');
  $('coach').querySelector('.rowitem b').textContent=Number(f.coach||0)>0?'سطح '+Number(f.coach):'استخدام نشده';
  $('doctor').querySelector('.rowitem b').textContent=Number(f.doctor||0)>0?'سطح '+Number(f.doctor):'استخدام نشده';
+ await loadOwnClubProfile(userId);
 }
 function togglePass(id,b){let e=$(id);e.type=e.type==='password'?'text':'password';b.textContent=e.type==='password'?'نمایش':'مخفی'}
 function authMode(mode){$('loginForm').classList.toggle('hidden',mode!=='login');$('registerForm').classList.toggle('hidden',mode!=='register');$('loginTab').classList.toggle('active',mode==='login');$('registerTab').classList.toggle('active',mode==='register');$('authtitle').textContent=mode==='login'?'ورود به فوتبالینو':'ساخت باشگاه';$('authdesc').textContent=mode==='login'?'به مسیر مدیریت باشگاهت برگرد.':'نام و نشان اختصاصی باشگاهت را انتخاب کن.';$('loginMsg').textContent='';$('regMsg').textContent=''}
@@ -395,6 +599,7 @@ async function startLoading(){
 window.addEventListener('online',()=>{if($('loadError'))startLoading()});
 window.addEventListener('offline',()=>{if(!$('loading').classList.contains('out'))loadingError('ارتباط با دنیای فوتبال قطع شده!','اینترنتت را بررسی کن تا دوباره به فوتبالینو متصل شویم.')});
 sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){let np=prompt('رمز عبور جدید (حداقل ۸ نویسه):');if(np&&np.length>=8)sb.auth.updateUser({password:np}).then(({error})=>toast(error?authErrorFa(error):'رمز عبور با موفقیت تغییر کرد.'))}});
+$('settingsClubAbout')?.addEventListener('input',updateAboutCounter);
 renderBadges();startLoading();
 setInterval(updateCountdown,1000);
 </script></body></html>
