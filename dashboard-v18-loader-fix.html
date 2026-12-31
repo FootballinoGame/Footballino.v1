@@ -887,7 +887,7 @@ async function loadOwnClubProfile(userId){
  $('profileJoinedBottom').textContent=profileDate(club.created_at);
  $('profileAbout').textContent=(p.about||'').trim()||'هنوز بیوگرافی برای باشگاه ثبت نشده است. از قسمت تنظیمات می‌توانی آن را اضافه کنی.';
  $('profileAbout').classList.toggle('profile-about-empty',!String(p.about||'').trim());
- $('settingsClubAbout').value=p.about||'';$('settingsClubName').value=name;$('settingsBadgeId').value=Number(p.badge_id??String(club.emblem||'').split('|').pop())||0;
+ $('settingsClubAbout').value=p.about||'';$('settingsClubName').value=name;if($('settingsBadgeId'))$('settingsBadgeId').value=Number(p.badge_id??String(club.emblem||'').split('|').pop())||0;
  window.updateAboutCounter();
  $('profileLeagueTitles').textContent=profileNum(p.league_titles);
  $('profileLeagueRunners').textContent=profileNum(p.league_runner_ups);
