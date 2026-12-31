@@ -1108,7 +1108,7 @@ const SUPABASE_URL='https://mstifsraunfsnuxyhgpi.supabase.co';
 const SUPABASE_KEY='sb_publishable_W5ndTOeNJYI3PfSKk81Sgw_CVYuG3l4';
 const authHeaders={'apikey':SUPABASE_KEY,'Content-Type':'application/json'};
 let pendingEmail='',activeAccessToken='',activeUser=null,recoveryMode=false;
-const msg=t=>{message.textContent=t};
+const msg=t=>{const m=String(t||'').toLowerCase();message.textContent=(m.includes('could not find the table')||m.includes('schema cache')||m.includes('pgrst205'))?'ارتباط با اطلاعات باشگاه برقرار نشد. لطفاً دوباره تلاش کن؛ اگر مشکل ادامه داشت با پشتیبانی تماس بگیر.':m.includes('invalid login credentials')?'ایمیل یا رمز عبور درست نیست.':m.includes('email not confirmed')?'ابتدا ایمیلت را تأیید کن.':m.includes('already registered')?'این ایمیل قبلاً ثبت شده است؛ وارد حساب شو.':m.includes('network')||m.includes('failed to fetch')?'ارتباط با سرور برقرار نشد؛ اینترنت را بررسی کن.':m.includes('too many requests')?'تعداد تلاش‌ها زیاد است؛ کمی بعد دوباره امتحان کن.':(t||'عملیات انجام نشد؛ دوباره تلاش کن.')};
 async function api(path,body,token){
  const res=await fetch(SUPABASE_URL+path,{method:body?'POST':'GET',headers:{...authHeaders,...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})});
  const data=await res.json().catch(()=>({}));
