@@ -1196,7 +1196,7 @@ document.getElementById('confirmRecoveryBtn').addEventListener('click',async()=>
 });
 document.getElementById('cancelRecoveryBtn').addEventListener('click',()=>{recoveryPanel.style.display='none';recoveryCode.value='';msg('بازیابی رمز لغو شد.')});
 function pendingStore(){return {email:pendingEmail,club:teamName.value.trim()}}
-function enterGame(){msg('ورود موفق بود؛ در حال انتقال به داشبورد فوتبالینو...');setTimeout(()=>location.replace(new URL('dashboard-v16-preview.html',location.href).href),450)}
+function enterGame(){msg('ورود موفق بود؛ در حال انتقال به داشبورد فوتبالینو...');setTimeout(()=>location.replace(new URL('dashboard-v18-loader-fix.html?release=messenger-channel-20261231',location.href).href),450)}
 async function createClub(accessToken,user){
  const name=(localStorage.getItem('footballino_pending_club')||user?.user_metadata?.club_name||'').trim();
  if(!name)throw new Error('ایمیل تأیید شد؛ برای تکمیل ساخت باشگاه، دوباره با همین حساب وارد شو و نام باشگاه را ثبت کن.');
