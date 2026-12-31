@@ -1118,13 +1118,13 @@ function translateError(value){
  if(/too many requests|rate limit|request rate/.test(m))return 'تعداد تلاش‌ها زیاد است؛ کمی بعد دوباره امتحان کن.';
  if(/failed to fetch|network request failed|networkerror|load failed|internet disconnected|fetch failed/.test(m))return 'ارتباط با سرور برقرار نشد؛ اتصال اینترنت را بررسی کن و دوباره تلاش کن.';
  if(/duplicate key|unique constraint|23505/.test(m))return 'این نام یا اطلاعات قبلاً ثبت شده است؛ مقدار دیگری انتخاب کن.';
- if(/row-level security|\\brls\\b|permission denied|not allowed|unauthorized|forbidden|42501/.test(m))return 'اجازه انجام این عملیات وجود ندارد. لطفاً دوباره وارد حساب شو؛ اگر مشکل ادامه داشت با پشتیبانی تماس بگیر.';
+ if(/row-level security|\brls\b|permission denied|not allowed|unauthorized|forbidden|42501/.test(m))return 'اجازه انجام این عملیات وجود ندارد. لطفاً دوباره وارد حساب شو؛ اگر مشکل ادامه داشت با پشتیبانی تماس بگیر.';
  if(/jwt expired|token is expired|invalid jwt|session.*expired/.test(m))return 'نشست شما منقضی شده است؛ دوباره وارد حساب شو.';
  if(/password.*(weak|short)|weak password|password should/.test(m))return 'رمز عبور ضعیف است؛ یک رمز قوی‌تر با حداقل ۸ نویسه انتخاب کن.';
  if(/invalid email|email.*invalid/.test(m))return 'فرمت ایمیل معتبر نیست؛ آدرس ایمیل را بررسی کن.';
  if(/user.*(disabled|banned)|user_banned/.test(m))return 'دسترسی این حساب موقتاً غیرفعال شده است؛ با پشتیبانی تماس بگیر.';
  if(/http 404|not found/.test(m))return 'اطلاعات یا صفحه درخواستی پیدا نشد.';
- if(/http 5\\d\\d|internal server error|service unavailable|bad gateway/.test(m))return 'سرور موقتاً پاسخ‌گو نیست؛ کمی بعد دوباره تلاش کن.';
+ if(/http 5\d\d|internal server error|service unavailable|bad gateway/.test(m))return 'سرور موقتاً پاسخ‌گو نیست؛ کمی بعد دوباره تلاش کن.';
  if(/[a-z]{3,}/i.test(raw))return 'در انجام عملیات مشکلی پیش آمد؛ لطفاً دوباره تلاش کن. اگر مشکل ادامه داشت با پشتیبانی تماس بگیر.';
  return raw;
 }
