@@ -437,6 +437,98 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
 #auth #emailCode{background:linear-gradient(145deg,#173544,#071a27)!important;border-color:#9ad9e344!important;border-radius:14px!important;color:#efffff!important}
 @media(max-width:430px){main{padding:12px 10px}#auth{padding:14px 11px 26px}.authcard{margin:2vh auto 16px;padding:19px 17px;border-radius:23px}#auth .badgecard{min-height:118px}#auth .badgecard svg{width:64px;height:70px}}
 @media(min-width:650px){#auth .badgegrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* V15 cinematic authentication — based on supplied ZIP reference */
+#auth{
+ position:fixed;inset:0;z-index:80;display:none;overflow:auto;
+ padding:clamp(18px,4vh,42px) 13px 34px;
+ isolation:isolate;
+ background:
+  linear-gradient(180deg,rgba(3,14,25,.68),rgba(3,13,23,.82) 52%,rgba(2,10,18,.94)),
+  url('./assets/stadium.svg') center center/cover fixed,
+  #061522;
+}
+#auth:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 50% 18%,rgba(65,225,238,.20),transparent 38%),
+  radial-gradient(ellipse at 8% 12%,rgba(194,248,255,.22),transparent 24%),
+  radial-gradient(ellipse at 92% 12%,rgba(194,248,255,.18),transparent 24%),
+  linear-gradient(115deg,transparent 15%,rgba(112,245,255,.055) 34%,transparent 49%,rgba(112,245,255,.045) 66%,transparent 82%);
+ animation:authLight 12s ease-in-out infinite alternate;
+}
+#auth:after{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+ background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(191,250,255,.025) 4px,transparent 5px);
+ mask-image:linear-gradient(180deg,#000,transparent 95%);
+}
+@keyframes authLight{to{filter:hue-rotate(12deg) brightness(1.16);transform:scale(1.035)}}
+#auth .authcard{
+ position:relative;width:min(100%,560px);margin:2vh auto 20px;padding:clamp(20px,4vw,30px);
+ border:1px solid rgba(117,239,245,.48);border-radius:27px;
+ background:linear-gradient(145deg,rgba(12,48,66,.91),rgba(4,20,34,.94) 56%,rgba(3,14,25,.96));
+ box-shadow:0 28px 90px rgba(0,0,0,.62),0 0 55px rgba(44,211,224,.13),inset 0 1px rgba(255,255,255,.16);
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+}
+#auth .authcard:before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#c7ffff,transparent);box-shadow:0 0 20px #58e8ef;pointer-events:none}
+#auth .authbrand{font-size:clamp(26px,7vw,34px);letter-spacing:5px;color:#e8fbff;text-shadow:0 0 22px rgba(77,222,235,.48),0 3px 0 #245d70}
+#auth .authsub{color:#8feaf0;letter-spacing:3.5px;font-weight:700;margin:4px 0 19px}
+#auth #formTitle{color:#f3fcff;text-shadow:0 2px 18px rgba(81,221,233,.17)}
+#auth #formSubtitle{color:#a7c7d2}
+#auth .tabs{padding:5px;gap:7px;border:1px solid rgba(126,232,239,.22);background:rgba(1,12,22,.72);box-shadow:inset 0 1px 8px #0008}
+#auth .tabs button{min-height:45px;border:1px solid transparent;border-radius:12px;color:#a8c8d2;font-weight:700;transition:.2s}
+#auth .tabs button.active{border-color:rgba(176,255,255,.62);background:linear-gradient(115deg,#d9ffff,#70e8ed 55%,#35b9ca);color:#06212e;box-shadow:0 5px 20px rgba(42,211,225,.25),inset 0 1px #fff}
+#auth .field label{font-size:11px;color:#d4edf2;font-weight:700}
+#auth .field input,#auth .field select{
+ border:1px solid rgba(143,228,237,.25);border-radius:14px;
+ background:linear-gradient(110deg,rgba(255,255,255,.09),rgba(1,13,24,.75));
+ color:#f1fcff;min-height:49px;box-shadow:inset 0 1px 8px rgba(0,0,0,.18);
+}
+#auth .field input:focus{border-color:#72e8ef;box-shadow:0 0 0 3px rgba(75,219,229,.13),0 0 22px rgba(53,208,221,.12)}
+#auth .primary,#auth #submitBtn{
+ min-height:54px;border:1px solid #d5ffff;border-radius:15px;
+ background:linear-gradient(105deg,#d9ffff 0%,#8df1f1 46%,#43cbd8 100%);
+ color:#052431;font-size:14px;font-weight:900;
+ box-shadow:inset 0 1px #fff,0 9px 28px rgba(29,200,215,.28);
+ text-shadow:0 1px rgba(255,255,255,.5);
+}
+#auth .badge-tools{gap:8px;margin:12px 0}
+#auth .badge-tools input,#auth .badge-tools select{min-height:43px;border:1px solid rgba(114,226,235,.34);border-radius:12px;background:rgba(2,18,30,.88);color:#e8fbff}
+#auth .badgepreview{
+ min-height:91px;gap:14px;padding:12px 15px;margin:12px 0;
+ border:1px solid rgba(123,232,238,.42);border-radius:17px;
+ background:linear-gradient(120deg,rgba(95,227,234,.13),rgba(4,21,35,.76));
+ box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 25px rgba(0,0,0,.2);
+}
+#auth .badgepreview svg{width:66px;height:72px;filter:drop-shadow(0 5px 12px rgba(52,220,231,.3))}
+#auth .badgepreview b{font-size:13px;color:#f5fcff}
+#auth .badgepreview .muted{color:#91c5d0;font-size:10px}
+#auth .badgegrid{
+ grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-height:350px;padding:6px;
+ border:1px solid rgba(112,220,231,.17);border-radius:16px;
+ background:rgba(1,12,22,.38);scrollbar-color:#48cbd5 #071b29;
+}
+#auth .badgecard{
+ min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+ padding:9px 5px;border:1px solid rgba(140,224,233,.22);border-radius:15px;
+ background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(4,24,39,.94) 72%);
+ color:#d9f6fa;font-size:9px;font-weight:700;line-height:1.6;
+ box-shadow:inset 0 1px rgba(255,255,255,.08),0 5px 13px rgba(0,0,0,.22);
+ transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+#auth .badgecard svg{width:61px;height:68px;flex:none;margin:0 auto 2px;filter:drop-shadow(0 5px 8px rgba(0,0,0,.45))}
+#auth .badgecard.selected{
+ border:2px solid #e8cf85;background:linear-gradient(145deg,rgba(232,207,133,.18),rgba(6,37,52,.96));
+ box-shadow:0 0 0 2px rgba(232,207,133,.12),0 0 22px rgba(83,221,229,.27),inset 0 1px #fff5;
+ transform:translateY(-2px);
+}
+#auth .badgecard:active{transform:scale(.96)}
+#auth .auth-support-note{color:#b4d2dc;text-shadow:0 2px 8px #000;text-align:center}
+#auth .support-link{color:#a5f4f4;font-weight:900;text-decoration:underline;text-decoration-color:#62dce5;text-underline-offset:4px}
+#auth .authfoot{color:#8eb8c5}
+@media(min-width:650px){#auth .badgegrid{grid-template-columns:repeat(5,minmax(0,1fr));max-height:390px}}
+@media(max-width:390px){#auth{padding:12px 9px 24px}#auth .authcard{padding:18px 14px;border-radius:22px}#auth .badgegrid{gap:7px;max-height:315px}#auth .badgecard{min-height:102px}#auth .badgecard svg{width:54px;height:61px}}
+
 </style>
 </head>
 <body>
