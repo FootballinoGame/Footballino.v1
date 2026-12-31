@@ -908,6 +908,12 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
  #auth .badgecard svg{width:53px!important;height:58px!important}
 }
 </style>
+<style id="footballino-emblem-gallery-controls">
+#auth .emblem-gallery-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 10px;border-bottom:1px solid rgba(135,220,229,.2);color:#f2d995;font-size:13px}
+#auth .emblem-gallery-head button{width:31px;height:31px;border:1px solid rgba(150,225,232,.28);border-radius:9px;background:#102f3d;color:#e8fbff;font-size:15px}
+#auth #emblemGrid .badge-tools{grid-column:1/-1;width:100%;margin:0 0 5px!important}
+#auth #emblemGrid .badge-tools input,#auth #emblemGrid .badge-tools select{height:42px!important;font-size:11px!important}
+</style>
 </head>
 <body>
 <div class="scene" aria-hidden="true"><div class="beam left"></div><div class="beam right"></div><div class="stands"></div><div class="pitch"></div><div class="noise"></div></div>
@@ -1079,10 +1085,11 @@ function renderCrests(){
  emblemGrid.querySelectorAll('.badgecard').forEach(b=>b.addEventListener('click',()=>selectCrest(+b.dataset.i)));
  renderSelectedCrest(selectedEmblem);
 }
-function selectCrest(i){selectedEmblem=i;emblemGrid.querySelectorAll('.badgecard').forEach(b=>b.classList.toggle('selected',+b.dataset.i===i));renderSelectedCrest(i);emblemGrid.style.display='none'}
+function closeEmblemGallery(){emblemGrid.style.display='none';const tools=document.querySelector('#auth .badge-tools');if(tools)emblemArea.insertBefore(tools,emblemGrid);const head=document.getElementById('emblemGalleryHead');if(head)head.remove()}
+function selectCrest(i){selectedEmblem=i;emblemGrid.querySelectorAll('.badgecard').forEach(b=>b.classList.toggle('selected',+b.dataset.i===i));renderSelectedCrest(i);closeEmblemGallery()}
 function filterCrests(){const q=document.getElementById('badgeSearch').value.trim().toLowerCase(),cat=document.getElementById('badgeCat').value;emblemGrid.querySelectorAll('.badgecard').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('hidden',!(badgeName(i).toLowerCase().includes(q)||String(i+1).includes(q))||(cat!=='all'&&badgeCat(i)!==cat))})}
 renderCrests();
-document.getElementById('openEmblems').addEventListener('click',()=>{emblemGrid.style.display=emblemGrid.style.display==='grid'?'none':'grid'});
+document.getElementById('openEmblems').addEventListener('click',()=>{if(emblemGrid.style.display==='grid'){closeEmblemGallery();return}const tools=document.querySelector('#auth .badge-tools');const head=document.createElement('div');head.id='emblemGalleryHead';head.className='emblem-gallery-head';head.innerHTML='<strong>گالری نشان‌های باشگاه</strong><button type="button" aria-label="بستن گالری">✕</button>';head.querySelector('button').addEventListener('click',closeEmblemGallery);emblemGrid.prepend(head);if(tools)emblemGrid.insertBefore(tools,head.nextSibling);emblemGrid.style.display='grid'});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&emblemGrid.style.display==='grid')closeEmblemGallery()});
 document.getElementById('badgeSearch').addEventListener('input',filterCrests);
 document.getElementById('badgeCat').addEventListener('change',filterCrests);
 const strengthWrap=document.getElementById('passwordStrength'),strengthLabel=document.getElementById('strengthLabel'),strengthBar=document.getElementById('strengthBar'),strengthHints=document.getElementById('strengthHints');
