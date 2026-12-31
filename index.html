@@ -18,7 +18,7 @@
 .noise{position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
 main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:26px 18px}
 .loading{width:min(520px,100%);text-align:center;transition:opacity .55s,transform .55s}.brand-mark{width:82px;height:82px;margin:0 auto 18px;display:grid;place-items:center;border:1px solid rgba(200,243,106,.55);border-radius:24px;background:linear-gradient(145deg,rgba(200,243,106,.16),rgba(255,255,255,.025));box-shadow:0 0 55px rgba(173,220,89,.13),inset 0 1px rgba(255,255,255,.12);transform:rotate(-7deg)}.brand-mark svg{width:48px;height:48px;transform:rotate(7deg)}.wordmark{font-size:clamp(31px,7vw,47px);font-weight:900;letter-spacing:2px;line-height:1.2}.wordmark span{color:var(--lime)}.tagline{margin:11px 0 36px;color:#a8b4bc;font-size:12px;letter-spacing:2.4px}
-.load-track{height:4px;width:min(350px,82%);margin:0 auto;background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden;direction:ltr}.load-fill{height:100%;width:0;background:linear-gradient(90deg,#86ad36,var(--lime));box-shadow:0 0 14px rgba(200,243,106,.6);transition:width .25s ease}.load-meta{width:min(350px,82%);margin:12px auto 0;display:flex;justify-content:space-between;color:#aab5bc;font-size:11px}.load-percent{font-variant-numeric:tabular-nums;color:var(--lime);font-weight:700}.load-note{margin-top:30px;color:#778791;font-size:11px}
+.load-track{height:4px;width:min(350px,82%);margin:0 auto;background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden;direction:ltr}.load-fill{height:100%;width:0;background:linear-gradient(90deg,#86ad36,var(--lime));box-shadow:0 0 14px rgba(200,243,106,.6);transition:width .25s ease}.load-meta{width:min(350px,82%);margin:12px auto 0;display:flex;justify-content:space-between;color:#aab5bc;font-size:11px}.load-percent{font-variant-numeric:tabular-nums;color:var(--lime);font-weight:700}.load-note{margin-top:30px;color:#778791;font-size:11px}.load-error{display:none;width:min(350px,88%);margin:24px auto 0;padding:16px;border:1px solid rgba(255,120,120,.28);border-radius:14px;background:rgba(70,20,24,.28);text-align:center}.load-error strong{display:block;color:#ffd0d0;font-size:13px;margin-bottom:7px}.load-error p{margin:0 0 13px;color:#c5aeb0;font-size:11px;line-height:1.9}.retry-btn{border:1px solid rgba(200,243,106,.42);border-radius:9px;padding:9px 22px;background:rgba(200,243,106,.12);color:var(--lime);font-weight:700;font-size:12px}.retry-btn:disabled{opacity:.55;cursor:wait}
 .auth{display:none;width:min(1020px,100%);min-height:570px;grid-template-columns:1.03fr .97fr;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:rgba(8,14,20,.76);box-shadow:0 32px 100px rgba(0,0,0,.48);backdrop-filter:blur(24px);animation:rise .65s both}
 @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
 .visual{position:relative;padding:38px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:linear-gradient(145deg,rgba(16,35,39,.6),rgba(7,12,17,.15)),radial-gradient(ellipse at 50% 65%,rgba(79,125,72,.25),transparent 48%)}
@@ -43,6 +43,11 @@ main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:cent
  <div class="load-track"><div class="load-fill" id="loadFill"></div></div>
  <div class="load-meta"><span id="loadStatus">در حال آماده‌سازی استادیوم...</span><span class="load-percent" id="loadPercent">۰٪</span></div>
  <div class="load-note">تجربه مدیریت فوتبال، از اینجا آغاز می‌شود</div>
+ <div class="load-error" id="loadError" role="alert" aria-live="assertive">
+  <strong id="loadErrorTitle">بارگذاری ناموفق بود</strong>
+  <p id="loadErrorText"></p>
+  <button class="retry-btn" id="retryLoad" type="button">تلاش مجدد</button>
+ </div>
 </section>
 <section class="auth" id="auth" aria-label="ورود به فوتبالینو">
  <aside class="visual">
@@ -67,11 +72,55 @@ main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:cent
 <script>
 (()=>{'use strict';
 const loading=document.getElementById('loading'),auth=document.getElementById('auth'),fill=document.getElementById('loadFill'),percent=document.getElementById('loadPercent'),status=document.getElementById('loadStatus');
-const stages=[{at:12,t:'در حال آماده‌سازی استادیوم...'},{at:32,t:'در حال بارگذاری فضای بازی...'},{at:55,t:'در حال آماده‌سازی مرکز مدیریت...'},{at:78,t:'در حال بررسی منابع...'},{at:94,t:'تقریباً آماده‌ایم...'}];
-const start=performance.now(),minimum=5000,duration=5700;let raf=0;
-function tick(now){const elapsed=now-start,p=Math.min(100,Math.round(elapsed/duration*100));fill.style.width=p+'%';percent.textContent=new Intl.NumberFormat('fa-IR').format(p)+'٪';let stage=stages[0];for(const s of stages){if(p>=s.at)stage=s;}status.textContent=stage.t;if(elapsed<duration){raf=requestAnimationFrame(tick)}else{status.textContent='آماده ورود';setTimeout(showAuth,Math.max(0,minimum-elapsed))}}
+const loadError=document.getElementById('loadError'),loadErrorTitle=document.getElementById('loadErrorTitle'),loadErrorText=document.getElementById('loadErrorText'),retryLoad=document.getElementById('retryLoad');
+const minimum=5000;let bootRun=0;
+const faNumber=n=>new Intl.NumberFormat('fa-IR').format(n);
+function progress(value,label){fill.style.width=value+'%';percent.textContent=faNumber(value)+'٪';status.textContent=label}
+function pause(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
 function showAuth(){loading.style.opacity='0';loading.style.transform='translateY(-10px)';setTimeout(()=>{loading.style.display='none';auth.style.display='grid'},520)}
-raf=requestAnimationFrame(tick);
+function showLoadError(kind){
+ loadError.style.display='block';
+ if(kind==='offline'){loadErrorTitle.textContent='اتصال اینترنت برقرار نیست';loadErrorText.textContent='برای بارگذاری فوتبالینو، اتصال اینترنت را بررسی کن و دوباره تلاش کن.'}
+ else{loadErrorTitle.textContent='سیستم بارگذاری نشد';loadErrorText.textContent='فایل اصلی فوتبالینو از سرور دریافت یا تأیید نشد. ممکن است سیستم هنوز منتشر نشده باشد یا سرور موقتاً در دسترس نباشد. دوباره تلاش کن.'}
+ status.textContent='بارگذاری متوقف شد';
+ retryLoad.disabled=false;retryLoad.textContent='تلاش مجدد';
+}
+async function verifySystem(){
+ if(!navigator.onLine)throw 'offline';
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
+ try{
+  const response=await fetch(location.href,{method:'GET',cache:'no-store',credentials:'same-origin',signal:controller.signal});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const source=await response.text();
+  if(!source.includes('FOOTBALL')||!source.includes('id="auth"'))throw new Error('System shell check failed');
+ }finally{clearTimeout(timeout)}
+ if(!navigator.onLine)throw 'offline';
+}
+async function boot(){
+ const run=++bootRun,started=Date.now();
+ loadError.style.display='none';retryLoad.disabled=true;retryLoad.textContent='در حال تلاش...';
+ auth.style.display='none';loading.style.display='block';loading.style.opacity='1';loading.style.transform='none';
+ progress(0,'در حال بررسی اتصال اینترنت...');
+ try{
+  await pause(180);
+  if(!navigator.onLine)throw 'offline';
+  progress(25,'اتصال برقرار است؛ در حال بررسی فایل‌های سیستم...');
+  await verifySystem();
+  if(run!==bootRun)return;
+  progress(72,'فایل اصلی سیستم با موفقیت تأیید شد...');
+  await pause(Math.max(0,minimum-(Date.now()-started)));
+  if(run!==bootRun)return;
+  progress(100,'سیستم آماده ورود است');
+  await pause(250);
+  if(run===bootRun)showAuth();
+ }catch(error){
+  if(run!==bootRun)return;
+  showLoadError(error==='offline'||!navigator.onLine?'offline':'system');
+ }
+}
+retryLoad.addEventListener('click',boot);
+window.addEventListener('online',()=>{if(loadError.style.display==='block'&&!retryLoad.disabled)boot()});
+boot();
 const loginTab=document.getElementById('loginTab'),registerTab=document.getElementById('registerTab'),title=document.getElementById('formTitle'),subtitle=document.getElementById('formSubtitle'),submit=document.getElementById('submitBtn'),options=document.getElementById('loginOptions'),password=document.getElementById('password'),message=document.getElementById('message');let mode='login';
 function setMode(next){mode=next;const login=mode==='login';loginTab.classList.toggle('active',login);registerTab.classList.toggle('active',!login);title.textContent=login?'ورود به حساب کاربری':'ساخت حساب کاربری';subtitle.textContent=login?'برای ادامه، اطلاعات حساب خود را وارد کن.':'برای شروع مسیر مدیریت باشگاه، حساب خود را بساز.';submit.innerHTML=login?'ورود به فوتبالینو <span aria-hidden="true">←</span>':'ایجاد حساب و ادامه <span aria-hidden="true">←</span>';options.style.display=login?'flex':'none';password.autocomplete=login?'current-password':'new-password';message.textContent=''}
 loginTab.addEventListener('click',()=>setMode('login'));registerTab.addEventListener('click',()=>setMode('register'));
