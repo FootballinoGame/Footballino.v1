@@ -814,6 +814,7 @@ function nav(el,id){openPage(id==='club'?'dashboard':id)}
 function subPage(btn,id){openPage(id)}
 function leagueTab(btn,id){btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');let c=$('leagueContent');let titles={table:'جدول لیگ',matches:'برنامه و نتایج بازی‌ها',scorers:'آقای گل',assists:'آقای پاس گل'};c.innerHTML='<h3>'+titles[id]+'</h3>'+emptyHTML('اطلاعات این بخش هنوز در سامانه مسابقات ثبت نشده است.')}
 let messengerUserId=null,messengerRows=[],messengerActiveId=null,messengerRealtime=null,messengerClubCache=[],messengerIsAdmin=false,messengerSeenMessageIds=new Set();
+if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='FOOTBALLINO_OPEN_CONVERSATION'&&e.data.conversationId){openPage('messages');setTimeout(()=>messengerOpen(e.data.conversationId,true),250)}})}
 function messengerEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function messengerTime(v){if(!v)return '';return new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit'}).format(new Date(v))}
 function messengerShow(view){$('messengerListView').classList.toggle('hidden',view!=='list');$('messengerChatView').classList.toggle('hidden',view!=='chat');$('messengerNewView').classList.toggle('hidden',view!=='new')}
@@ -848,7 +849,7 @@ async function messengerHandleIncoming(m){
  const peer=m.sender_id;let name='مدیر باشگاه';
  const club=await sb.from('clubs').select('name').eq('owner_id',peer).maybeSingle();if(!club.error&&club.data?.name)name=club.data.name;
  if('Notification' in window&&Notification.permission==='granted'){
-  try{const opts={body:String(m.body||'').slice(0,120),tag:'footballino-'+m.id,icon:'./icon-192.png',data:{conversationId:m.conversation_id}};if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.ready;await reg.showNotification(name+' به تو پیام داد',opts)}else{const n=new Notification(name+' به تو پیام داد',opts);n.onclick=()=>{window.focus();openPage('messages');messengerOpen(m.conversation_id,true);n.close()}}}catch(e){console.warn('notification display',e)}
+  try{const opts={body:String(m.body||'').slice(0,120),tag:'footballino-'+m.id,icon:'./icon-192.png',data:{conversationId:m.conversation_id}};const reg=('serviceWorker' in navigator)?await navigator.serviceWorker.getRegistration('./'):null;if(reg?.active){await reg.showNotification(name+' به تو پیام داد',opts)}else{const n=new Notification(name+' به تو پیام داد',opts);n.onclick=()=>{window.focus();openPage('messages');messengerOpen(m.conversation_id,true);n.close()}}}catch(e){console.warn('notification display',e)}
  }else if(document.visibilityState==='visible'){toast(name+' به تو پیام داد')}
 }
 async function messengerAdminBroadcast(){
