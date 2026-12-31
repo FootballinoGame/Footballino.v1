@@ -731,7 +731,23 @@ main#game>#profile.page.active{display:grid!important}
  <div class="match-modal" id="matchDetails" onclick="if(event.target===this)closeGameDetails()"><div class="match-modal-card glass"><button class="modal-close" onclick="closeGameDetails()">✕</button><div class="eyebrow">MATCH REPORT</div><h2 id="matchDetailsTitle"></h2><p class="muted" id="matchDetailsMeta"></p><h3>گل‌زنان</h3><div id="matchScorers"></div><h3>پاس‌گل‌ها</h3><div id="matchAssists"></div><h3>جدول رویدادهای بازی</h3><div id="matchEvents"></div><button class="primary" onclick="toast('بازپخش کامل پس از اتصال موتور مسابقه فعال می‌شود')">▶ تماشای بازپخش</button></div></div></main><nav class="bottom" id="bottom"><button class="navitem active" onclick="nav(this,'club')"><span>♜</span>کلاب من</button><button class="navitem" onclick="nav(this,'league')"><span>◎</span>لیگ</button><button class="navitem" onclick="nav(this,'social')"><span>▤</span>اجتماعی</button><button class="navitem" onclick="nav(this,'cup')"><span>🏆</span>جام</button><button class="navitem" onclick="nav(this,'alliance')"><span>⬡</span>اتحاد</button></nav><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* Startup watchdog: prevent a frozen 0% splash screen if the main app script fails. */
+/* Startup diagnostics: surface JavaScript failures instead of silently leaving 0%. */
+  window.addEventListener('error',function(e){
+    var msg=(e&&e.message)||'خطای اجرای جاوااسکریپت';
+    var stage=document.getElementById('loadstage'),pct=document.getElementById('loadpct'),txt=document.getElementById('loadtext'),fill=document.getElementById('loadfill');
+    if(stage)stage.textContent='خطا در اجرای برنامه';
+    if(pct)pct.textContent='خطا';
+    if(txt)txt.textContent='بخشی از برنامه اجرا نشد: '+msg;
+    if(fill)fill.style.width='0%';
+  });
+  window.addEventListener('unhandledrejection',function(e){
+    var reason=e&&e.reason, msg=reason&&(reason.message||String(reason))||'خطای ارتباطی';
+    var stage=document.getElementById('loadstage'),pct=document.getElementById('loadpct'),txt=document.getElementById('loadtext');
+    if(stage)stage.textContent='خطا در آماده‌سازی';
+    if(pct)pct.textContent='خطا';
+    if(txt)txt.textContent='آماده‌سازی کامل نشد: '+msg;
+  });
+  /* Startup watchdog: prevent a frozen 0% splash screen if the main app script fails. */
 (function(){
   var started=Date.now(),pct=document.getElementById('loadpct'),loading=document.getElementById('loading');
   if(!loading||!pct)return;
@@ -1064,4 +1080,20 @@ try{if($('badgeGrid'))renderBadges()}catch(e){console.error('badge UI init:',e)}
 try{if($('kitPrimary')&&$('kitSecondary')&&$('kitAccent')&&$('kitCollar')&&$('kitSleeve')&&$('kitPresets'))renderKitControls()}catch(e){console.error('kit UI init:',e)}
 try{if($('matchNotifications'))$('matchNotifications').checked=localStorage.getItem('footballinoMatchNotifications')==='1'}catch(e){console.error('notification init:',e)}
 setInterval(updateCountdown,1000);
+</script>
+<script>
+/* Independent boot fallback: if the main script did not start the loader, retry it. */
+setTimeout(function(){
+  var pct=document.getElementById('loadpct'),loading=document.getElementById('loading');
+  if(!pct||!loading||loading.style.display==='none')return;
+  var value=(pct.textContent||'').replace(/[^0-9]/g,'');
+  if(value==='0'&&typeof window.startLoading==='function'){
+    try{window.startLoading()}catch(e){
+      var stage=document.getElementById('loadstage'),label=document.getElementById('loadtext'),number=document.getElementById('loadpct');
+      if(stage)stage.textContent='خطا در شروع برنامه';
+      if(label)label.textContent='شروع فوتبالینو ناموفق بود: '+(e.message||e);
+      if(number)number.textContent='خطا';
+    }
+  }
+},1200);
 </script></body></html>
