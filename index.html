@@ -772,6 +772,50 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
  #auth .auth-panel{padding:10px 8px 14px}
 }
 
+
+/* AUTH REDESIGN — match the dedicated Support page visual language */
+#auth{position:fixed;inset:0;display:none;place-items:center;overflow:auto;padding:20px 14px;background:radial-gradient(ellipse at 50% 10%,#174354 0%,#092432 43%,#03121c 100%);direction:rtl}
+#auth .auth-shell{width:min(100%,620px);min-width:0;min-height:0;height:auto;margin:auto;display:block;border:1px solid #9de8ee55;border-radius:28px;overflow:hidden;background:linear-gradient(150deg,#0d2d3c,#061b29);box-shadow:0 30px 90px #0009,0 0 55px #29c5d522;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+#auth .auth-visual{display:none!important}
+#auth .auth-panel{width:100%;min-width:0;min-height:0;padding:0;display:block;background:transparent}
+#auth .auth-panel-head{padding:30px 20px 10px;margin:0;text-align:center;justify-content:center;color:#b8d5dc;font-size:10px;letter-spacing:1px}
+#auth .auth-panel-head:before{content:"FOOTBALLINO";display:block;width:100%;font-size:clamp(27px,7vw,39px);font-weight:900;letter-spacing:5px;color:#f4d88e;text-shadow:0 2px #fff5,0 4px #795324,0 10px 28px #dcae4e66}
+#auth .authcard{width:100%;max-width:none;margin:0;padding:18px clamp(22px,6vw,48px) 30px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+#auth .authbrand{display:none}
+#auth .authsub{margin:0 0 22px;text-align:center;color:#b8d5dc;font-size:9px;letter-spacing:5px}
+#auth .form-head{text-align:center;margin:0 auto 20px}
+#auth .form-head .small{color:#9cf4f1;font-size:11px}
+#auth .form-head h1{font-size:26px;color:#f0fcff;margin:8px 0}
+#auth .form-head p{font-size:12px;color:#a8c5ce;line-height:2}
+#auth .tabs{display:flex;gap:10px;margin:0 0 22px;padding:5px;border:1px solid #8de7eb44;border-radius:15px;background:linear-gradient(145deg,rgba(184,237,246,.12),rgba(4,22,34,.48));}
+#auth .tabs .tab{flex:1;min-height:46px;border:1px solid transparent;border-radius:11px;background:transparent;color:#b9d5dc;font:700 12px Vazirmatn,Tahoma,sans-serif}
+#auth .tabs .tab.active{color:#06202a;background:linear-gradient(120deg,rgba(209,255,255,.94),rgba(93,222,231,.86) 55%,rgba(37,169,190,.82));box-shadow:inset 0 1px #fff8,0 8px 22px #36c7d433}
+#auth .field{margin-bottom:15px}
+#auth .field label{display:block;margin-bottom:8px;color:#b8d5dc;font-size:11px}
+#auth .field input,#auth .field select{width:100%;min-height:50px;border:1px solid #8de7eb44;border-radius:14px;background:linear-gradient(145deg,rgba(184,237,246,.10),rgba(4,22,34,.42));color:#effcff;padding:0 15px;font:400 13px Vazirmatn,Tahoma,sans-serif;box-shadow:inset 0 1px #fff2,0 10px 24px #0002;outline:none}
+#auth .field input:focus{border-color:#7ce6ec;box-shadow:0 0 0 3px #39c6d222,0 10px 24px #0002}
+#auth .field input::placeholder{color:#7899a4}
+#auth .input-wrap{position:relative}
+#auth .input-wrap input{padding-left:70px}
+#auth .toggle-pass{position:absolute;left:9px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#9cf4f1;font:600 10px Vazirmatn,Tahoma,sans-serif}
+#auth .row-between{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 18px;color:#a8c5ce;font-size:10px}
+#auth .text-btn{color:#9cf4f1;font:600 10px Vazirmatn,Tahoma,sans-serif}
+#auth .submit{width:100%;min-height:50px;border:1px solid #ce faff66;border-radius:13px;color:#06202a;background:linear-gradient(120deg,#d1ffff,#5dd ee7 55%,#25a9be);font:800 13px Vazirmatn,Tahoma,sans-serif;box-shadow:inset 0 1px #fff9,0 12px 30px #36c7d433}
+#auth .message{margin-top:12px}
+#auth .fineprint{margin-top:20px;color:#718f99;font-size:10px;line-height:2;text-align:center}
+#auth .auth-support-note{margin-top:16px;padding:14px;border:1px solid #8de7eb44;border-radius:15px;background:linear-gradient(145deg,rgba(184,237,246,.12),rgba(4,22,34,.48));color:#a8c5ce;text-align:center;font-size:11px;line-height:2}
+#auth .support-link{color:#baffff;font-weight:900;text-decoration:none}
+#auth .auth-panel-foot{display:none}
+#auth .crest-selected,#auth .badge-tools{border:1px solid #8de7eb44;border-radius:14px;background:linear-gradient(145deg,rgba(184,237,246,.12),rgba(4,22,34,.48))}
+@media(max-width:600px){
+ #auth{align-items:start;padding:12px 10px 22px}
+ #auth .auth-shell{margin:auto}
+ #auth .auth-panel-head{padding:22px 15px 8px}
+ #auth .authcard{padding:14px 18px 24px}
+ #auth .form-head h1{font-size:23px}
+ #auth .tabs .tab{min-height:44px}
+}
+
 </style>
 </head>
 <body>
