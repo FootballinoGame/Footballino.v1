@@ -386,6 +386,57 @@ html,body{background:radial-gradient(ellipse at 50% -10%,#14516a 0,transparent 4
 #game .festival,#game .match{border:1px solid #a6f5f055;border-radius:20px;box-shadow:0 14px 30px #0005}
 @media(max-width:430px){#auth{padding:12px 10px 28px}.authcard{margin:1vh auto 12px;padding:18px 15px;border-radius:23px}#auth .badgecard{min-height:108px}#auth .badgecard svg{width:59px;height:66px}}
 @media(min-width:650px){#auth .badgegrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Footballino V15 reference lock: recreate the supplied turquoise glass composition */
+:root{color-scheme:dark;--bg:#061522;--panel:#0b2638;--line:#a6f5f533;--muted:#91aebc;--white:#e8fbff;--lime:#62e8ef;--lime2:#36bccc;--gold:#f2c66d}
+html,body{background:#061522;color:#e8fbff}
+.scene{background:radial-gradient(ellipse at 50% 20%,#17607866,transparent 45%),linear-gradient(180deg,#071827,#06121e 75%,#040c15)}
+.scene:before{background:radial-gradient(ellipse at 12% 13%,#d9ffff18,transparent 17%),radial-gradient(ellipse at 88% 13%,#d9ffff15,transparent 17%),linear-gradient(180deg,transparent 35%,#02091088 100%)}
+.beam{background:linear-gradient(180deg,#b8ffff66,transparent 85%);opacity:.11}
+.pitch{background:repeating-linear-gradient(90deg,#164c4333 0 10%,#0b342d44 10% 20%),linear-gradient(#1a4935,#071c16)}
+main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
+#auth{position:fixed;inset:0;z-index:80;display:none;overflow:auto;padding:20px 12px 30px;background:linear-gradient(#04111ddd,#04111df2),url('./assets/stadium.svg') center/cover;direction:rtl}
+.authcard{width:min(100%,540px);margin:4vh auto 20px;padding:22px;border-radius:26px;background:linear-gradient(145deg,#0e2b3bef,#06131fee);border:1px solid #a6f5f055;box-shadow:0 25px 80px #000a,inset 0 1px #fff2,0 0 45px #25cddd22;backdrop-filter:blur(20px) saturate(145%)}
+.authbrand{text-align:center;color:#f2d38c;font-weight:900;letter-spacing:5px;font-size:clamp(29px,8vw,38px);text-shadow:0 2px #fff4,0 7px 22px #eac66c55}
+.authsub{text-align:center;color:#91b6c4;font-size:9px;letter-spacing:4px;margin:2px 0 22px}
+.form-head{text-align:right;margin-bottom:12px}.form-head .small{font-size:11px;color:#62e8ef;font-weight:700}.form-head h1{font-size:clamp(21px,5vw,26px);line-height:1.5;margin:7px 0;color:#e8fbff;font-weight:900}.form-head p{font-size:12px;color:#91aebc;margin:0;line-height:2}
+#auth .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#020d17;border:1px solid #a6f5f522;border-radius:17px;margin:18px 0 22px}
+#auth .tabs button{padding:12px 10px;min-height:48px;border:0;border-radius:12px;background:transparent;color:#9db9c5;font-size:12px;font-weight:700;box-shadow:none}
+#auth .tabs button.active{background:linear-gradient(110deg,#d9ffff,#6bdde4);color:#06202b;font-weight:900;box-shadow:inset 0 1px #fff,0 5px 18px #32cbd644}
+#auth .field{margin:15px 0}#auth .field label{display:block;color:#d5eff2;font-size:11px;margin-bottom:8px}
+#auth .field input{width:100%;min-height:54px;border:1px solid #9ad9e344;border-radius:15px;background:linear-gradient(145deg,#173544,#071a27);padding:0 16px;color:#efffff;outline:none;font-size:14px}
+#auth .field input:focus{border-color:#8ff0ef;box-shadow:0 0 0 4px #8ff0ef16,0 8px 25px #0004}
+#auth .field input::placeholder{color:#7896a2}
+#auth .input-wrap{display:flex;gap:8px}#auth .input-wrap input{flex:1;min-width:0}
+#auth .toggle-pass{min-width:82px;border:1px solid #9deef044;border-radius:14px;background:linear-gradient(145deg,#1b3b4b,#0a202d);color:#bafaff;padding:0 13px;font-size:12px}
+#auth .row-between{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#9bb9c3;font-size:11px;margin:7px 0 17px}
+#auth .check{display:flex;align-items:center;gap:6px}#auth .check input{accent-color:#62e8ef}
+#auth .text-btn{border:0;background:none;color:#83edf0;font-size:11px;font-weight:700}
+#auth .submit{width:100%;min-height:56px;padding:12px;border:1px solid #c4ffffaa;border-radius:15px;background:linear-gradient(110deg,#d9ffff,#70e8ed 48%,#36bccc);color:#06202b;font-weight:900;font-size:13px;box-shadow:inset 0 1px #fff,0 10px 28px #26d3e544,0 0 22px #35d4e522;transition:.2s}
+#auth .submit:hover{transform:translateY(-2px);filter:brightness(1.06)}#auth .submit:active{transform:scale(.985)}
+#auth .message{font-size:10px;color:#f2c66d;min-height:20px;margin-top:8px;line-height:1.9}
+#auth .fineprint{text-align:center;border-top:1px solid #a6f5f022;padding-top:13px;margin-top:17px;color:#8caebb;font-size:9px;line-height:2.1}
+#auth .auth-support-note{text-align:center;font-size:10px;color:#a6c1ca;margin-top:13px;padding:12px;border:1px solid #a6f5f033;border-radius:15px;background:linear-gradient(135deg,#d9ffff12,#03111c99)}
+#auth .support-link{color:#79f0f0;font-weight:900;text-decoration:none;border-bottom:1px solid #79f0f088}
+#auth .crest-picker{padding:13px;border:1px solid #a6f5f044;border-radius:18px;background:linear-gradient(135deg,#d9ffff13,#071827e8);box-shadow:inset 0 1px #fff2,0 12px 28px #0003;margin:0 0 15px}
+#auth .crest-picker-label{display:block;color:#d5eff2;font-size:11px;margin-bottom:9px}
+#auth .crest-selected{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #a6f5f044;border-radius:15px;background:linear-gradient(135deg,#d9ffff12,#061522cc)}
+#auth #emblemPreview{width:76px;height:82px;display:grid;place-items:center;flex:none;background:transparent;border:0;box-shadow:none}
+#auth #emblemPreview svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px #000a) drop-shadow(0 0 10px #62e8ef44)}
+#auth .crest-selected-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+#auth .crest-selected-copy strong{font-size:11px;color:#e8fbff}#auth .crest-selected-copy small{font-size:9px;color:#91aebc}
+#auth .crest-selected .text-btn{white-space:nowrap;border:1px solid #8de7eb44;border-radius:10px;padding:8px 10px;background:#d9ffff0d}
+#auth .badge-tools{display:flex;gap:7px;margin:10px 0}
+#auth .badge-tools input,#auth .badge-tools select{min-width:0;flex:1;width:50%;height:43px;background:linear-gradient(145deg,#123244,#061522);color:#e8fbff;border:1px solid #a6f5f044;border-radius:12px;padding:0 10px;font-size:11px;outline:none}
+#auth .badgegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:340px;overflow:auto;padding:5px;overscroll-behavior:contain;scrollbar-color:#3b9ca9 #071b28}
+#auth .badgecard{min-width:0;min-height:128px;border:1px solid #a6f5f044;border-radius:16px;background:linear-gradient(145deg,#ffffff14,#0b293bd9 58%,#061522);padding:9px 4px 8px;text-align:center;color:#dffaff;font-size:9px;line-height:1.7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:inset 0 1px #fff2,0 7px 17px #0004;transition:transform .18s,border-color .18s,box-shadow .18s}
+#auth .badgecard svg{width:70px;height:76px;display:block;filter:drop-shadow(0 5px 7px #000a)}
+#auth .badgecard.selected{border:2px solid #f2c66d;background:linear-gradient(145deg,#f2c66d22,#0b293b);box-shadow:0 0 0 2px #f2c66d22,0 0 24px #e9c16a66,inset 0 1px #fff4}
+#auth .badgecard:active{transform:scale(.96)}
+#auth #emailVerify{border:1px solid #a6f5f044!important;border-radius:17px!important;background:linear-gradient(135deg,#d9ffff12,#03111c99)!important}
+#auth #emailCode{background:linear-gradient(145deg,#173544,#071a27)!important;border-color:#9ad9e344!important;border-radius:14px!important;color:#efffff!important}
+@media(max-width:430px){main{padding:12px 10px}#auth{padding:14px 11px 26px}.authcard{margin:2vh auto 16px;padding:19px 17px;border-radius:23px}#auth .badgecard{min-height:118px}#auth .badgecard svg{width:64px;height:70px}}
+@media(min-width:650px){#auth .badgegrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -506,7 +557,36 @@ const categories=['beast','football','royal','nature','cosmic'];
 const names=['اژدهای آذرخش','شاهین سپیده','گرگ سایه','شیر آتشین','ققنوس زرین','عقاب توفان','گوزن کهکشانی','نگهبان دروازه','توپ ستاره‌ای','تاج آهنین','نیزه آبی','پلنگ شب'];
 const colors=[['#d9b45c','#8a421e','#25130e'],['#7de4ee','#14516d','#071d31'],['#e8e2d0','#8d263e','#24101a'],['#86c89c','#16563f','#08271e'],['#bd9cff','#483078','#160e2b'],['#f28a58','#852b22','#250c14']];
 let selectedEmblem=0;
-function crestSVG(i){let c=colors[i%colors.length],shape=i%5;let outer=shape===0?'M50 4 L88 17 L84 62 Q79 84 50 98 Q21 84 16 62 L12 17Z':shape===1?'M50 3 Q90 4 91 42 Q90 78 50 97 Q10 78 9 42 Q10 4 50 3Z':shape===2?'M50 4 L91 30 L78 83 L50 97 L22 83 L9 30Z':shape===3?'M50 4 L88 22 L78 70 L50 96 L22 70 L12 22Z':'M50 4 C90 5 95 25 85 61 L50 97 L15 61 C5 25 10 5 50 4Z';let sym=['♞','🦅','🐺','🦁','🔥','⚡','🦌','🛡️','⚽','♛','⚔','🐆'][i%12];return `<svg viewBox="0 0 100 105" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="a${i}" x2="1" y2="1"><stop stop-color="${c[0]}"/><stop offset=".48" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient><filter id="s${i}"><feGaussianBlur stdDeviation="2"/></filter></defs><path d="${outer}" fill="#000" opacity=".6" transform="translate(0 3)"/><path d="${outer}" fill="url(#a${i})" stroke="${c[0]}" stroke-width="4"/><path d="${outer}" fill="none" stroke="#fff9" stroke-width="1.5" transform="translate(0 0) scale(.86) translate(8 8)"/><path d="M50 14 L80 29 L74 62 L50 85 L26 62 L20 29Z" fill="${c[2]}" stroke="${c[0]}" stroke-width="1.5"/><text x="50" y="61" text-anchor="middle" font-size="${i%3===0?37:33}" fill="${c[0]}" stroke="#fff6" stroke-width=".7">${sym}</text><path d="M25 75 Q50 87 75 75" fill="none" stroke="${c[0]}" stroke-width="2"/><circle cx="50" cy="12" r="3" fill="#fff5"/></svg>`}function badgeName(i){return names[i%names.length]+' · '+String(i+1).padStart(3,'0')}
+function crestSVG(i){
+ const palettes=[['#f5d477','#a96b2c','#24150d'],['#8cf2f1','#218ba0','#082c3c'],['#e9b5c5','#a94c68','#2b1220'],['#9be0b5','#32896c','#092c25'],['#c6a6ff','#7653bd','#21113d'],['#ffad78','#bd5736','#351318'],['#a8d7ff','#3979b5','#101f3c'],['#e9e5d7','#8c8d92','#252a31']];
+ const c=palettes[(i*7+Math.floor(i/5))%palettes.length],shape=i%6;
+ const shields=[
+ 'M50 4 L88 17 L84 59 Q80 82 50 99 Q20 82 16 59 L12 17Z',
+ 'M50 3 Q89 5 91 39 Q92 75 50 99 Q8 75 9 39 Q11 5 50 3Z',
+ 'M50 4 L91 29 L79 78 L50 99 L21 78 L9 29Z',
+ 'M50 3 L86 20 L80 68 L50 99 L20 68 L14 20Z',
+ 'M50 4 C82 3 94 23 85 59 L50 99 L15 59 C6 23 18 3 50 4Z',
+ 'M50 4 L94 24 L83 72 L50 98 L17 72 L6 24Z'
+ ];
+ const icons=[
+ '<path d="M31 70c2-7 8-11 13-13l-4-9 5-12 8 4 2 10 8 7-3 9-10 2-5 10H34z" fill="currentColor"/><path d="m43 38-5-9 7 3 5-7 4 11M57 44l9-5-2 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="43" r="1.8" fill="#fff"/>',
+ '<path d="M18 61Q33 49 43 29l8 13 19-9-9 17 13 9-20-2-12 18-3-17z" fill="currentColor"/><path d="m47 43 8 5-9 2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="m43 30-7-13 17 9" fill="currentColor"/>',
+ '<path d="M22 43 15 27l18 8 17-13 18 13 17-8-7 18 2 19-13 13H33L20 64z" fill="currentColor"/><path d="m35 53 5 3m20-3-5 3M43 68l7 4 7-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="m35 39 7 4m16-4-7 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+ '<path d="M50 22 62 30 75 28 72 43 80 54 67 61 62 77 50 70 38 77 33 61 20 54 28 43 25 28 38 30z" fill="currentColor"/><path d="M35 48q6-7 12 0m6 0q6-7 12 0M43 61q7 6 14 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M47 48v3m6-3v3" stroke="#fff" stroke-width="3"/>',
+ '<path d="M53 18c4 15-10 18-7 30 2 6 9 7 12 2 7 12-1 25-13 25-13 0-20-11-15-23 4-10 15-16 13-34 7 5 10 11 10 17 7-4 9-10 7-17z" fill="currentColor"/><path d="M49 49c-7 8-6 15 1 19 8-5 8-13-1-19z" fill="#fff8"/>',
+ '<path d="m55 13-25 37h17l-5 34 29-43H53z" fill="currentColor"/><path d="m55 13-25 37h17l-5 34" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+ '<path d="M50 19 63 29 72 28 70 42 79 53 67 61 62 78 50 70 38 78 33 61 21 53 30 42 28 28 38 29z" fill="currentColor"/><path d="M50 30v36m-12-19h24M39 37l22 24m0-24L39 61" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#fff"/>',
+ '<path d="M50 24 74 34v18c0 16-10 25-24 32-14-7-24-16-24-32V34z" fill="currentColor"/><path d="m50 37 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff"/>',
+ '<circle cx="50" cy="52" r="25" fill="none" stroke="currentColor" stroke-width="5"/><path d="m35 32 12 2 7 10-8 9-14-4zm22 2 9-2 9 13-8 10-12-4zm-12 21 10-8 12 8-5 16H39z" fill="currentColor" stroke="#fff" stroke-width="1.5"/>',
+ '<path d="m20 38 7-18 15 11 8-18 8 18 15-11 7 18-5 33H25z" fill="currentColor"/><path d="M26 73h48M31 80h38" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="22" r="3" fill="#fff"/><circle cx="50" cy="15" r="3" fill="#fff"/><circle cx="73" cy="22" r="3" fill="#fff"/>',
+ '<path d="m28 25 44 48M72 25 28 73" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="m23 20 10 4-8 8zm54 0-10 4 8 8zM23 78l10-4-8-8zm54 0-10-4 8-8z" fill="currentColor"/><path d="M50 18v64" stroke="#fff" stroke-width="2" opacity=".8"/>',
+ '<path d="M50 20 65 29 78 43 70 64 50 79 30 64 22 43 35 29z" fill="currentColor"/><circle cx="50" cy="50" r="17" fill="none" stroke="#fff" stroke-width="3"/><path d="m36 39 14-8 14 8 5 16-19 13-19-13z" fill="none" stroke="#fff" stroke-width="2"/>'
+ ];
+ const outer=shields[shape],icon=icons[(i*5+Math.floor(i/12))%icons.length];
+ const id='crest'+i;
+ return '<svg viewBox="0 0 100 108" role="img" aria-label="نشان باشگاه" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c[0]+'"/><stop offset=".48" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></linearGradient><linearGradient id="'+id+'m" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><filter id="'+id+'s" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><path d="'+outer+'" transform="translate(0 4)" fill="#000" opacity=".65" filter="url(#'+id+'s)"/><path d="'+outer+'" fill="url(#'+id+'g)" stroke="'+c[0]+'" stroke-width="3.5"/><path d="'+outer+'" transform="translate(0 0) scale(.88) translate(6.8 7.3)" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="1.7"/><path d="M50 15 78 29 73 62 50 86 27 62 22 29Z" fill="'+c[2]+'" stroke="'+c[0]+'" stroke-width="1.8"/><path d="M50 19 73 31 69 60 50 80 31 60 27 31Z" fill="url(#'+id+'m)" stroke="#fff" stroke-opacity=".22"/><g color="'+c[0]+'" stroke="'+c[0]+'" stroke-linejoin="round" stroke-linecap="round">'+icon+'</g><path d="M27 79Q50 91 73 79" fill="none" stroke="'+c[0]+'" stroke-width="2.2"/><path d="M34 87 50 94 66 87" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3"/><circle cx="50" cy="12" r="3" fill="#fff" stroke="'+c[0]+'" stroke-width="1"/></svg>';
+}
+function badgeName(i){return names[i%names.length]+' · '+String(i+1).padStart(3,'0')}
 function badgeCat(i){return categories[i%5]}
 function renderSelectedCrest(i){emblemPreview.innerHTML=crestSVG(i);document.getElementById('crestSelectedName').textContent=badgeName(i)}
 function renderCrests(){
