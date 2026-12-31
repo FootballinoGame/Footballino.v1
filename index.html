@@ -91,6 +91,9 @@ main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:cent
  .tabs{margin-bottom:21px}
 }
 @media(max-height:760px) and (max-width:760px){main{align-items:start}.auth{margin:4px auto}.visual{min-height:160px}.form-side{padding-top:20px;padding-bottom:20px}}
+
+/* AUTH SUPPORT LINK + CONTACT PANEL */
+.auth-support-note{margin:15px auto 0;max-width:390px;text-align:center;color:#84939b;font-size:11px;line-height:2.05}.support-link{border:0;padding:0 2px;background:none;color:#c8f36a;font:inherit;font-weight:900;text-decoration:underline;text-decoration-color:rgba(200,243,106,.55);text-underline-offset:4px;cursor:pointer}.support-link:hover{color:#e2ff9c}.support-panel[hidden]{display:none}.support-panel{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(2,7,12,.78);backdrop-filter:blur(9px)}.support-card{position:relative;width:min(100%,390px);padding:30px 24px 25px;text-align:center;border:1px solid rgba(200,243,106,.25);border-radius:22px;background:linear-gradient(145deg,#172832,#0b141c);box-shadow:0 24px 80px #0009}.support-close{position:absolute;top:10px;left:14px;border:0;background:none;color:#9aabb2;font-size:27px;cursor:pointer}.support-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border-radius:15px;background:rgba(200,243,106,.12);color:#c8f36a;font-size:25px}.support-card h2{margin:0 0 9px;color:#f1f6f3;font-size:20px}.support-card p{margin:0 auto 16px;max-width:300px;color:#aab8bd;font-size:12px;line-height:2}.support-email{display:block;padding:12px 10px;border:1px solid rgba(200,243,106,.28);border-radius:11px;background:rgba(200,243,106,.07);color:#d6fa8c;font-size:13px;font-weight:800;direction:ltr}.support-caption{display:block;margin-top:13px;color:#71838c;font-size:10px}
 </style>
 </head>
 <body>
@@ -131,7 +134,18 @@ main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:cent
    <button id="verifyEmailBtn" type="button" class="submit" style="width:100%;margin-top:11px">تأیید ایمیل و ساخت باشگاه</button>
    <button id="resendEmailBtn" type="button" class="text-btn" style="width:100%;margin-top:10px">ارسال دوباره کد</button>
   </div>
-  <div class="fineprint">با ورود یا ثبت‌نام، آماده شروع مسیر مدیریت باشگاهت می‌شوی.<br>فوتبالینو؛ هر تصمیم، بخشی از تاریخ باشگاه توست.</div>
+  <div class="fineprint">با ورود یا ساخت تیم، مسیر مدیریت باشگاهت آغاز می‌شود.<br>فوتبالینو؛ هر تصمیم، بخشی از تاریخ باشگاه توست.</div>
+  <div class="auth-support-note">در مسیر ساخت تیمت به مشکلی برخوردی؟ با <button type="button" id="openSupport" class="support-link">پشتیبانی</button> فوتبالینو در ارتباط باش تا کمکت کنیم.</div>
+  <div id="supportPanel" class="support-panel" hidden role="dialog" aria-modal="true" aria-labelledby="supportTitle">
+   <div class="support-card">
+    <button type="button" id="closeSupport" class="support-close" aria-label="بستن">×</button>
+    <div class="support-icon">✦</div>
+    <h2 id="supportTitle">همراهت هستیم!</h2>
+    <p>اگر هنگام ورود یا ساخت تیمت مشکلی پیش آمده، از طریق ایمیل رسمی فوتبالینو با ما در ارتباط باش.</p>
+    <a class="support-email" href="mailto:Footballino.Support@gmail.com">Footballino.Support@gmail.com</a>
+    <span class="support-caption">تیم پشتیبانی فوتبالینو</span>
+   </div>
+  </div>
  </div>
 </section>
 </main>
@@ -241,6 +255,11 @@ function setMode(next){
 loginTab.addEventListener('click',()=>setMode('login'));
 registerTab.addEventListener('click',()=>setMode('register'));
 document.getElementById('togglePass').addEventListener('click',e=>{const show=password.type==='password';password.type=show?'text':'password';e.currentTarget.textContent=show?'مخفی':'نمایش'});
+const supportPanel=document.getElementById('supportPanel');
+document.getElementById('openSupport').addEventListener('click',()=>{supportPanel.hidden=false;document.getElementById('closeSupport').focus()});
+document.getElementById('closeSupport').addEventListener('click',()=>{supportPanel.hidden=true;document.getElementById('openSupport').focus()});
+supportPanel.addEventListener('click',e=>{if(e.target===supportPanel)supportPanel.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!supportPanel.hidden)supportPanel.hidden=true});
 document.getElementById('forgot').addEventListener('click',async()=>{
  const email=document.getElementById('email').value.trim();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg('ابتدا ایمیل معتبرت را وارد کن.');return}
