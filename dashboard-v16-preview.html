@@ -261,7 +261,7 @@
 
 
 /* COMPACT PROFILE LAYOUT */
-#profile.profile-wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+#profile.active.profile-wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
 #profile .profile-top,#profile .profile-union,#profile .profile-section:nth-of-type(2),#profile .profile-section:nth-of-type(3),#profile .profile-section:last-of-type,#profile>.profile-meta{grid-column:1/-1}
 #profile .profile-top{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 12px}
 #profile .profile-crest{width:62px;height:68px}
@@ -306,7 +306,7 @@
 #profile .profile-history-row small{font-size:8px}
 #profile>.profile-meta{display:none}
 @media(max-width:430px){
- #profile.profile-wrap{gap:7px}
+ #profile.active.profile-wrap{gap:7px}
  #profile .profile-top{grid-template-columns:minmax(0,1fr) auto;padding:9px}
  #profile .profile-crest{width:52px;height:58px}
  #profile .profile-side{grid-template-columns:1fr;min-width:82px}
@@ -320,7 +320,7 @@
 
 
 /* CINEMATIC CLUB PROFILE — visual overhaul */
-#profile.profile-wrap{
+#profile.active.profile-wrap{
  position:relative;isolation:isolate;gap:11px;
  padding:10px 9px 16px;border-radius:24px;overflow:hidden;
  background:radial-gradient(ellipse at 12% 8%,#7e172c44,transparent 34%),radial-gradient(ellipse at 88% 25%,#b17a2830,transparent 32%),linear-gradient(180deg,#03070df2,#07101cf5 55%,#03070df7);
@@ -374,7 +374,7 @@
 #profile .profile-section:nth-child(3){animation-delay:.1s}
 @keyframes cinematicRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(max-width:430px){
- #profile.profile-wrap{padding:7px 6px 13px;border-radius:19px}
+ #profile.active.profile-wrap{padding:7px 6px 13px;border-radius:19px}
  #profile .profile-top{min-height:115px}
  #profile .profile-crest{width:59px;height:65px}
  #profile .profile-name{font-size:17px}
@@ -383,7 +383,7 @@
 
 
 /* FOOTBALLINO NEXT-GEN VISUAL SYSTEM */
-#profile.profile-wrap{
+#profile.active.profile-wrap{
  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;
  padding:14px 10px 20px;border:1px solid #a8bdd22b;border-radius:26px;
  background:
@@ -480,7 +480,7 @@
 #profile .profile-history-row{border-radius:12px!important;border:1px solid #ffffff1d!important;
  background:linear-gradient(100deg,#1c2a3e,#0b111c)!important}
 @media(max-width:600px){
- #profile.profile-wrap{gap:9px;padding:9px 7px 15px;border-radius:19px}
+ #profile.active.profile-wrap{gap:9px;padding:9px 7px 15px;border-radius:19px}
  #profile>.profile-top{min-height:0;padding:12px!important;border-radius:16px!important}
  #profile .profile-crest{width:67px;height:74px}
  #profile .profile-identity{gap:9px}
@@ -668,6 +668,10 @@
 <section id="store" class="page"><div class="panel glass store-placeholder"><div style="font-size:42px;margin-bottom:12px">🛒</div><div class="eyebrow">FOOTBALLINO STORE</div><h2>فروشگاه فوتبالینو</h2><p class="muted">صفحه فروشگاه آماده است؛ طراحی و امکانات آن در مرحله بعدی اضافه می‌شود.</p></div></section>
 <section id="settings" class="page">
   <div class="panel glass"><h2>⚙️ تنظیمات باشگاه</h2><p class="muted">مدیریت هویت و ظاهر باشگاه</p><div class="rowitem">حساب کاربری <b>مدیریت</b></div></div>
+  <div class="panel glass"><h3>🏷️ هویت باشگاه</h3><div class="field"><label for="settingsClubName">نام باشگاه</label><input id="settingsClubName" maxlength="24" placeholder="نام جدید باشگاه"></div><div class="field"><label for="settingsBadgeId">شماره نشان باشگاه (۰ تا ۱۹۹)</label><input id="settingsBadgeId" type="number" min="0" max="199" value="0"></div><button class="primary" type="button" onclick="saveClubIdentity()">ذخیره نام و نشان باشگاه</button></div>
+  <div class="panel glass"><h3>🔔 اعلان و هشدار</h3><div class="rowitem"><span>اعلان ۱۵ دقیقه پیش از شروع مسابقه</span><label style="display:flex;align-items:center;gap:8px"><input id="matchNotifications" type="checkbox" onchange="saveMatchNotifications(this.checked)"> فعال</label></div><p class="muted">این انتخاب فعلاً روی همین دستگاه ذخیره می‌شود؛ ارسال اعلان واقعی به سرویس اعلان سرور نیاز دارد.</p></div>
+  <div class="panel glass"><h3>🔐 تغییر رمز عبور</h3><div class="field"><label for="settingsNewPassword">رمز عبور جدید</label><input id="settingsNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="حداقل ۸ نویسه"></div><div class="field"><label for="settingsRepeatPassword">تکرار رمز عبور جدید</label><input id="settingsRepeatPassword" type="password" minlength="8" autocomplete="new-password" placeholder="تکرار رمز جدید"></div><button class="primary" type="button" onclick="changeAccountPassword()">ثبت رمز جدید</button></div>
+  <div class="panel glass"><h3>🚪 نشست‌های فعال</h3><p class="muted">با این کار همه نشست‌های ورود، از جمله همین دستگاه، باطل می‌شوند و از حساب خارج خواهی شد.</p><button class="primary" type="button" style="background:linear-gradient(100deg,#ffb2a7,#e65c61);border-color:#ffb2a7;color:#351016" onclick="revokeAllSessions()">حذف همه نشست‌های فعال</button></div>
   <div class="kit-lab">
    <div class="eyebrow">FOOTBALLINO KIT STUDIO</div><h2 style="margin:5px 0;font-size:17px">🎽 طراحی لباس تیم</h2>
    <p class="muted">لباس اختصاصی باشگاهت را بساز؛ هر لباس تنظیمات مستقل خودش را دارد.</p>
@@ -796,7 +800,7 @@ async function loadOwnClubProfile(userId){
  $('profileJoinedBottom').textContent=profileDate(club.created_at);
  $('profileAbout').textContent=(p.about||'').trim()||'هنوز بیوگرافی برای باشگاه ثبت نشده است. از قسمت تنظیمات می‌توانی آن را اضافه کنی.';
  $('profileAbout').classList.toggle('profile-about-empty',!String(p.about||'').trim());
- $('settingsClubAbout').value=p.about||'';
+ $('settingsClubAbout').value=p.about||'';$('settingsClubName').value=name;$('settingsBadgeId').value=Number(p.badge_id??String(club.emblem||'').split('|').pop())||0;
  updateAboutCounter();
  $('profileLeagueTitles').textContent=profileNum(p.league_titles);
  $('profileLeagueRunners').textContent=profileNum(p.league_runner_ups);
@@ -869,6 +873,19 @@ function renderKit(){
 function saveKitDesign(){try{localStorage.setItem('footballinoKitDesigns',JSON.stringify(kitDesigns));savedKitDesigns=JSON.parse(JSON.stringify(kitDesigns));toast('طرح لباس‌ها روی این دستگاه ذخیره شد.')}catch(e){toast('ذخیره‌سازی در این دستگاه انجام نشد.')} }
 function resetKitDesign(){kitDesigns=JSON.parse(JSON.stringify(savedKitDesigns));renderKitControls();toast('به آخرین طرح ذخیره‌شده برگشتی.')}
 
+function saveMatchNotifications(enabled){try{localStorage.setItem('footballinoMatchNotifications',enabled?'1':'0');toast(enabled?'اعلان مسابقه فعال شد.':'اعلان مسابقه غیرفعال شد.')}catch(e){toast('ذخیره تنظیم اعلان انجام نشد.')}}
+async function saveClubIdentity(){
+ const user=(await sb.auth.getUser()).data.user;if(!user){toast('ابتدا وارد حساب شو.');return}
+ const name=$('settingsClubName').value.trim(),badge=Number($('settingsBadgeId').value);
+ if(!isValidClubName(name)){toast('نام باید با حرف شروع شود و حداقل ۲ نویسه داشته باشد.');return}
+ if(!Number.isInteger(badge)||badge<0||badge>199){toast('شماره نشان باید بین ۰ تا ۱۹۹ باشد.');return}
+ const btn=$('settingsClubName').closest('.panel').querySelector('button');btn.disabled=true;btn.textContent='در حال ذخیره...';
+ try{const p=await sb.from('club_profiles').upsert({user_id:user.id,club_name:name,badge_id:badge,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(p.error)throw p.error;const c=await sb.from('clubs').update({name:name}).eq('owner_id',user.id);if(c.error)throw c.error;setClub(name);$('profileClub').textContent=name;$('ownProfileCrest').innerHTML=crestSVG(badge);toast('نام و نشان باشگاه ذخیره شد.')}
+ catch(e){console.error('save club identity',e);toast(authErrorFa(e))}
+ finally{btn.disabled=false;btn.textContent='ذخیره نام و نشان باشگاه'}
+}
+async function changeAccountPassword(){const a=$('settingsNewPassword').value,b=$('settingsRepeatPassword').value;if(a.length<8){toast('رمز جدید باید حداقل ۸ نویسه باشد.');return}if(a!==b){toast('تکرار رمز عبور مطابقت ندارد.');return}try{const {error}=await sb.auth.updateUser({password:a});if(error)throw error;$('settingsNewPassword').value='';$('settingsRepeatPassword').value='';toast('رمز عبور با موفقیت تغییر کرد.')}catch(e){toast(authErrorFa(e))}}
+async function revokeAllSessions(){if(!confirm('همه نشست‌های فعال، از جمله همین دستگاه، حذف شوند؟'))return;try{const {error}=await sb.auth.signOut({scope:'global'});if(error)throw error;$('game').style.display='none';$('bottom').style.display='none';$('auth').style.display='block';authMode('login');toast('همه نشست‌ها باطل شدند؛ دوباره وارد شو.')}catch(e){toast(authErrorFa(e))}}
 function updateAboutCounter(){
  const el=$('settingsClubAbout'),counter=$('aboutCharCount');if(!el||!counter)return;
  counter.textContent=profileNum(el.value.length)+' از ۳۰۰ نویسه';
@@ -988,6 +1005,6 @@ window.addEventListener('online',()=>{if($('loadError'))startLoading()});
 window.addEventListener('offline',()=>{if(!$('loading').classList.contains('out'))loadingError('ارتباط با دنیای فوتبال قطع شده!','اینترنتت را بررسی کن تا دوباره به فوتبالینو متصل شویم.')});
 sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){let np=prompt('رمز عبور جدید (حداقل ۸ نویسه):');if(np&&np.length>=8)sb.auth.updateUser({password:np}).then(({error})=>toast(error?authErrorFa(error):'رمز عبور با موفقیت تغییر کرد.'))}});
 $('settingsClubAbout')?.addEventListener('input',updateAboutCounter);
-renderBadges();renderKitControls();startLoading();
+renderBadges();renderKitControls();$('matchNotifications').checked=localStorage.getItem('footballinoMatchNotifications')==='1';startLoading();
 setInterval(updateCountdown,1000);
 </script></body></html>
