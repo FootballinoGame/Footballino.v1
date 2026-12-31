@@ -163,7 +163,7 @@ function openPage(id){
  if(id==='club') id='dashboard';
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  $(id)?.classList.add('active');
- const clubPages=['dashboard','competitions','lineup','training','transfers','assets','profile','settings','stadium','coach','doctor','publicchat','store'];
+ const clubPages=['dashboard','competitions','lineup','training','transfers','assets','profile','settings','stadium','coach','doctor','publicchat','support','history','store'];
  const parent=clubPages.includes(id)?'club':id;
  document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('active',n.getAttribute('onclick')?.includes("'"+parent+"'")));
  document.querySelectorAll('#clubDashboardNav button').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick')?.includes("'"+id+"'")));
@@ -183,6 +183,8 @@ function gameHTML(g,i){return `<button class="game game-button" type="button" on
 function renderGames(){ $('recent').innerHTML=games.slice(0,3).map((g,i)=>gameHTML(g,i)).join('');$('allgames').innerHTML=games.map((g,i)=>gameHTML(g,i)).join('');}
 function showGameDetails(i){const g=games[i];if(!g)return;$('matchDetailsTitle').textContent=g.home+' '+g.score+' '+g.away;$('matchDetailsMeta').textContent=g.date+' · '+g.time+' · '+g.type;$('matchScorers').innerHTML=g.scorers.map(x=>'<div class="rowitem">'+x+'</div>').join('');$('matchAssists').innerHTML=g.assists.map(x=>'<div class="rowitem">'+x+'</div>').join('');$('matchEvents').innerHTML=g.events.map(x=>'<div class="rowitem">'+x+'</div>').join('');$('matchDetails').classList.add('show');}
 function closeGameDetails(){$('matchDetails').classList.remove('show');}
+while(games.length<20){const n=games.length;const opponents=['گرگ‌های شمال','شاهین شرق','فولاد کوهستان','ستاره‌سازان','دریای جنوب'];const scores=['۱ - ۰','۰ - ۰','۲ - ۱','۱ - ۲','۳ - ۲'];const outcomes=['برد','مساوی','برد','باخت','برد'];const types=['لیگ','دوستانه','حذفی'];const day=String(18-(n-3)).padStart(2,'0');games.push({home:'شیران شرقی',away:opponents[n%opponents.length],score:scores[n%5],result:outcomes[n%5],date:'۱۴۰۵/۰۹/'+day,time:'۱۷:۰۰',type:types[n%3],scorers:['بازیکن نمونه · دقیقه ۳۵'],assists:['بازیکن نمونه'],events:['دقیقه ۳۵ · گل نمونه']});}
+renderGames();
 function togglePass(id,b){let e=$(id);e.type=e.type==='password'?'text':'password';b.textContent=e.type==='password'?'نمایش':'مخفی'}
 function authMode(mode){$('loginForm').classList.toggle('hidden',mode!=='login');$('registerForm').classList.toggle('hidden',mode!=='register');$('loginTab').classList.toggle('active',mode==='login');$('registerTab').classList.toggle('active',mode==='register');$('authtitle').textContent=mode==='login'?'ورود به فوتبالینو':'ساخت باشگاه';$('authdesc').textContent=mode==='login'?'به مسیر مدیریت باشگاهت برگرد.':'نام و نشان اختصاصی باشگاهت را انتخاب کن.';$('loginMsg').textContent='';$('regMsg').textContent=''}
 function authErrorFa(err){let m=(err&&err.message||'').toLowerCase();if(m.includes('invalid login credentials'))return 'ایمیل یا رمز عبور درست نیست.';if(m.includes('email not confirmed'))return 'ابتدا ایمیلت را تأیید کن.';if(m.includes('already registered'))return 'این ایمیل قبلاً ثبت شده؛ وارد حساب شو.';if(m.includes('fetch')||m.includes('network'))return 'ارتباط با سرور برقرار نشد؛ اینترنت را بررسی کن.';return (err&&err.message)||'عملیات انجام نشد؛ دوباره تلاش کن.'}
