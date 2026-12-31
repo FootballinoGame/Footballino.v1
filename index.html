@@ -63,6 +63,14 @@ main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:cent
    <button class="submit" id="submitBtn" type="submit">ورود به فوتبالینو <span aria-hidden="true">←</span></button>
    <div class="message" id="message" role="status" aria-live="polite"></div>
   </form>
+  <div id="emailVerify" style="display:none;margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(200,243,106,.05)">
+   <div style="font-weight:800;font-size:13px;margin-bottom:6px">تأیید ایمیل</div>
+   <p style="font-size:11px;color:var(--muted);line-height:1.9;margin:0 0 12px">کد تأیید ارسال‌شده به ایمیلت را وارد کن.</p>
+   <label for="emailCode" style="display:block;font-size:11px;margin-bottom:7px">کد تأیید</label>
+   <input id="emailCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="کد ایمیل" style="width:100%;height:46px;border-radius:10px;border:1px solid var(--line);background:#101a20;color:white;padding:0 12px;direction:ltr;text-align:center;letter-spacing:5px;font-size:18px">
+   <button id="verifyEmailBtn" type="button" class="submit" style="width:100%;margin-top:11px">تأیید ایمیل و ساخت باشگاه</button>
+   <button id="resendEmailBtn" type="button" class="text-btn" style="width:100%;margin-top:10px">ارسال دوباره کد</button>
+  </div>
   <div class="fineprint">با ورود یا ثبت‌نام، آماده شروع مسیر مدیریت باشگاهت می‌شوی.<br>فوتبالینو؛ هر تصمیم، بخشی از تاریخ باشگاه توست.</div>
  </div>
 </section>
@@ -129,11 +137,98 @@ window.addEventListener('online',()=>{if(loadError.style.display==='block'&&!ret
 boot();
 const loginTab=document.getElementById('loginTab'),registerTab=document.getElementById('registerTab'),title=document.getElementById('formTitle'),subtitle=document.getElementById('formSubtitle'),submit=document.getElementById('submitBtn'),options=document.getElementById('loginOptions'),password=document.getElementById('password'),message=document.getElementById('message');let mode='login';
 const teamNameField=document.getElementById('teamNameField'),teamName=document.getElementById('teamName');
-function setMode(next){mode=next;const login=mode==='login';loginTab.classList.toggle('active',login);registerTab.classList.toggle('active',!login);title.textContent=login?'ورود به حساب کاربری':'ساخت حساب و باشگاه';subtitle.textContent=login?'برای ادامه، اطلاعات حساب خود را وارد کن.':'اطلاعات حساب و نام فارسی باشگاهت را وارد کن.';submit.innerHTML=login?'ورود به فوتبالینو <span aria-hidden="true">←</span>':'ساخت حساب و باشگاه <span aria-hidden="true">←</span>';options.style.display=login?'flex':'none';teamNameField.style.display=login?'none':'block';teamName.required=!login;password.autocomplete=login?'current-password':'new-password';message.textContent=''}
-loginTab.addEventListener('click',()=>setMode('login'));registerTab.addEventListener('click',()=>setMode('register'));
+const verifyPanel=document.getElementById('emailVerify'),emailCode=document.getElementById('emailCode'),verifyBtn=document.getElementById('verifyEmailBtn'),resendBtn=document.getElementById('resendEmailBtn');
+const SUPABASE_URL='https://mstifsraunfsnuxyhgpi.supabase.co';
+const SUPABASE_KEY='sb_publishable_W5ndTOeNJYI3PfSKk81Sgw_CVYuG3l4';
+const authHeaders={'apikey':SUPABASE_KEY,'Content-Type':'application/json'};
+let pendingEmail='';
+const msg=t=>{message.textContent=t};
+async function api(path,body,token){
+ const res=await fetch(SUPABASE_URL+path,{method:body?'POST':'GET',headers:{...authHeaders,...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok){const e=new Error(data.msg||data.message||data.error_description||'ارتباط با سرور ناموفق بود.');e.code=data.code||data.error_code||'';throw e}
+ return data;
+}
+function setBusy(b,label){submit.disabled=b;submit.textContent=b?label:(mode==='login'?'ورود به فوتبالینو':'ساخت حساب و باشگاه')}
+function setMode(next){
+ mode=next;const login=mode==='login';
+ loginTab.classList.toggle('active',login);registerTab.classList.toggle('active',!login);
+ title.textContent=login?'ورود به حساب کاربری':'ساخت حساب و باشگاه';
+ subtitle.textContent=login?'برای ادامه، اطلاعات حساب خود را وارد کن.':'ایمیل، رمز عبور و نام فارسی باشگاهت را وارد کن.';
+ submit.innerHTML=login?'ورود به فوتبالینو <span aria-hidden="true">←</span>':'ساخت حساب و باشگاه <span aria-hidden="true">←</span>';
+ options.style.display=login?'flex':'none';teamNameField.style.display=login?'none':'block';teamName.required=!login;
+ password.autocomplete=login?'current-password':'new-password';verifyPanel.style.display='none';msg('');
+}
+loginTab.addEventListener('click',()=>setMode('login'));
+registerTab.addEventListener('click',()=>setMode('register'));
 document.getElementById('togglePass').addEventListener('click',e=>{const show=password.type==='password';password.type=show?'text':'password';e.currentTarget.textContent=show?'مخفی':'نمایش'});
-document.getElementById('forgot').addEventListener('click',()=>{message.textContent='بازیابی رمز عبور در مرحله اتصال سامانه حساب کاربری فعال می‌شود.'});
-document.getElementById('authForm').addEventListener('submit',e=>{e.preventDefault();const email=document.getElementById('email').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){message.textContent='لطفاً یک آدرس ایمیل معتبر وارد کن.';return}if(password.value.length<8){message.textContent='رمز عبور باید حداقل ۸ کاراکتر باشد.';return}if(mode==='register'){const name=teamName.value.trim();if(!name){message.textContent='نام باشگاه را وارد کن.';return}if(!/^[\u0600-\u06FF\u200c\s]+$/.test(name)){message.textContent='نام باشگاه باید فقط با حروف فارسی نوشته شود.';return}}message.textContent='صفحه آزمایشی آماده است؛ اتصال امن ورود، ثبت‌نام و ساخت باشگاه در مرحله بعد انجام می‌شود.'});
+document.getElementById('forgot').addEventListener('click',async()=>{
+ const email=document.getElementById('email').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg('ابتدا ایمیل معتبرت را وارد کن.');return}
+ try{await api('/auth/v1/recover',{email});msg('اگر این ایمیل حساب داشته باشد، لینک بازیابی رمز برایش ارسال می‌شود.')}
+ catch(e){msg(e.message)}
+});
+function pendingStore(){return {email:pendingEmail,club:teamName.value.trim()}}
+async function createClub(accessToken,user){
+ const name=(localStorage.getItem('footballino_pending_club')||user?.user_metadata?.club_name||'').trim();
+ if(!name)throw new Error('ایمیل تأیید شد؛ برای تکمیل ساخت باشگاه، دوباره با همین حساب وارد شو و نام باشگاه را ثبت کن.');
+ const res=await fetch(SUPABASE_URL+'/rest/v1/clubs',{method:'POST',headers:{...authHeaders,Authorization:'Bearer '+accessToken,Prefer:'return=representation'},body:JSON.stringify({owner_id:user.id,name})});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok){if(data.code==='23505'||/duplicate key/i.test(data.message||'')){if((data.message||'').includes('owner_id'))throw new Error('برای این حساب قبلاً باشگاه ساخته شده است.');throw new Error('این نام باشگاه قبلاً ثبت شده؛ نام دیگری انتخاب کن.')}throw new Error(data.message||'ساخت باشگاه انجام نشد.')}
+ localStorage.removeItem('footballino_pending_club');
+ verifyPanel.style.display='none';
+ msg('ایمیل تأیید شد و باشگاه «'+name+'» با موفقیت ساخته شد. ورود به بخش بازی آماده است.');
+}
+document.getElementById('authForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const email=document.getElementById('email').value.trim().toLowerCase();
+ const pass=password.value;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg('لطفاً یک آدرس ایمیل معتبر وارد کن.');return}
+ if(pass.length<8){msg('رمز عبور باید حداقل ۸ کاراکتر باشد.');return}
+ if(mode==='register'){
+  const name=teamName.value.trim();
+  if(!/^[\u0600-\u06FF\u200c\s]{3,32}$/.test(name)){msg('نام باشگاه باید ۳ تا ۳۲ نویسه و فقط شامل حروف فارسی باشد.');return}
+  pendingEmail=email;localStorage.setItem('footballino_pending_club',name);setBusy(true,'در حال ساخت حساب...');
+  try{
+   const data=await api('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email,password:pass,data:{club_name:name}});
+   if(data.session?.access_token){await createClub(data.session.access_token,data.user);return}
+   verifyPanel.style.display='block';emailCode.focus();msg('حساب ثبت شد. ایمیلت را بررسی و کد تأیید را وارد کن. اگر ایمیل به‌صورت لینک ارسال شد، همان لینک را باز کن.');
+  }catch(err){msg(err.message);localStorage.removeItem('footballino_pending_club')}
+  finally{setBusy(false)}
+ }else{
+  setBusy(true,'در حال ورود...');
+  try{
+   const data=await api('/auth/v1/token?grant_type=password',{email,password:pass});
+   const user=data.user;
+   if(!user?.email_confirmed_at){msg('ابتدا ایمیلت را تأیید کن.');return}
+   const q=await fetch(SUPABASE_URL+'/rest/v1/clubs?select=id,name&owner_id=eq.'+encodeURIComponent(user.id),{headers:{...authHeaders,Authorization:'Bearer '+data.access_token}});
+   const clubs=await q.json().catch(()=>[]);
+   if(!q.ok)throw new Error('دریافت اطلاعات باشگاه ناموفق بود.');
+   if(clubs.length)msg('ورود موفق بود. خوش آمدی؛ باشگاه «'+clubs[0].name+'» آماده است.');
+   else{verifyPanel.style.display='block';msg('حساب وارد شد اما هنوز باشگاهی برای آن ثبت نشده است. نام باشگاهت را وارد و تکمیل کن.');teamNameField.style.display='block';teamName.required=true;mode='finish';submit.textContent='تکمیل ساخت باشگاه'}
+   const store=document.getElementById('remember').checked?localStorage:sessionStorage;
+   store.setItem('footballino_session',JSON.stringify({access_token:data.access_token,refresh_token:data.refresh_token,expires_at:Date.now()+((data.expires_in||3600)*1000),user_id:user.id}));
+  }catch(err){msg(err.message||'ایمیل یا رمز عبور نادرست است.')}
+  finally{setBusy(false)}
+ }
+});
+verifyBtn.addEventListener('click',async()=>{
+ const email=document.getElementById('email').value.trim().toLowerCase(),token=emailCode.value.trim();
+ if(!token){msg('کد تأیید را وارد کن.');return}
+ verifyBtn.disabled=true;verifyBtn.textContent='در حال تأیید...';
+ try{
+  const data=await api('/auth/v1/verify',{type:'signup',email,token});
+  if(!data.access_token||!data.user)throw new Error('کد پذیرفته شد اما نشست ورود دریافت نشد؛ از صفحه ورود وارد شو.');
+  await createClub(data.access_token,data.user);
+ }catch(err){msg(err.message)}
+ finally{verifyBtn.disabled=false;verifyBtn.textContent='تأیید ایمیل و ساخت باشگاه'}
+});
+resendBtn.addEventListener('click',async()=>{
+ const email=document.getElementById('email').value.trim().toLowerCase();
+ try{await api('/auth/v1/resend',{type:'signup',email});msg('درخواست ارسال دوباره ایمیل تأیید ثبت شد.')}
+ catch(err){msg(err.message)}
+});
+
 })();
 </script>
 </body></html>
