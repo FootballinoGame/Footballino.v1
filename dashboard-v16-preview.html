@@ -203,9 +203,51 @@ function filterBadges(){let q=$('badgeSearch').value.toLowerCase(),cat=$('badgeC
 const SUPABASE_URL='https://mstifsraunfsnuxyhgpi.supabase.co';
 const SUPABASE_KEY='sb_publishable_W5ndTOeNJYI3PfSKk81Sgw_CVYuG3l4';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-let loadBusy=false;
-function loadingError(title,desc){$('loadtext').textContent=title;$('loadstage').textContent=desc;$('loadpct').textContent='اتصال ناموفق';$('loadfill').style.width='0%';let box=document.querySelector('.loadbox'),panel=$('loadError');if(!panel){panel=document.createElement('div');panel.id='loadError';panel.style.cssText='margin-top:16px;padding:13px;border:1px solid #f2c66d66;border-radius:15px;background:#061522e8;color:#e8fbff;font-size:12px;line-height:2';panel.innerHTML='<div id="loadErrorText"></div><button id="loadRetry" type="button" style="margin-top:10px;width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(100deg,#f2c66d,#ffe3a1);color:#102333;font:700 13px Vazirmatn,Tahoma">تلاش دوباره برای ورود</button>';box.appendChild(panel);$('loadRetry').addEventListener('click',startLoading)}$('loadErrorText').textContent=desc}
-async function startLoading(){if(loadBusy)return;loadBusy=true;$('loadError')?.remove();$('loading').classList.remove('out');$('loadfill').style.width='0%';$('loadpct').textContent='۰٪';try{if(!navigator.onLine)throw new Error('offline');let checks=[fetch(SUPABASE_URL+'/auth/v1/health',{headers:{apikey:SUPABASE_KEY},cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('server');return r}),fetch('assets/tunnel.svg',{cache:'no-store'}),fetch('assets/stadium.svg',{cache:'no-store'}),fetch('assets/game-art.svg',{cache:'no-store'})];let labels=['برقراری ارتباط با سرور','دریافت اجزای اصلی بازی','آماده‌سازی استادیوم و گرافیک','بررسی منابع بازی'];for(let i=0;i<checks.length;i++){let res=await checks[i];if(i>0&&!res.ok)throw new Error('asset');let pct=[25,48,70,82][i];$('loadfill').style.width=pct+'%';$('loadpct').textContent=pct+'٪';$('loadstage').textContent=labels[i]}let q=await sb.auth.getSession();if(q.error)throw q.error;let session=q.data.session;$('loadfill').style.width='90%';$('loadpct').textContent='۹۰٪';$('loadstage').textContent='بررسی نشست کاربری';if(session&&session.user){let p=await sb.from('club_profiles').select('club_name,badge_id').eq('user_id',session.user.id).maybeSingle();if(p.error)throw p.error;if(p.data){setClub(p.data.club_name);showGame()}else{authMode('register');$('auth').style.display='block';$('game').style.display='none';$('bottom').style.display='none';$('regEmail').value=session.user.email||'';$('regMsg').textContent='حسابت تأیید شده؛ نام باشگاه و نشانت را تکمیل کن.'}}else{$('auth').style.display='block';$('game').style.display='none';$('bottom').style.display='none';authMode('login')} $('loadfill').style.width='100%';$('loadpct').textContent='۱۰۰٪';$('loadstage').textContent='آماده ورود به زمین مسابقه';$('loadtext').textContent='همه‌چیز آماده است؛ خوش آمدی!';await new Promise(r=>setTimeout(r,350));$('loading').classList.add('out')}catch(err){let offline=!navigator.onLine||err.message==='offline';loadingError(offline?'ارتباط با دنیای فوتبال قطع شده!':'آماده‌سازی بازی کامل نشد؛ دوباره تلاش کن.',offline?'اینترنتت را بررسی کن تا دوباره به فوتبالینو متصل شویم.':'دریافت اطلاعات یا فایل‌های ضروری بازی با مشکل روبه‌رو شد. اتصال را بررسی کن و دوباره تلاش کن.')}finally{loadBusy=false}}
+let loadBusy=false,loadingRun=0;
+function withTimeout(promise,ms,label){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label||'timeout')),ms)})]).finally(()=>clearTimeout(timer))}
+function setLoadProgress(value,label){$('loadfill').style.width=value+'%';$('loadpct').textContent=value.toLocaleString('fa-IR')+'٪';$('loadstage').textContent=label;$('loadtext').textContent=label}
+function loadingError(title,desc){$('loadtext').textContent=title;$('loadstage').textContent='بارگذاری متوقف شد';$('loadpct').textContent='نیاز به تلاش دوباره';$('loadfill').style.width='0%';let box=document.querySelector('.loadbox'),panel=$('loadError');if(!panel){panel=document.createElement('div');panel.id='loadError';panel.style.cssText='margin-top:16px;padding:13px;border:1px solid #f2c66d66;border-radius:15px;background:#061522e8;color:#e8fbff;font-size:12px;line-height:2';panel.innerHTML='<div id="loadErrorText"></div><button id="loadRetry" type="button" style="margin-top:10px;width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(100deg,#f2c66d,#ffe3a1);color:#102333;font:700 13px Vazirmatn,Tahoma">تلاش دوباره</button>';box.appendChild(panel);$('loadRetry').addEventListener('click',startLoading)}$('loadErrorText').textContent=desc}
+async function startLoading(){
+ if(loadBusy)return;loadBusy=true;const run=++loadingRun;
+ $('loadError')?.remove();$('loading').classList.remove('out');$('loading').style.display='grid';$('auth').style.display='none';$('game').style.display='none';$('bottom').style.display='none';
+ setLoadProgress(4,'در حال شروع فوتبالینو...');
+ try{
+  if(!navigator.onLine)throw new Error('offline');
+  const tasks=[
+   {url:SUPABASE_URL+'/auth/v1/health',opts:{headers:{apikey:SUPABASE_KEY},cache:'no-store'},label:'برقراری ارتباط با سرور'},
+   {url:'assets/tunnel.svg',opts:{cache:'no-store'},label:'دریافت تصویر فضای بازی'},
+   {url:'assets/stadium.svg',opts:{cache:'no-store'},label:'آماده‌سازی استادیوم'},
+   {url:'assets/game-art.svg',opts:{cache:'no-store'},label:'بارگذاری جلوه‌های بازی'}
+  ];
+  for(let i=0;i<tasks.length;i++){
+   if(run!==loadingRun)return;
+   setLoadProgress([8,28,47,66][i],tasks[i].label+'...');
+   const response=await withTimeout(fetch(tasks[i].url,tasks[i].opts),9000,'timeout');
+   if(!response.ok)throw new Error(i===0?'server':'asset');
+   if(i>0){const body=await withTimeout(response.text(),5000,'timeout');if(!body.trim())throw new Error('asset')}
+   setLoadProgress([22,42,61,78][i],tasks[i].label+' انجام شد');
+  }
+  setLoadProgress(84,'در حال بررسی حساب کاربری...');
+  const q=await withTimeout(sb.auth.getSession(),9000,'timeout');if(q.error)throw q.error;
+  const session=q.data.session;
+  if(session&&session.user){
+   setLoadProgress(90,'در حال دریافت اطلاعات باشگاه...');
+   const p=await withTimeout(sb.from('club_profiles').select('club_name,badge_id').eq('user_id',session.user.id).maybeSingle(),9000,'timeout');
+   if(p.error)throw p.error;
+   if(p.data){setClub(p.data.club_name);showGame()}
+   else{authMode('register');$('auth').style.display='block';$('regEmail').value=session.user.email||'';$('regMsg').textContent='حسابت تأیید شده؛ نام باشگاه و نشانت را تکمیل کن.'}
+  }else{$('auth').style.display='block';$('game').style.display='none';$('bottom').style.display='none';authMode('login')}
+  if(run!==loadingRun)return;
+  setLoadProgress(100,'همه‌چیز آماده است؛ خوش آمدی!');
+  await new Promise(resolve=>setTimeout(resolve,300));
+  if(run===loadingRun)$('loading').classList.add('out');
+ }catch(err){
+  if(run!==loadingRun)return;
+  const offline=!navigator.onLine||err.message==='offline';
+  const timed=err.message==='timeout';
+  loadingError(offline?'ارتباط اینترنت برقرار نیست':timed?'اتصال بیش از حد طول کشید':'آماده‌سازی بازی کامل نشد',offline?'اتصال اینترنت را بررسی کن و دوباره تلاش کن.':timed?'پاسخ سرور دیر رسید. دوباره تلاش کن؛ این بار بارگذاری پس از زمان مشخص متوقف نمی‌ماند.':'دریافت اطلاعات یا فایل‌های ضروری بازی با مشکل روبه‌رو شد. کمی بعد دوباره تلاش کن.');
+ }finally{if(run===loadingRun)loadBusy=false}
+}
 window.addEventListener('online',()=>{if($('loadError'))startLoading()});
 window.addEventListener('offline',()=>{if(!$('loading').classList.contains('out'))loadingError('ارتباط با دنیای فوتبال قطع شده!','اینترنتت را بررسی کن تا دوباره به فوتبالینو متصل شویم.')});
 sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){let np=prompt('رمز عبور جدید (حداقل ۸ نویسه):');if(np&&np.length>=8)sb.auth.updateUser({password:np}).then(({error})=>toast(error?authErrorFa(error):'رمز عبور با موفقیت تغییر کرد.'))}});
