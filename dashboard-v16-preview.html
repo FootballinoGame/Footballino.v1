@@ -436,7 +436,7 @@ function renderOwnProfileStats(matches,clubName){
  }
  const played=rows.length;
  const vals={profilePlayed:played,profileWins:wins,profileDraws:draws,profileLosses:losses,profileWinRate:played?((wins/played)*100).toFixed(1).replace('.0','')+'٪':'۰٪',profileGoalsFor:gf,profileGoalsAgainst:ga,profileGoalDiff:(gf-ga)>0?'+'+(gf-ga):(gf-ga),profileWinStreak:maxWin,profileLossStreak:maxLoss,profileBestWin:bestWin?(bestWin.gf+' - '+bestWin.ga):'—'};
- Object.entries(vals).forEach(([id,v])=>{if($(id))$(id).textContent=profileNum(v).replace('٪','')+(id==='profileWinRate'?'٪':'')});
+ Object.entries(vals).forEach(([id,v])=>{if($(id))$(id).textContent=typeof v==='number'?profileNum(v):String(v)});
 }
 function renderOwnHonors(rows){
  const box=$('ownHonorsHistory');if(!box)return;
@@ -478,7 +478,7 @@ async function loadOwnClubProfile(userId){
  $('profileLeagueRunners').textContent=profileNum(p.league_runner_ups);
  $('profileCupTitles').textContent=profileNum(p.cup_titles);
  $('profileCupRunners').textContent=profileNum(p.cup_runner_ups);
- $('profileUnion').textContent='بدون اتحاد';
+ $('profileUnion').textContent='اطلاعات اتحاد هنوز ثبت نشده';
  $('profileScore').textContent='—';$('profileRank').textContent='—';
  renderOwnProfileStats(matchesQ.data||[],name);
 }
