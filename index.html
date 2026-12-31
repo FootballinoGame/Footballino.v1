@@ -149,7 +149,7 @@ async function api(path,body,token){
  if(!res.ok){const e=new Error(data.msg||data.message||data.error_description||'ارتباط با سرور ناموفق بود.');e.code=data.code||data.error_code||'';throw e}
  return data;
 }
-function setBusy(b,label){submit.disabled=b;submit.textContent=b?label:(mode==='login'?'ورود به فوتبالینو':'ساخت حساب و باشگاه')}
+function setBusy(b,label){submit.disabled=b;submit.textContent=b?label:(mode==='login'?'ورود به فوتبالینو':mode==='finish'?'تکمیل ساخت باشگاه':'ساخت حساب و باشگاه')}
 function setMode(next){
  mode=next;const login=mode==='login';
  loginTab.classList.toggle('active',login);registerTab.classList.toggle('active',!login);
