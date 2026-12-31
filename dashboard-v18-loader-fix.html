@@ -691,7 +691,7 @@ main#game>#profile.page.active{display:grid!important}
 </section>
 <section id="missions" class="page panel glass"><h2>📋 مأموریت‌ها و چالش‌ها</h2><p class="muted">هنوز مأموریتی برای این باشگاه ثبت نشده است.</p></section>
 <section id="messages" class="page messenger-page">
- <div class="messenger-head"><div><div class="eyebrow">FOOTBALLINO MESSENGER</div><h2>پیام‌رسان</h2><p>پیام‌های خصوصی، پیام‌های سیستمی و کانال رسمی در یک فهرست</p></div><button class="messenger-new" onclick="messengerNewChat()">＋ گفت‌وگوی جدید</button></div>
+ <div class="messenger-head"><div><div class="eyebrow">FOOTBALLINO MESSENGER</div><h2>پیام‌رسان</h2><p>پیام‌های خصوصی، پیام‌های سیستمی و کانال رسمی در یک فهرست</p></div><div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button id="messengerNotifyBtn" class="messenger-new" onclick="messengerEnableNotifications()">🔔 فعال‌سازی اعلان گوشی</button><button class="messenger-new" onclick="messengerNewChat()">＋ گفت‌وگوی جدید</button></div></div><div id="messengerAdminBroadcast" class="panel glass hidden" style="padding:12px;margin:10px 0"><b>ارسال اطلاعیه همگانی مدیریت</b><div style="display:flex;gap:8px;margin-top:8px"><select id="messengerBroadcastKind" class="messenger-search" style="flex:1"><option value="official">کانال رسمی Footballino</option><option value="system">پیام سیستمی Footballino</option></select></div><textarea id="messengerBroadcastText" class="messenger-search" maxlength="4000" rows="3" placeholder="متن اطلاعیه…" style="width:100%;margin-top:8px"></textarea><button id="messengerBroadcastBtn" class="messenger-new" onclick="messengerAdminBroadcast()">ارسال برای همه کاربران</button></div>
  <div id="messengerListView" class="messenger-list-view"><div id="messengerList" class="messenger-list"><div class="messenger-empty">در حال دریافت گفتگوها…</div></div></div>
  <div id="messengerChatView" class="messenger-chat-view hidden">
   <div class="messenger-chat-head"><button class="messenger-back" onclick="messengerBack()">‹</button><div class="messenger-avatar" id="messengerChatAvatar">💬</div><div class="messenger-chat-title"><b id="messengerChatTitle">گفتگو</b><small id="messengerChatSubtitle">پیام‌رسان فوتبالینو</small></div></div>
@@ -813,14 +813,16 @@ function openPage(id){
 function nav(el,id){openPage(id==='club'?'dashboard':id)}
 function subPage(btn,id){openPage(id)}
 function leagueTab(btn,id){btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');let c=$('leagueContent');let titles={table:'جدول لیگ',matches:'برنامه و نتایج بازی‌ها',scorers:'آقای گل',assists:'آقای پاس گل'};c.innerHTML='<h3>'+titles[id]+'</h3>'+emptyHTML('اطلاعات این بخش هنوز در سامانه مسابقات ثبت نشده است.')}
-let messengerUserId=null,messengerRows=[],messengerActiveId=null,messengerRealtime=null,messengerClubCache=[];
+let messengerUserId=null,messengerRows=[],messengerActiveId=null,messengerRealtime=null,messengerClubCache=[],messengerIsAdmin=false,messengerSeenMessageIds=new Set();
 function messengerEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function messengerTime(v){if(!v)return '';return new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit'}).format(new Date(v))}
 function messengerShow(view){$('messengerListView').classList.toggle('hidden',view!=='list');$('messengerChatView').classList.toggle('hidden',view!=='chat');$('messengerNewView').classList.toggle('hidden',view!=='new')}
 async function messengerInit(){
  if(!sb)return;
  const {data:{user},error}=await sb.auth.getUser();if(error)throw error;if(!user)return;
- messengerUserId=user.id;
+ messengerUserId=user.id;messengerIsAdmin=user.app_metadata?.role==='admin'||user.app_metadata?.is_admin===true;
+ const notifyBtn=$('messengerNotifyBtn');if(notifyBtn)notifyBtn.textContent=('Notification' in window&&Notification.permission==='granted')?'🔔 اعلان‌ها روشن':'🔔 فعال‌سازی اعلان گوشی';
+ const adminBox=$('messengerAdminBroadcast');if(adminBox)adminBox.classList.toggle('hidden',!messengerIsAdmin);
  const {data:sys,error:sysErr}=await sb.from('messenger_conversations').select('id').eq('kind','system').eq('participant_a',user.id).maybeSingle();
  if(sysErr)throw sysErr;
  if(!sys){const made=await sb.from('messenger_conversations').insert({kind:'system',participant_a:user.id,title:'Footballino'}).select('id').single();if(made.error)throw made.error;await sb.from('messenger_messages').insert({conversation_id:made.data.id,sender_id:null,body:'به فوتبالینو خوش آمدی! ⚽ از اینجا پیام‌های سیستمی، اطلاعیه‌های مدیریت و خبرهای مهم را دریافت می‌کنی.'})}
@@ -829,7 +831,34 @@ async function messengerInit(){
  if(!off){const made=await sb.from('messenger_conversations').insert({kind:'official',participant_a:user.id,title:'کانال رسمی Footballino'}).select('id').single();if(made.error)throw made.error;await sb.from('messenger_messages').insert({conversation_id:made.data.id,sender_id:null,body:'به کانال رسمی Footballino خوش آمدی! اطلاعیه‌ها و خبرهای رسمی بازی را از اینجا دنبال کن. 📣'})}
  await messengerLoadList();
  if(messengerRealtime)sb.removeChannel(messengerRealtime);
- messengerRealtime=sb.channel('footballino-messenger-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'messenger_messages'},()=>messengerLoadList()).subscribe();
+ messengerRealtime=sb.channel('footballino-messenger-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messenger_messages'},payload=>{messengerHandleIncoming(payload.new).catch(e=>console.warn('notification',e));messengerLoadList().catch(()=>{})}).subscribe();
+}
+async function messengerEnableNotifications(){
+ if(!('Notification' in window)){toast('این مرورگر اعلان گوشی را پشتیبانی نمی‌کند.');return}
+ if(!window.isSecureContext){toast('برای اعلان گوشی باید بازی با HTTPS باز شود.');return}
+ try{const p=await Notification.requestPermission();const b=$('messengerNotifyBtn');if(b)b.textContent=p==='granted'?'🔔 اعلان‌ها روشن':'🔔 فعال‌سازی اعلان گوشی';toast(p==='granted'?'اعلان‌های فوتبالینو فعال شد.':'اجازه اعلان داده نشد.')}
+ catch(e){toast('فعال‌سازی اعلان ممکن نشد.')}
+}
+async function messengerHandleIncoming(m){
+ if(!m||m.sender_id===messengerUserId||messengerSeenMessageIds.has(m.id))return;
+ messengerSeenMessageIds.add(m.id);if(messengerSeenMessageIds.size>150)messengerSeenMessageIds.clear();
+ const c=await sb.from('messenger_conversations').select('kind,participant_a,participant_b').eq('id',m.conversation_id).maybeSingle();
+ if(c.error||!c.data||c.data.kind!=='direct')return;
+ if(messengerActiveId===m.conversation_id&&document.visibilityState==='visible')return;
+ const peer=m.sender_id;let name='مدیر باشگاه';
+ const club=await sb.from('clubs').select('name').eq('owner_id',peer).maybeSingle();if(!club.error&&club.data?.name)name=club.data.name;
+ if('Notification' in window&&Notification.permission==='granted'){
+  try{const n=new Notification(name+' به تو پیام داد',{body:String(m.body||'').slice(0,120),tag:'footballino-'+m.id,icon:'https://footballinogame.github.io/Footballino.v1/icon-192.png'});n.onclick=()=>{window.focus();openPage('messages');messengerOpen(m.conversation_id,true);n.close()}}catch(e){console.warn('notification display',e)}
+ }else if(document.visibilityState==='visible'){toast(name+' به تو پیام داد')}
+}
+async function messengerAdminBroadcast(){
+ if(!messengerIsAdmin)return;
+ const kind=$('messengerBroadcastKind')?.value||'official',input=$('messengerBroadcastText'),body=(input?.value||'').trim();
+ if(!body){toast('متن پیام را بنویس.');return}
+ const btn=$('messengerBroadcastBtn');if(btn)btn.disabled=true;
+ try{const r=await sb.rpc('messenger_admin_broadcast',{p_kind:kind,p_body:body});if(r.error)throw r.error;input.value='';toast('پیام برای '+r.data+' صندوق ارسال شد.');await messengerLoadList()}
+ catch(e){console.error('broadcast',e);toast('ارسال همگانی انجام نشد.')}
+ finally{if(btn)btn.disabled=false}
 }
 async function messengerLoadList(){
  if(!messengerUserId)return;
