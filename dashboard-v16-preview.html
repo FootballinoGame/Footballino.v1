@@ -986,6 +986,6 @@ window.addEventListener('online',()=>{if($('loadError'))startLoading()});
 window.addEventListener('offline',()=>{if(!$('loading').classList.contains('out'))loadingError('ارتباط با دنیای فوتبال قطع شده!','اینترنتت را بررسی کن تا دوباره به فوتبالینو متصل شویم.')});
 sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){let np=prompt('رمز عبور جدید (حداقل ۸ نویسه):');if(np&&np.length>=8)sb.auth.updateUser({password:np}).then(({error})=>toast(error?authErrorFa(error):'رمز عبور با موفقیت تغییر کرد.'))}});
 $('settingsClubAbout')?.addEventListener('input',updateAboutCounter);
-renderBadges();startLoading();
+renderBadges();renderKitControls();startLoading();
 setInterval(updateCountdown,1000);
 </script></body></html>
