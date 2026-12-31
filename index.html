@@ -960,7 +960,7 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
     </div>
     <div id="passwordRecoveryPanel" style="display:none;margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(98,232,239,.05)">
      <div style="font-weight:800;font-size:13px;margin-bottom:8px">بازیابی رمز عبور با کد</div>
-     <label for="recoveryCode" style="display:block;font-size:11px;margin:8px 0">کد ۶ رقمی ایمیل</label><input id="recoveryCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="کد تأیید" style="width:100%;height:46px;border-radius:10px;border:1px solid var(--line);background:#101a20;color:white;padding:0 12px;direction:ltr;text-align:center;letter-spacing:5px;font-size:18px">
+     <label for="recoveryCode" style="display:block;font-size:11px;margin:8px 0">کد ۸ رقمی ایمیل</label><input id="recoveryCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]{8}" placeholder="کد تأیید" style="width:100%;height:46px;border-radius:10px;border:1px solid var(--line);background:#101a20;color:white;padding:0 12px;direction:ltr;text-align:center;letter-spacing:5px;font-size:18px">
      <label for="recoveryNewPassword" style="display:block;font-size:11px;margin:12px 0 7px">رمز عبور جدید</label><input id="recoveryNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="حداقل ۸ نویسه" style="width:100%;height:46px;border-radius:10px;border:1px solid var(--line);background:#101a20;color:white;padding:0 12px">
      <label for="recoveryConfirmPassword" style="display:block;font-size:11px;margin:12px 0 7px">تکرار رمز جدید</label><input id="recoveryConfirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="تکرار رمز جدید" style="width:100%;height:46px;border-radius:10px;border:1px solid var(--line);background:#101a20;color:white;padding:0 12px">
      <button id="confirmRecoveryBtn" type="button" class="submit" style="width:100%;margin-top:9px">تأیید کد و ثبت رمز جدید</button>
@@ -1173,14 +1173,14 @@ document.getElementById('forgot').addEventListener('click',async()=>{
  msg('در حال ارسال کد تأیید به ایمیل...');
  try{
   await api('/auth/v1/recover',{email});
-  msg('اگر این ایمیل حساب داشته باشد، کد ۶ رقمی ارسال شده است. صندوق ورودی و هرزنامه را بررسی کن.');
+  msg('اگر این ایمیل حساب داشته باشد، کد ۸ رقمی ارسال شده است. صندوق ورودی و هرزنامه را بررسی کن.');
  }catch(e){msg(translateError(e))}
  finally{btn.disabled=false;btn.textContent='فراموشی رمز عبور'}
 });
 document.getElementById('confirmRecoveryBtn').addEventListener('click',async()=>{
  const email=recoveryEmail(),token=recoveryCode.value.trim(),passwordValue=recoveryNewPassword.value;
  const btn=document.getElementById('confirmRecoveryBtn');
- if(!/^\d{6}$/.test(token)){msg('کد تأیید باید ۶ رقم باشد.');return}
+ if(!/^\d{8}$/.test(token)){msg('کد تأیید باید ۸ رقم باشد.');return}
  if(passwordValue.length<8){msg('رمز جدید باید حداقل ۸ نویسه باشد.');return}
  if(passwordValue!==recoveryConfirmPassword.value){msg('تکرار رمز جدید مطابقت ندارد.');return}
  btn.disabled=true;btn.textContent='در حال بررسی کد...';
