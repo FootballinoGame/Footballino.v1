@@ -824,16 +824,14 @@ async function messengerInit(){
  messengerUserId=user.id;messengerIsAdmin=user.app_metadata?.role==='admin'||user.app_metadata?.is_admin===true;
  const notifyBtn=$('messengerNotifyBtn');if(notifyBtn)notifyBtn.textContent=('Notification' in window&&Notification.permission==='granted')?'🔔 اعلان‌ها روشن':'🔔 فعال‌سازی اعلان گوشی';
  const adminBox=$('messengerAdminBroadcast');if(adminBox)adminBox.classList.toggle('hidden',!messengerIsAdmin);
+ const channelAdmin=$('messengerChannelAdminComposer');if(channelAdmin)channelAdmin.classList.add('hidden');
  const {data:sys,error:sysErr}=await sb.from('messenger_conversations').select('id').eq('kind','system').eq('participant_a',user.id).maybeSingle();
  if(sysErr)throw sysErr;
  if(!sys){const made=await sb.from('messenger_conversations').insert({kind:'system',participant_a:user.id,title:'Footballino'}).select('id').single();if(made.error)throw made.error;await sb.from('messenger_messages').insert({conversation_id:made.data.id,sender_id:null,body:'به فوتبالینو خوش آمدی! ⚽ از اینجا پیام‌های سیستمی، اطلاعیه‌های مدیریت و خبرهای مهم را دریافت می‌کنی.'})}
- const {data:off,error:offErr}=await sb.from('messenger_conversations').select('id').eq('kind','official').eq('participant_a',user.id).maybeSingle();
+ // The official channel is one shared conversation owned by the support account.
+ // It is visible to every authenticated club manager through RLS; never create per-user copies.
+ const {data:off,error:offErr}=await sb.from('messenger_conversations').select('id').eq('kind','official').limit(1).maybeSingle();
  if(offErr)throw offErr;
- if(!off){const made=await sb.from('messenger_conversations').insert({kind:'official',participant_a:user.id,title:'کانال رسمی Footballino'}).select('id').single();if(made.error)throw made.error;await sb.from('messenger_messages').insert({conversation_id:made.data.id,sender_id:null,body:'به کانال رسمی Footballino خوش آمدی! اطلاعیه‌ها و خبرهای رسمی بازی را از اینجا دنبال کن. 📣'})}
- const {data:ensureRows,error:ensureErr}=await sb.from('messenger_conversations').select('id,kind').eq('participant_a',user.id).in('kind',['system','official']);
- if(ensureErr)throw ensureErr;
- const existingKinds=new Set((ensureRows||[]).map(x=>x.kind));
- for(const kind of ['system','official']){if(!existingKinds.has(kind)){const title=kind==='system'?'Footballino':'کانال رسمی Footballino';const made=await sb.from('messenger_conversations').insert({kind,participant_a:user.id,title}).select('id').single();if(made.error)throw made.error;const body=kind==='system'?'صندوق پیام‌های سیستمی فعال شد. تغییرات حساب، رویدادهای مهم و اطلاعیه‌های مدیریتی در این بخش قرار می‌گیرند.':'عضویت خودکار در کانال رسمی Footballino انجام شد. اخبار و اطلاعیه‌های رسمی بازی در این بخش منتشر می‌شوند.';await sb.from('messenger_messages').insert({conversation_id:made.data.id,sender_id:null,body})}}
  await messengerLoadList();
  if(messengerRealtime)sb.removeChannel(messengerRealtime);
  messengerRealtime=sb.channel('footballino-messenger-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messenger_messages'},payload=>{messengerHandleIncoming(payload.new).catch(e=>console.warn('notification',e));messengerLoadList().catch(()=>{})}).subscribe();
