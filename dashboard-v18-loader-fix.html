@@ -691,11 +691,11 @@ main#game>#profile.page.active{display:grid!important}
 </section>
 <section id="missions" class="page panel glass"><h2>📋 مأموریت‌ها و چالش‌ها</h2><p class="muted">هنوز مأموریتی برای این باشگاه ثبت نشده است.</p></section>
 <section id="messages" class="page messenger-page">
- <div class="messenger-head"><div><div class="eyebrow">FOOTBALLINO MESSENGER</div><h2>پیام‌رسان</h2><p>پیام‌های خصوصی، پیام‌های سیستمی و کانال رسمی در یک فهرست</p></div><div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button id="messengerNotifyBtn" class="messenger-new" onclick="messengerEnableNotifications()">🔔 فعال‌سازی اعلان گوشی</button><button class="messenger-new" onclick="messengerNewChat()">＋ گفت‌وگوی جدید</button></div></div><div id="messengerAdminBroadcast" class="panel glass hidden" style="padding:12px;margin:10px 0"><b>پنل مدیریت پیام‌رسان</b><div class="muted" style="margin-top:5px">حساب متصل: تیم پشتیبانی · alireza84kurd@gmail.com</div><div style="display:flex;gap:8px;margin-top:8px"><select id="messengerBroadcastKind" class="messenger-search" style="flex:1"><option value="system" selected>پیام‌های سیستمی Footballino</option><option value="official">کانال رسمی Footballino</option></select></div><textarea id="messengerBroadcastText" class="messenger-search" maxlength="4000" rows="3" placeholder="متن اطلاعیه…" style="width:100%;margin-top:8px"></textarea><button id="messengerBroadcastBtn" class="messenger-new" onclick="messengerAdminBroadcast()">ارسال برای همه کاربران</button></div>
+ <div class="messenger-head"><div><div class="eyebrow">FOOTBALLINO MESSENGER</div><h2>پیام‌رسان</h2><p>پیام‌های خصوصی، پیام‌های سیستمی و کانال رسمی در یک فهرست</p></div><div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button id="messengerNotifyBtn" class="messenger-new" onclick="messengerEnableNotifications()">🔔 فعال‌سازی اعلان گوشی</button><button class="messenger-new" onclick="messengerNewChat()">＋ گفت‌وگوی جدید</button></div></div>
  <div id="messengerListView" class="messenger-list-view"><div class="messenger-list-toolbar"><div><b>همه پیام‌ها</b><small>خصوصی · سیستمی · کانال رسمی</small></div><span id="messengerCount" class="messenger-count">در حال همگام‌سازی…</span></div><input id="messengerFilter" class="messenger-search messenger-filter" placeholder="جستجوی گفتگوها…" oninput="messengerFilterList()"><div id="messengerList" class="messenger-list"><div class="messenger-empty">در حال دریافت گفتگوها…</div></div></div>
  <div id="messengerChatView" class="messenger-chat-view hidden">
   <div class="messenger-chat-head"><button class="messenger-back" onclick="messengerBack()">‹</button><div class="messenger-avatar" id="messengerChatAvatar">💬</div><div class="messenger-chat-title"><b id="messengerChatTitle">گفتگو</b><small id="messengerChatSubtitle">پیام‌رسان فوتبالینو</small></div></div>
-  <div id="messengerChannelAdminComposer" class="official-composer hidden"><div class="official-composer-head"><span>✍️ انتشار پست</span><small>تیم پشتیبانی · کانال رسمی</small></div><textarea id="messengerChannelPostText" rows="4" maxlength="4000" placeholder="چه خبر تازه‌ای برای مدیران باشگاه داری؟"></textarea><input id="messengerChannelPostMedia" type="url" placeholder="لینک تصویر (اختیاری، https://)"><label class="official-pin-option"><input id="messengerChannelPostPin" type="checkbox"> سنجاق‌کردن پست در کانال</label><button class="messenger-new" onclick="messengerPublishChannelPost()">📣 انتشار در کانال</button></div><div id="messengerMessages" class="messenger-messages"><div class="messenger-empty">پیامی وجود ندارد.</div></div>
+  <div id="messengerMessages" class="messenger-messages"><div class="messenger-empty">پیامی وجود ندارد.</div></div><div id="messengerChannelAdminComposer" class="official-composer hidden"><div class="official-composer-head"><span>✍️ پیام جدید در کانال رسمی</span><small>تیم پشتیبانی · همه کاربران می‌بینند</small></div><textarea id="messengerChannelPostText" rows="2" maxlength="4000" placeholder="پیامت را در کانال بنویس…"></textarea><input id="messengerChannelPostMedia" type="url" placeholder="لینک تصویر (اختیاری، https://)"><label class="official-pin-option"><input id="messengerChannelPostPin" type="checkbox"> سنجاق‌کردن پست</label><button class="messenger-new" onclick="messengerPublishChannelPost()">➤ ارسال در کانال</button></div>
   <form id="messengerCompose" class="messenger-compose" onsubmit="messengerSend(event)"><textarea id="messengerInput" rows="1" maxlength="4000" placeholder="پیامت را بنویس…" required></textarea><button type="submit" aria-label="ارسال پیام">➤</button></form>
  </div>
  <div id="messengerNewView" class="messenger-new-view hidden"><div class="messenger-chat-head"><button class="messenger-back" onclick="messengerBack()">‹</button><b>گفتگوی جدید</b></div><input id="messengerSearch" class="messenger-search" placeholder="جستجوی نام باشگاه…" oninput="messengerSearchClubs()"><div id="messengerClubResults" class="messenger-list"></div></div>
@@ -823,15 +823,10 @@ async function messengerInit(){
  const {data:{user},error}=await sb.auth.getUser();if(error)throw error;if(!user)return;
  messengerUserId=user.id;messengerIsAdmin=user.email?.toLowerCase()==='alireza84kurd@gmail.com'&&user.app_metadata?.role==='admin'&&user.app_metadata?.is_admin===true;
  const notifyBtn=$('messengerNotifyBtn');if(notifyBtn)notifyBtn.textContent=('Notification' in window&&Notification.permission==='granted')?'🔔 اعلان‌ها روشن':'🔔 فعال‌سازی اعلان گوشی';
- const adminBox=$('messengerAdminBroadcast');if(adminBox)adminBox.classList.toggle('hidden',!messengerIsAdmin);
- const channelAdmin=$('messengerChannelAdminComposer');if(channelAdmin)channelAdmin.classList.add('hidden');
  const {data:sys,error:sysErr}=await sb.from('messenger_conversations').select('id').eq('kind','system').eq('participant_a',user.id).maybeSingle();
  if(sysErr)throw sysErr;
  if(!sys){const made=await sb.from('messenger_conversations').insert({kind:'system',participant_a:user.id,title:'Footballino'}).select('id').single();if(made.error)throw made.error;}
- // The official channel is one shared conversation owned by the support account.
- // It is visible to every authenticated club manager through RLS; never create per-user copies.
- const {data:off,error:offErr}=await sb.from('messenger_conversations').select('id').eq('kind','official').limit(1).maybeSingle();
- if(offErr)throw offErr;
+ // The official channel is a single shared conversation. Signup never creates user-specific copies.
  await messengerLoadList();
  if(messengerRealtime)sb.removeChannel(messengerRealtime);
  messengerRealtime=sb.channel('footballino-messenger-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messenger_messages'},payload=>{messengerHandleIncoming(payload.new).catch(e=>console.warn('notification',e));messengerLoadList().catch(()=>{})}).on('postgres_changes',{event:'*',schema:'public',table:'messenger_post_reactions'},()=>{if(messengerActiveId)messengerOpen(messengerActiveId,false).catch(console.warn)}).on('postgres_changes',{event:'*',schema:'public',table:'messenger_post_comments'},()=>{if(messengerActiveId)messengerOpen(messengerActiveId,false).catch(console.warn)}).subscribe();
@@ -859,15 +854,6 @@ async function messengerPublishChannelPost(){
  const input=$('messengerChannelPostText'),body=(input?.value||'').trim();if(!body){toast('متن پست را بنویس.');return}
  const media=($('messengerChannelPostMedia')?.value||'').trim()||null,pin=!!$('messengerChannelPostPin')?.checked;const r=await sb.rpc('messenger_admin_broadcast',{p_kind:'official',p_body:body,p_media_url:media,p_pin:pin});if(r.error){console.error(r.error);toast('انتشار پست انجام نشد: '+(r.error.message||''));return}
  input.value='';$('messengerChannelPostMedia').value='';$('messengerChannelPostPin').checked=false;toast('پست در کانال رسمی منتشر شد.');await messengerLoadList();if(messengerActiveId)await messengerOpen(messengerActiveId,false);
-}
-async function messengerAdminBroadcast(){
- if(!messengerIsAdmin)return;
- const kind=$('messengerBroadcastKind')?.value||'official',input=$('messengerBroadcastText'),body=(input?.value||'').trim();
- if(!body){toast('متن پیام را بنویس.');return}
- const btn=$('messengerBroadcastBtn');if(btn)btn.disabled=true;
- try{const r=await sb.rpc('messenger_admin_broadcast',{p_kind:kind,p_body:body});if(r.error)throw r.error;input.value='';toast('پیام برای '+r.data+' صندوق ارسال شد.');await messengerLoadList()}
- catch(e){console.error('broadcast',e);toast('ارسال همگانی انجام نشد.')}
- finally{if(btn)btn.disabled=false}
 }
 async function messengerLoadList(){
  if(!messengerUserId)return;
