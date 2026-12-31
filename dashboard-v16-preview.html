@@ -535,6 +535,32 @@
 .follow-person-info small{font-size:9px;color:#9eacbd}
 .follow-empty{padding:22px 12px;text-align:center;color:#9eacbd;font-size:12px;border:1px dashed #ffffff25;border-radius:14px}
 
+
+/* FOOTBALLINO KIT LAB */
+.kit-lab{padding:14px;margin:10px 0 14px;background:linear-gradient(145deg,#102f45,#061522 72%);border:1px solid #78e7ee44;border-radius:22px;box-shadow:inset 0 1px #fff2,0 16px 35px #0005}
+.kit-tabs,.kit-view-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+.kit-tabs button,.kit-view-tabs button,.kit-pattern,.kit-preset{border:1px solid #8cecf044;background:linear-gradient(145deg,#ffffff13,#061827);color:#cceaf0;border-radius:12px;padding:10px 7px;font-size:10px;font-weight:800}
+.kit-tabs button.active,.kit-view-tabs button.active,.kit-pattern.active,.kit-preset.active{border-color:#e8d18c;background:linear-gradient(135deg,#e9d69a,#a77b38);color:#17212a;box-shadow:0 0 16px #e8c87944}
+.kit-stage{position:relative;display:grid;place-items:center;min-height:260px;overflow:hidden;border:1px solid #83e9ed33;border-radius:18px;background:radial-gradient(ellipse at 50% 35%,#1d5268,#0a2638 55%,#04121e);padding:12px}
+.kit-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,#dfffff0c 50%,transparent 65%);pointer-events:none}
+.kit-stage svg{width:min(100%,260px);height:235px;filter:drop-shadow(0 15px 14px #0009);position:relative}
+.kit-stage.back svg .kit-number{display:block}
+.kit-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.kit-field{padding:10px;border:1px solid #8cecf033;border-radius:13px;background:#061a29aa;min-width:0}
+.kit-field label{display:block;color:#a9cbd5;font-size:9px;margin-bottom:7px}
+.kit-field input[type=color]{width:100%;height:35px;border:1px solid #ffffff33;border-radius:9px;background:transparent;padding:2px}
+.kit-field select{width:100%;background:#092338;color:#eaffff;border:1px solid #8cecf044;border-radius:9px;padding:8px;font:10px Vazirmatn}
+.kit-patterns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
+.kit-pattern{padding:9px 3px;font-size:9px}
+.kit-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+.kit-preset{text-align:right;display:flex;align-items:center;gap:8px}
+.kit-swatch{width:24px;height:24px;border-radius:8px;border:1px solid #fff7;flex:none}
+.kit-save-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.kit-save-row button{padding:11px;border-radius:12px;font-size:10px;font-weight:900}
+.kit-save{border:0;background:linear-gradient(110deg,#f3d993,#c28d43);color:#17212a}
+.kit-reset{border:1px solid #8cecf044;background:#ffffff0b;color:#c7e9ef}
+.kit-note{font-size:9px;line-height:1.9;color:#91b5c2;margin:10px 2px 0}
+@media(min-width:560px){.kit-options{grid-template-columns:repeat(4,minmax(0,1fr))}.kit-stage{min-height:300px}.kit-stage svg{height:270px}}
 </style></head><body>
 <div id="loading"><div class="loadbg"></div><div class="beams"></div><div class="loadbox"><div class="ball">⚽</div><div class="brand">FOOTBALLINO</div><div class="brandtag">FOOTBALL MANAGEMENT</div><p id="loadtext" style="font-size:12px;color:#d9edf0;margin:20px 0 0">ورود به دنیای فوتبالینو...</p><div class="loadline"><div class="loadfill" id="loadfill"></div></div><div class="loadmeta"><span id="loadstage">آماده‌سازی استادیوم</span><b id="loadpct">۰٪</b></div><div class="loadsteps"><span>استادیوم</span><span>مدیریت باشگاه</span><span>شروع رقابت</span></div></div></div>
 <div id="auth"><div class="authcard"><div class="authbrand">FOOTBALLINO</div><div class="authsub">BUILD YOUR LEGACY</div><h2 id="authtitle" style="font-size:19px;margin:0">به فوتبالینو خوش آمدی</h2><p class="muted" id="authdesc">وارد حساب خودت شو یا باشگاهت را بساز.</p><div class="tabs"><button class="active" id="loginTab" onclick="authMode('login')">ورود</button><button id="registerTab" onclick="authMode('register')">ساخت باشگاه</button></div>
@@ -639,10 +665,29 @@
 <section id="publicchat" class="page"><div class="facility-hero chat-hero"><div class="eyebrow">FOOTBALLINO COMMUNITY</div><div class="facility-hero-icon">🗨️</div><h2>گپ عمومی فوتبالینو</h2><p>گفت‌وگو با مدیران و جامعه فوتبالینو</p></div><div class="panel glass"><h3>تالار گفت‌وگوی عمومی</h3><p class="muted">این بخش در نسخه مستقل، پیش‌نمایش رابط کاربری است و برای ارسال پیام واقعی به سرور متصل نیست.</p><div class="rowitem">قوانین گفتگو <b>مشاهده</b></div><div class="rowitem">اتاق عمومی <b>آماده ورود</b></div><button class="primary" onclick="toast('ارسال پیام پس از اتصال سرور فعال می‌شود')">ورود به اتاق عمومی</button></div></section>
 <section id="store" class="page"><div class="panel glass store-placeholder"><div style="font-size:42px;margin-bottom:12px">🛒</div><div class="eyebrow">FOOTBALLINO STORE</div><h2>فروشگاه فوتبالینو</h2><p class="muted">صفحه فروشگاه آماده است؛ طراحی و امکانات آن در مرحله بعدی اضافه می‌شود.</p></div></section>
 <section id="settings" class="page">
- <div class="panel glass"><h2>⚙️ تنظیمات</h2><div class="rowitem">حساب کاربری <b>مدیریت</b></div><div class="rowitem">اعلان‌ها <b>روشن</b></div><div class="rowitem">صدا و جلوه‌ها <b>روشن</b></div></div>
- <div class="panel glass"><h3>🛡️ بیوگرافی باشگاه</h3><p class="muted">این متن در پروفایل باشگاه نمایش داده می‌شود و برای دیگر بازیکنان نیز قابل مشاهده خواهد بود.</p><textarea id="settingsClubAbout" class="settings-about" maxlength="300" placeholder="درباره باشگاهت بنویس..."></textarea><div class="rowitem"><small id="aboutCharCount">۰ از ۳۰۰ نویسه</small><b>حداکثر ۳۰۰ نویسه</b></div><button class="primary" id="saveClubAboutBtn" type="button" onclick="saveClubAbout()">ذخیره بیوگرافی</button></div>
- <div class="panel glass"><button class="primary" onclick="logout()">خروج از حساب</button></div>
-</section>
+  <div class="panel glass"><h2>⚙️ تنظیمات باشگاه</h2><p class="muted">مدیریت هویت و ظاهر باشگاه</p><div class="rowitem">حساب کاربری <b>مدیریت</b></div></div>
+  <div class="kit-lab">
+   <div class="eyebrow">FOOTBALLINO KIT STUDIO</div><h2 style="margin:5px 0;font-size:17px">🎽 طراحی لباس تیم</h2>
+   <p class="muted">لباس اختصاصی باشگاهت را بساز؛ هر لباس تنظیمات مستقل خودش را دارد.</p>
+   <div class="kit-tabs"><button type="button" class="active" id="kitHomeTab" onclick="selectKit('home')">لباس اول · میزبان</button><button type="button" id="kitAwayTab" onclick="selectKit('away')">لباس دوم · میهمان</button></div>
+   <div class="kit-stage" id="kitStage"><svg id="kitSvg" viewBox="0 0 240 250" role="img" aria-label="پیش‌نمایش لباس فوتبال"></svg></div>
+   <div class="kit-view-tabs"><button type="button" class="active" id="kitFrontTab" onclick="setKitView('front')">نمای جلو</button><button type="button" id="kitBackTab" onclick="setKitView('back')">نمای پشت</button></div>
+   <h3 style="margin:14px 0 5px;font-size:12px">طرح‌های اختصاصی آماده</h3><div class="kit-presets" id="kitPresets"></div>
+   <h3 style="margin:14px 0 5px;font-size:12px">شخصی‌سازی جزئیات</h3>
+   <div class="kit-options">
+    <div class="kit-field"><label for="kitPrimary">رنگ اصلی</label><input id="kitPrimary" type="color" value="#123b67" oninput="changeKitColor('primary',this.value)"></div>
+    <div class="kit-field"><label for="kitSecondary">رنگ دوم</label><input id="kitSecondary" type="color" value="#f0d17a" oninput="changeKitColor('secondary',this.value)"></div>
+    <div class="kit-field"><label for="kitAccent">رنگ جزئیات</label><input id="kitAccent" type="color" value="#ffffff" oninput="changeKitColor('accent',this.value)"></div>
+    <div class="kit-field"><label for="kitCollar">مدل یقه</label><select id="kitCollar" onchange="changeKitOption('collar',this.value)"><option value="round">گرد</option><option value="v">هفت</option><option value="classic">کلاسیک</option></select></div>
+    <div class="kit-field"><label for="kitSleeve">نوع آستین</label><select id="kitSleeve" onchange="changeKitOption('sleeve',this.value)"><option value="short">کوتاه</option><option value="long">بلند</option></select></div>
+   </div>
+   <div class="kit-field" style="margin-top:9px"><label>الگوی لباس</label><div class="kit-patterns"><button type="button" class="kit-pattern active" data-pattern="solid" onclick="changeKitPattern('solid')">ساده</button><button type="button" class="kit-pattern" data-pattern="stripes" onclick="changeKitPattern('stripes')">راه‌راه</button><button type="button" class="kit-pattern" data-pattern="diagonal" onclick="changeKitPattern('diagonal')">مورب</button><button type="button" class="kit-pattern" data-pattern="geo" onclick="changeKitPattern('geo')">هندسی</button><button type="button" class="kit-pattern" data-pattern="hoop" onclick="changeKitPattern('hoop')">افقی</button><button type="button" class="kit-pattern" data-pattern="split" onclick="changeKitPattern('split')">دو تکه</button></div></div>
+   <div class="kit-save-row"><button type="button" class="kit-save" onclick="saveKitDesign()">ذخیره طراحی</button><button type="button" class="kit-reset" onclick="resetKitDesign()">بازگشت به طرح قبلی</button></div>
+   <p class="kit-note">پیش‌نمایش و انتخاب طرح در این مرحله فعال است. ذخیره فعلی روی همین دستگاه انجام می‌شود؛ اتصال ذخیره لباس به حساب باشگاه در مرحله اتصال پایگاه‌داده اضافه خواهد شد.</p>
+  </div>
+  <div class="panel glass"><h3>🛡️ بیوگرافی باشگاه</h3><p class="muted">این متن در پروفایل باشگاه نمایش داده می‌شود و برای دیگر بازیکنان نیز قابل مشاهده خواهد بود.</p><textarea id="settingsClubAbout" class="settings-about" maxlength="300" placeholder="درباره باشگاهت بنویس..."></textarea><div class="rowitem"><small id="aboutCharCount">۰ از ۳۰۰ نویسه</small><b>حداکثر ۳۰۰ نویسه</b></div><button class="primary" id="saveClubAboutBtn" type="button" onclick="saveClubAbout()">ذخیره بیوگرافی</button></div>
+  <div class="panel glass"><button class="primary" onclick="logout()">خروج از حساب</button></div>
+ </section>
 <section id="competitions" class="page panel glass"><h2>مسابقات باشگاه</h2><p class="muted">برنامه مسابقات و نتایج در این بخش نمایش داده می‌شود.</p></section><section id="lineup" class="page panel glass"><h2>ترکیب تیم</h2><div class="herohead glass">⚽<p>زمین مسابقه · ۴-۳-۳</p>دروازه‌بان　 مدافعان　 هافبک‌ها　 مهاجمان</div></section><section id="training" class="page panel glass"><h2>تمرین تیم</h2><div class="tilegrid"><div class="tile">🏃<br>آمادگی جسمانی</div><div class="tile">⚽<br>مهارت فنی</div><div class="tile">🧠<br>تاکتیک</div><div class="tile">🛡️<br>دفاع</div></div></section><section id="transfers" class="page panel glass"><h2>نقل‌وانتقالات</h2><p class="muted">بازار بازیکنان و مدیریت قراردادها</p></section><section id="assets" class="page panel glass"><h2>تالار دارایی‌ها</h2><div class="tilegrid"><div class="tile">💰<br>دارایی مالی</div><div class="tile">🏟️<br>امکانات باشگاه</div><div class="tile">🏆<br>افتخارات</div><div class="tile">🎒<br>آیتم‌ها</div></div></section>
 <div class="follow-modal" id="clubFollowModal" onclick="if(event.target===this)closeClubFollowList()"><div class="follow-modal-card glass"><button class="modal-close" type="button" onclick="closeClubFollowList()">✕</button><div class="eyebrow">CLUB COMMUNITY</div><h2 id="clubFollowTitle">دنبال‌کنندگان</h2><div class="follow-list" id="clubFollowList"><div class="profile-empty">در حال دریافت فهرست...</div></div></div></div>
  <div class="match-modal" id="matchDetails" onclick="if(event.target===this)closeGameDetails()"><div class="match-modal-card glass"><button class="modal-close" onclick="closeGameDetails()">✕</button><div class="eyebrow">MATCH REPORT</div><h2 id="matchDetailsTitle"></h2><p class="muted" id="matchDetailsMeta"></p><h3>گل‌زنان</h3><div id="matchScorers"></div><h3>پاس‌گل‌ها</h3><div id="matchAssists"></div><h3>جدول رویدادهای بازی</h3><div id="matchEvents"></div><button class="primary" onclick="toast('بازپخش کامل پس از اتصال موتور مسابقه فعال می‌شود')">▶ تماشای بازپخش</button></div></div></main><nav class="bottom" id="bottom"><button class="navitem active" onclick="nav(this,'club')"><span>♜</span>کلاب من</button><button class="navitem" onclick="nav(this,'league')"><span>◎</span>لیگ</button><button class="navitem" onclick="nav(this,'social')"><span>▤</span>اجتماعی</button><button class="navitem" onclick="nav(this,'cup')"><span>🏆</span>جام</button><button class="navitem" onclick="nav(this,'alliance')"><span>⬡</span>اتحاد</button></nav><div class="toast" id="toast"></div>
