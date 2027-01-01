@@ -1029,6 +1029,7 @@ async function messengerInit(){
  const auth=await withTimeout(sb.auth.getUser(),7000,'پاسخ احراز هویت Supabase دریافت نشد');
  const user=auth.data?.user;if(auth.error)throw auth.error;if(!user)throw new Error('نشست کاربری پیدا نشد؛ دوباره وارد حساب شو');
  messengerUserId=user.id;messengerIsAdmin=user.email?.toLowerCase()==='alireza84kurd@gmail.com'&&user.app_metadata?.role==='admin'&&user.app_metadata?.is_admin===true;
+ try{const autoEvents=await sb.rpc('messenger_auto_finalize_expired');if(autoEvents.error)console.warn('expired event settlement',autoEvents.error)}catch(e){console.warn('expired event settlement',e)}
  const notifyBtn=$('messengerNotifyBtn');if(notifyBtn)notifyBtn.textContent=('Notification' in window&&Notification.permission==='granted')?'🔔 اعلان‌ها روشن':'🔔 فعال‌سازی اعلان گوشی';
  stage('دریافت صندوق سیستمی…');
  const sys=await withTimeout(sb.from('messenger_conversations').select('id').eq('kind','system').eq('participant_a',user.id).maybeSingle(),7000,'دریافت صندوق سیستمی از دیتابیس پاسخ نداد');
@@ -1077,7 +1078,7 @@ async function messengerPublishChannelPost(){
  if(type==='poll'){const question=($('messengerPollQuestion')?.value||'').trim(),options=($('messengerPollOptions')?.value||'').split('\\n').map(x=>x.trim()).filter(Boolean);if(!question||options.length<2||options.length>10){toast('سؤال و ۲ تا ۱۰ گزینه وارد کن.');return}payload={question,options}}
  if(type==='challenge'||type==='raffle'){
   const prize=Math.max(1,Math.floor(Number($('messengerEventPrize')?.value||1000))),winnerCount=Math.max(1,Math.min(100,Number($('messengerEventWinners')?.value||1))),capacity=Math.max(0,Math.floor(Number($('messengerEventCapacity')?.value||0)));
-  const ends=($('messengerEventEnds')?.value||'').trim();
+  const ends=($('messengerEventEnds')?.value||'').trim();if(!ends||new Date(ends).getTime()<=Date.now()){toast('برای رویداد زمان پایان آینده تعیین کن تا انتخاب برندگان خودکار انجام شود.');return}
   payload={kind:type,status:'open',prize_diamonds:prize,winner_count:winnerCount,max_participants:capacity||null,ends_at:ends?new Date(ends).toISOString():null,ticket_cost:type==='raffle'?Math.max(0,Math.floor(Number($('messengerEventTicketCost')?.value||10))):0,max_tickets_per_user:Math.max(1,Math.min(100,Number($('messengerEventMaxTickets')?.value||1)))};
  }
  const r=await sb.rpc('messenger_admin_broadcast',{p_kind:'official',p_body:body,p_media_url:media,p_pin:pin,p_content_type:type,p_payload:payload});if(r.error){toast('انتشار پست انجام نشد: '+r.error.message);return}
