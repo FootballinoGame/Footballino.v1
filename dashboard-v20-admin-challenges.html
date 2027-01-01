@@ -1652,7 +1652,7 @@ function footballinoAdminTypeChanged(){$('adminRaffleFields')?.classList.toggle(
 function footballinoAdminResetForm(){
  const form=$('footballinoAdminChallengeForm');if(!form)return;form.reset();
  $('adminChallengeId').value='';$('adminFormTitle').textContent='ساخت چالش جدید';$('adminChallengeSaveBtn').textContent='＋ ساخت و ذخیره چالش';
- $('adminChallengeScope').disabled=false;
+ $('adminChallengeScope').disabled=false;$('adminChallengeType').disabled=false;
  $('adminChallengeStarts').value=footballinoAdminLocalInput(new Date(Date.now()+60000).toISOString());
  $('adminChallengeEnds').value=footballinoAdminLocalInput(new Date(Date.now()+7*86400000).toISOString());
  $('adminPrizeRows').innerHTML='';
@@ -1727,7 +1727,7 @@ async function footballinoAdminLoadChallenges(){
 function footballinoAdminEditChallenge(id){
  const c=footballinoAdminChallenges.find(x=>x.id===id);if(!c)return;if(['completed','cancelled'].includes(c.status)){toast('چالش پایان‌یافته یا لغوشده قابل ویرایش نیست.');return}
  $('adminChallengeId').value=c.id;$('adminFormTitle').textContent='ویرایش چالش';$('adminChallengeSaveBtn').textContent='ذخیره تغییرات';
- $('adminChallengeScope').value=c.scope;$('adminChallengeScope').disabled=true;$('adminChallengeType').value=c.challenge_type;
+ $('adminChallengeScope').value=c.scope;$('adminChallengeScope').disabled=true;$('adminChallengeType').value=c.challenge_type;$('adminChallengeType').disabled=c.scope==='channel';
  $('adminChallengeTitle').value=c.title;$('adminChallengeDescription').value=c.description||'';
  $('adminChallengeStarts').value=footballinoAdminLocalInput(c.starts_at);$('adminChallengeEnds').value=footballinoAdminLocalInput(c.ends_at);
  $('adminChallengeWinnersCount').value=c.winners_count;$('adminChallengeWinnerMode').value=c.scoring_rules?.winner_mode||'score';footballinoAdminTypeChanged();
@@ -1735,7 +1735,7 @@ function footballinoAdminEditChallenge(id){
  $('adminChallengeScope').scrollIntoView({behavior:'smooth',block:'center'});
 }
 async function footballinoAdminSetStatus(id,status){
- try{const {error}=await sb.from('footballino_challenges').update({status,updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error;toast('وضعیت چالش تغییر کرد.');await footballinoAdminLoadChallenges();await loadMissionsPage()}catch(e){toast(e.message||'تغییر وضعیت ناموفق بود.')}
+ try{const {error}=await sb.rpc('footballino_admin_set_challenge_status',{p_challenge_id:id,p_status:status});if(error)throw error;toast('وضعیت چالش تغییر کرد.');await footballinoAdminLoadChallenges();await loadMissionsPage()}catch(e){toast(e.message||'تغییر وضعیت ناموفق بود.')}
 }
 async function footballinoAdminShowParticipants(id){
  const c=footballinoAdminChallenges.find(x=>x.id===id);if(!c)return;footballinoAdminCurrentChallenge=c;
