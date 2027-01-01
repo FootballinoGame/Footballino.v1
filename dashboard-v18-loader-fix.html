@@ -796,7 +796,8 @@ main#game>#profile.page.active{display:grid!important}
 #messages .official-reaction.active{background:#e8c34b!important;color:#153a2b!important}
 @media(min-width:700px){#messages.messenger-page{max-width:760px;margin:0 auto!important}}
 
-</style></head><body>
+.official-delete{margin-inline-start:auto;border:1px solid #ff8585;background:#702b2b;color:white;border-radius:8px;padding:5px 9px;font-size:11px}
+.daily-box-modal{position:fixed;inset:0;z-index:99999;background:#00180fe8;display:grid;place-items:center;padding:20px}.daily-box-modal.hidden{display:none}.daily-box-panel{position:relative;width:min(440px,100%);padding:24px 18px;border-radius:24px;text-align:center;color:white;background:linear-gradient(150deg,#145d3a,#062e25);border:1px solid #d5bd4b;box-shadow:0 20px 70px #000b}.daily-box-close{position:absolute;left:12px;top:10px;border:0;background:#ffffff18;color:white;border-radius:50%;width:32px;height:32px;font-size:22px}.daily-box-kicker{font-size:10px;letter-spacing:2px;color:#e6cf61}.daily-box-panel h2{color:#ffe27a;margin:12px 0}.daily-box-panel p{color:#c5e5d1;font-size:13px}.daily-boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.daily-boxes button{min-height:110px;border:1px solid #e4c85d;border-radius:16px;background:linear-gradient(145deg,#287a4a,#0c452d);color:#ffe17a;font-size:36px;box-shadow:0 5px 0 #052c1d}.daily-boxes button small{display:block;color:white;font-size:11px;margin-top:8px}#dailyBoxResult{min-height:30px;color:#ffe27a;font-size:16px}.daily-box-note{display:block;color:#c5e5d1;font-size:10px;line-height:1.8}</style></head><body>
 <div id="loading"><div class="loadbg"></div><div class="beams"></div><div class="loadbox"><div class="ball">⚽</div><div class="brand">FOOTBALLINO</div><div class="brandtag">FOOTBALL MANAGEMENT</div><p id="loadtext" style="font-size:12px;color:#d9edf0;margin:20px 0 0">ورود به دنیای فوتبالینو...</p><div class="loadline"><div class="loadfill" id="loadfill"></div></div><div class="loadmeta"><span id="loadstage">آماده‌سازی استادیوم</span><b id="loadpct">۰٪</b></div><div class="loadsteps"><span>استادیوم</span><span>مدیریت باشگاه</span><span>شروع رقابت</span></div></div></div>
 <div id="auth"><div class="authcard"><div class="authbrand">FOOTBALLINO</div><div class="authsub">BUILD YOUR LEGACY</div><h2 id="authtitle" style="font-size:19px;margin:0">به فوتبالینو خوش آمدی</h2><p class="muted" id="authdesc">وارد حساب خودت شو یا باشگاهت را بساز.</p><div class="tabs"><button class="active" id="loginTab" onclick="authMode('login')">ورود</button><button id="registerTab" onclick="authMode('register')">ساخت باشگاه</button></div>
 <form id="loginForm" onsubmit="return doLogin(event)"><div class="field"><label>ایمیل</label><input id="loginEmail" type="email" placeholder="name@example.com" required></div><div class="field"><label>رمز عبور</label><div class="passrow"><input id="loginPass" type="password" placeholder="رمز عبور" required><button type="button" onclick="togglePass('loginPass',this)">نمایش</button></div></div><div class="formmsg" id="loginMsg"></div><button class="primary">ورود به بازی</button><button type="button" class="more" style="display:block;margin:12px auto" onclick="forgotPassword()">فراموشی رمز عبور؟</button></form>
@@ -1136,20 +1137,23 @@ async function messengerRenderOfficialPosts(posts){
   const viewCount=views.filter(x=>x.message_id===m.id).length+(unseen.includes(m.id)?1:0);
   const commentHtml=cs.map(c=>'<div class="official-comment"><b>'+messengerEscape(clubNames[c.user_id]||'مدیر باشگاه')+' · '+messengerTime(c.created_at)+'</b>'+messengerEscape(c.body).replace(/\\n/g,'<br>')+'</div>').join('');
   const media=messengerRenderMedia(m),poll=messengerRenderPollCard(m,pollVotes),activity=messengerRenderActivityCard(m,entries);
-  return '<article class="messenger-bubble official-post" id="official-post-'+m.id+'"><div class="official-post-brand"><span>📣 کانال رسمی Footballino</span><span style="color:#72d9e8;font-size:10px">✓ رسمی</span></div>'+(m.is_pinned?'<div class="official-post-pin">📌 پست سنجاق‌شده</div>':'')+'<div class="official-post-body">'+messengerEscape(m.body).replace(/\\n/g,'<br>')+'</div>'+media+poll+activity+'<footer class="official-post-footer"><b>تیم پشتیبانی</b><time>'+messengerTime(m.created_at)+'</time></footer><div class="official-post-stats"><span>👁 '+viewCount+' بازدید</span><span>💬 '+cs.length+' دیدگاه</span></div>'+messengerRenderReactionButtons(m,rs,mine)+'<section class="official-comments"><div class="official-comments-title">دیدگاه‌ها</div><div>'+commentHtml+'</div><form class="official-comment-form" onsubmit="messengerAddPostComment(event,\''+m.id+'\')"><input maxlength="1000" placeholder="دیدگاهت را بنویس…" required><button type="submit">ارسال</button></form></section></article>';
+  return '<article class="messenger-bubble official-post" id="official-post-'+m.id+'"><div class="official-post-brand">'+(messengerIsAdmin?'<button class="official-delete" data-mid="'+m.id+'" onclick="messengerDeleteOfficialPost(this.dataset.mid)">🗑 حذف پست</button>':'')+'<span>📣 کانال رسمی Footballino</span><span style="color:#72d9e8;font-size:10px">✓ رسمی</span></div>'+(m.is_pinned?'<div class="official-post-pin">📌 پست سنجاق‌شده</div>':'')+'<div class="official-post-body">'+messengerEscape(m.body).replace(/\\n/g,'<br>')+'</div>'+media+poll+activity+'<footer class="official-post-footer"><b>تیم پشتیبانی</b><time>'+messengerTime(m.created_at)+'</time></footer><div class="official-post-stats"><span>👁 '+viewCount+' بازدید</span><span>💬 '+cs.length+' دیدگاه</span></div>'+messengerRenderReactionButtons(m,rs,mine)+'<section class="official-comments"><div class="official-comments-title">دیدگاه‌ها</div><div>'+commentHtml+'</div><form class="official-comment-form" onsubmit="messengerAddPostComment(event,\''+m.id+'\')"><input maxlength="1000" placeholder="دیدگاهت را بنویس…" required><button type="submit">ارسال</button></form></section></article>';
  }).join('');
 }
 
+async function messengerDeleteOfficialPost(messageId){
+ if(!messengerIsAdmin||!confirm('این پست و همه دیدگاه‌ها و واکنش‌هایش حذف شود؟'))return;
+ const r=await sb.rpc('delete_messenger_message',{p_message_id:messageId});
+ if(r.error){toast('حذف پیام ناموفق بود: '+r.error.message);return}
+ toast('پست حذف شد.');await messengerOpen(messengerActiveId,false);
+}
 async function messengerVotePoll(messageId,optionIndex){
  if(!messengerUserId)return;
- const q=await sb.from('messenger_poll_votes').select('id').eq('message_id',messageId).eq('user_id',messengerUserId).maybeSingle();
- if(q.error){toast('دریافت رأی ناموفق بود.');return}
- let r;
- if(q.data)r=await sb.from('messenger_poll_votes').update({option_index:optionIndex}).eq('id',q.data.id);
- else r=await sb.from('messenger_poll_votes').insert({message_id:messageId,user_id:messengerUserId,option_index:optionIndex});
- if(r.error){toast('ثبت رأی ناموفق بود.');return}
+ const r=await sb.from('messenger_poll_votes').upsert({message_id:messageId,user_id:messengerUserId,option_index:optionIndex},{onConflict:'message_id,user_id'});
+ if(r.error){toast('ثبت رأی ناموفق بود: '+r.error.message);return}
  await messengerOpen(messengerActiveId,false);
 }
+
 async function messengerJoinActivity(messageId,kind){
  if(!messengerUserId)return;
  const q=await sb.from('messenger_post_entries').select('id').eq('message_id',messageId).eq('user_id',messengerUserId).maybeSingle();
@@ -1205,7 +1209,7 @@ async function messengerOpen(id,show=true){
  messengerActiveId=id;
  $('messengerChatTitle').textContent=row.kind==='official'?'کانال رسمی Footballino':row.displayTitle;$('messengerChatSubtitle').textContent=row.kind==='direct'?'گفتگوی خصوصی مدیران باشگاه':row.kind==='system'?'پیام‌های سیستمی و اطلاعیه‌های مدیریت':'تیم پشتیبانی · عضویت خودکار · پست و دیدگاه‌ها';$('messengerChatAvatar').textContent=row.kind==='official'?'📣':row.avatar;
  if(show)messengerShow('chat');
- const q=await sb.from('messenger_messages').select('id,sender_id,body,created_at,read_at,media_url,media_type,is_pinned').eq('conversation_id',id).order('created_at',{ascending:true}).limit(300);
+ const q=await sb.from('messenger_messages').select('id,sender_id,body,created_at,read_at,media_url,media_type,is_pinned,content_type,payload').eq('conversation_id',id).order('created_at',{ascending:true}).limit(300);
  if(q.error){toast('دریافت پیام‌ها ناموفق بود.');return}
  const channelPost=row.kind==='official';if(channelPost){await messengerRenderOfficialPosts(q.data||[])}else{$('messengerMessages').innerHTML=q.data?.length?q.data.map(m=>'<div class="messenger-bubble '+(m.sender_id===messengerUserId?'mine':'')+'">'+messengerEscape(m.body).replace(/\\n/g,'<br>')+'<time>'+messengerTime(m.created_at)+'</time></div>').join(''):'<div class="messenger-empty">هنوز پیامی ارسال نشده است.</div>'}
  $('messengerMessages').scrollTop=$('messengerMessages').scrollHeight;
@@ -1546,6 +1550,20 @@ let loadBusy=false,loadingRun=0;
 function withTimeout(promise,ms,label){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label||'timeout')),ms)})]).finally(()=>clearTimeout(timer))}
 function setLoadProgress(value,label){$('loadfill').style.width=value+'%';$('loadpct').textContent=value.toLocaleString('fa-IR')+'٪';$('loadstage').textContent=label;$('loadtext').textContent=label}
 function loadingError(title,desc){$('loadtext').textContent=title;$('loadstage').textContent='بارگذاری متوقف شد';$('loadpct').textContent='نیاز به تلاش دوباره';$('loadfill').style.width='0%';let box=document.querySelector('.loadbox'),panel=$('loadError');if(!panel){panel=document.createElement('div');panel.id='loadError';panel.style.cssText='margin-top:16px;padding:13px;border:1px solid #f2c66d66;border-radius:15px;background:#061522e8;color:#e8fbff;font-size:12px;line-height:2';panel.innerHTML='<div id="loadErrorText"></div><button id="loadRetry" type="button" style="margin-top:10px;width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(100deg,#f2c66d,#ffe3a1);color:#102333;font:700 13px Vazirmatn,Tahoma">تلاش دوباره</button>';box.appendChild(panel);$('loadRetry').addEventListener('click',startLoading)}$('loadErrorText').textContent=desc}
+async function showDailyBox(){
+ try{const {data:{user}}=await sb.auth.getUser();if(!user)return;const today=new Date().toISOString().slice(0,10);
+ const q=await sb.from('daily_box_claims').select('coins,diamonds').eq('user_id',user.id).eq('claim_date',today).maybeSingle();
+ if(q.error)throw q.error;if(!q.data)$('dailyBoxModal').classList.remove('hidden');
+ }catch(e){console.warn('daily reward check',e)}
+}
+async function claimDailyBox(index){
+ const buttons=document.querySelectorAll('.daily-boxes button');buttons.forEach(b=>b.disabled=true);
+ const r=await sb.rpc('claim_daily_box',{p_box_index:index});
+ if(r.error){$('dailyBoxResult').textContent=r.error.message;buttons.forEach(b=>b.disabled=false);return}
+ const coins=Number(r.data.coins||0),diamonds=Number(r.data.diamonds||0);
+ $('dailyBoxResult').textContent='🎉 جایزه تو: '+(coins?coins.toLocaleString('fa-IR')+' سکه ':'')+(diamonds?diamonds+' الماس':'');
+}
+function closeDailyBox(){$('dailyBoxModal')?.classList.add('hidden')}
 async function startLoading(){
  if(loadBusy)return;loadBusy=true;const run=++loadingRun;
  $('loadError')?.remove();$('loading').classList.remove('out');$('loading').style.display='grid';$('auth').style.display='none';$('game').style.display='none';$('bottom').style.display='none';
@@ -1574,7 +1592,7 @@ async function startLoading(){
    setLoadProgress(90,'در حال دریافت اطلاعات باشگاه...');
    const p=await withTimeout(sb.from('club_profiles').select('club_name,badge_id').eq('user_id',session.user.id).maybeSingle(),9000,'timeout');
    if(p.error)throw p.error;
-   if(p.data){setClub(p.data.club_name);await loadClubDashboard(session.user.id);showGame()}
+   if(p.data){setClub(p.data.club_name);await loadClubDashboard(session.user.id);showGame();setTimeout(showDailyBox,700)}
    else{authMode('register');$('auth').style.display='block';$('regEmail').value=session.user.email||'';$('regMsg').textContent='حسابت تأیید شده؛ نام باشگاه و نشانت را تکمیل کن.'}
   }else{$('auth').style.display='block';$('game').style.display='none';$('bottom').style.display='none';authMode('login')}
   if(run!==loadingRun)return;
@@ -1614,4 +1632,4 @@ setTimeout(function(){
     }
   }
 },1200);
-</script></body></html>
+</script><div id="dailyBoxModal" class="daily-box-modal hidden"><div class="daily-box-panel"><button class="daily-box-close" onclick="closeDailyBox()">×</button><div class="daily-box-kicker">FOOTBALLINO DAILY GIFT</div><h2>🎁 هدیه روزانه فوتبالینو</h2><p>یکی از سه جعبه را انتخاب کن؛ هر ۲۴ ساعت یک‌بار.</p><div class="daily-boxes"><button onclick="claimDailyBox(1)">🎁<small>جعبه اول</small></button><button onclick="claimDailyBox(2)">🎁<small>جعبه دوم</small></button><button onclick="claimDailyBox(3)">🎁<small>جعبه سوم</small></button></div><div id="dailyBoxResult"></div><small class="daily-box-note">۵۰۰۰ سکه، ۲۰۰۰ سکه یا ۵ الماس؛ ترتیب جوایز هر روز جابه‌جا می‌شود.</small></div></div></body></html>
