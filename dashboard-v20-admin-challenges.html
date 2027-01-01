@@ -1366,7 +1366,7 @@ async function messengerReactPost(messageId,reaction){
 }
 async function messengerAddPostComment(e,messageId){
  if(e?.preventDefault)e.preventDefault();
- const form=e?.currentTarget||e?.target?.closest?.('form.official-comment-form');
+ const form=e?.target?.closest?.('form.official-comment-form')||(e?.currentTarget?.matches?.('form.official-comment-form')?e.currentTarget:null);
  if(!form||!messageId){toast('فرم دیدگاه معتبر نیست؛ کانال را دوباره باز کن.');return}
  const input=form.querySelector('input,textarea');
  const body=String(input?.value||'').trim();
