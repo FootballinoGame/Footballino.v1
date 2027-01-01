@@ -980,7 +980,7 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
 (()=>{'use strict';
 const loading=document.getElementById('loading'),auth=document.getElementById('auth'),fill=document.getElementById('loadfill'),percent=document.getElementById('loadpct'),status=document.getElementById('loadstage'),loadText=document.getElementById('loadtext');
 const loadError=document.getElementById('loadError'),loadErrorTitle=document.getElementById('loadErrorTitle'),loadErrorText=document.getElementById('loadErrorText'),retryLoad=document.getElementById('retryLoad');
-const minimum=7000;let bootRun=0;
+const minimum=1200;let bootRun=0;
 const faNumber=n=>new Intl.NumberFormat('fa-IR').format(n);
 let shownProgress=0;
 function progress(value,label){shownProgress=value;fill.style.width=value+'%';percent.textContent=faNumber(value)+'٪';status.textContent=label;loadText.textContent=label}
@@ -1018,11 +1018,7 @@ async function verifySystem(onStage){
  // of the same document even when the page itself has loaded successfully.
  if(!document.getElementById('auth')||!document.getElementById('submitBtn'))throw new Error('Authentication shell is incomplete');
  await onStage(60,'ساختار ورود و مدیریت باشگاه بررسی شد');
- const assetUrl=new URL('./assets/tunnel.svg',document.baseURI);
- const assetResponse=await fetchChecked(assetUrl.href);
- const svg=await assetResponse.text();
- if(!svg.includes('<svg')||!svg.includes('</svg>'))throw new Error('Loading artwork check failed');
- await onStage(85,'تصویر پس‌زمینه دریافت و بررسی شد');
+ await onStage(85,'آماده‌سازی صفحه ورود');
  if(!navigator.onLine)throw 'offline';
 }
 async function boot(){
@@ -1299,48 +1295,37 @@ verifyBtn.addEventListener('click',async()=>{
  finally{verifyBtn.disabled=false;verifyBtn.textContent='تأیید ایمیل و ساخت باشگاه'}
 });
 const baseShowAuth=showAuth;
-/* Restore the persisted Supabase session before showing the login form.
-   Supabase JS stores and refreshes the session; closing the tab/app must not sign the player out. */
+/* Show the auth UI immediately. Session restoration runs in the background,
+   so a slow/blocked Supabase request can never leave the tabs hidden. */
 let sessionRestoreStarted=false;
 showAuth=function(){
  if(sessionRestoreStarted)return;
  sessionRestoreStarted=true;
- setTimeout(async()=>{
-  const hash=new URLSearchParams(location.hash.slice(1));
-  const token=hash.get('access_token'),type=hash.get('type');
-  if(token&&type==='recovery'){
-   baseShowAuth();recoveryMode=true;activeAccessToken=token;mode='reset';title.textContent='بازنشانی رمز عبور';subtitle.textContent='رمز عبور جدیدت را وارد و تأیید کن.';options.style.display='none';teamNameField.style.display='none';emblemArea.style.display='none';confirmField.style.display='block';confirmPassword.required=true;strengthWrap.style.display='block';submit.textContent='ذخیره رمز جدید';msg('لینک بازیابی معتبر است. رمز جدید را تعیین کن.');history.replaceState(null,'',location.pathname+location.search);return;
-  }
+ const hash=new URLSearchParams(location.hash.slice(1));
+ const token=hash.get('access_token'),type=hash.get('type');
+ if(token&&type==='recovery'){
+  baseShowAuth();recoveryMode=true;activeAccessToken=token;mode='reset';title.textContent='بازنشانی رمز عبور';subtitle.textContent='رمز عبور جدیدت را وارد و تأیید کن.';options.style.display='none';teamNameField.style.display='none';emblemArea.style.display='none';confirmField.style.display='block';confirmPassword.required=true;strengthWrap.style.display='block';submit.textContent='ذخیره رمز جدید';msg('لینک بازیابی معتبر است. رمز جدید را تعیین کن.');history.replaceState(null,'',location.pathname+location.search);return;
+ }
+ baseShowAuth();
+ if(!navigator.onLine)return;
+ (async()=>{
   try{
    const restored=await authClient.auth.getSession();
-   if(restored.error)throw restored.error;
    const session=restored.data?.session;
-   if(session?.access_token){
-    const checked=await authClient.auth.getUser();
-    if(checked.error)throw checked.error;
-    const user=checked.data?.user;
-    if(user){
-     activeAccessToken=(await authClient.auth.getSession()).data.session?.access_token||session.access_token;
-     activeUser=user;
-     const q=await fetch(SUPABASE_URL+'/rest/v1/clubs?select=id,name&owner_id=eq.'+encodeURIComponent(user.id),{headers:{...authHeaders,Authorization:'Bearer '+activeAccessToken}});
-     const clubs=await q.json().catch(()=>[]);
-     if(!q.ok)throw new Error('دریافت اطلاعات باشگاه ناموفق بود.');
-     if(clubs.length){enterGame();return}
-     baseShowAuth();setMode('register');mode='finish';title.textContent='تکمیل ساخت باشگاه';subtitle.textContent='حسابت فعال است؛ فقط اطلاعات باشگاهت را تکمیل کن.';options.style.display='none';teamNameField.style.display='block';emblemArea.style.display='block';confirmField.style.display='none';teamName.required=true;submit.textContent='تکمیل ساخت تیم';msg('حساب قبلی بازیابی شد؛ نیازی به ورود دوباره نیست.');
-     const pending=localStorage.getItem('footballino_pending_club');if(pending)teamName.value=pending;
-     return;
-    }
-   }
-  }catch(err){console.warn('Session restore failed; showing sign-in:',err)}
-  baseShowAuth();
-  if(!token)return;
-  try{
-   const user=await api('/auth/v1/user',null,token);
-   activeAccessToken=token;activeUser=user;
-   await createClub(token,user);
-   history.replaceState(null,'',location.pathname+location.search);
-  }catch(err){msg('تأیید ایمیل انجام شد، اما تکمیل باشگاه ناموفق بود: '+err.message)}
- },0);
+   if(!session?.access_token)return;
+   const checked=await authClient.auth.getUser();
+   const user=checked.data?.user;
+   if(!user)return;
+   activeAccessToken=(await authClient.auth.getSession()).data.session?.access_token||session.access_token;
+   activeUser=user;
+   const q=await fetch(SUPABASE_URL+'/rest/v1/clubs?select=id,name&owner_id=eq.'+encodeURIComponent(user.id),{headers:{...authHeaders,Authorization:'Bearer '+activeAccessToken}});
+   const clubs=await q.json().catch(()=>[]);
+   if(!q.ok)throw new Error('دریافت اطلاعات باشگاه ناموفق بود.');
+   if(clubs.length){enterGame();return}
+   setMode('register');mode='finish';title.textContent='تکمیل ساخت باشگاه';subtitle.textContent='حسابت فعال است؛ فقط اطلاعات باشگاهت را تکمیل کن.';options.style.display='none';teamNameField.style.display='block';emblemArea.style.display='block';confirmField.style.display='none';teamName.required=true;submit.textContent='تکمیل ساخت تیم';msg('حساب قبلی بازیابی شد؛ نیازی به ورود دوباره نیست.');
+   const pending=localStorage.getItem('footballino_pending_club');if(pending)teamName.value=pending;
+  }catch(err){console.warn('Background session restore failed:',err)}
+ })();
 };
 authClient.auth.onAuthStateChange((event,session)=>{
  if(session){activeAccessToken=session.access_token;activeUser=session.user}
