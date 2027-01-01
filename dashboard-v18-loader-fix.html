@@ -1579,9 +1579,8 @@ function withTimeout(promise,ms,label){let timer;return Promise.race([promise,ne
 function setLoadProgress(value,label){$('loadfill').style.width=value+'%';$('loadpct').textContent=value.toLocaleString('fa-IR')+'٪';$('loadstage').textContent=label;$('loadtext').textContent=label}
 function loadingError(title,desc){$('loadtext').textContent=title;$('loadstage').textContent='بارگذاری متوقف شد';$('loadpct').textContent='نیاز به تلاش دوباره';$('loadfill').style.width='0%';let box=document.querySelector('.loadbox'),panel=$('loadError');if(!panel){panel=document.createElement('div');panel.id='loadError';panel.style.cssText='margin-top:16px;padding:13px;border:1px solid #f2c66d66;border-radius:15px;background:#061522e8;color:#e8fbff;font-size:12px;line-height:2';panel.innerHTML='<div id="loadErrorText"></div><button id="loadRetry" type="button" style="margin-top:10px;width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(100deg,#f2c66d,#ffe3a1);color:#102333;font:700 13px Vazirmatn,Tahoma">تلاش دوباره</button>';box.appendChild(panel);$('loadRetry').addEventListener('click',startLoading)}$('loadErrorText').textContent=desc}
 async function showDailyBox(){
- try{const {data:{user}}=await sb.auth.getUser();if(!user)return;const today=new Date().toISOString().slice(0,10);
- const q=await sb.from('daily_box_claims').select('coins,diamonds').eq('user_id',user.id).eq('claim_date',today).maybeSingle();
- if(q.error)throw q.error;if(!q.data)$('dailyBoxModal').classList.remove('hidden');
+ try{const {data:{user}}=await sb.auth.getUser();if(!user)return;const q=await sb.from('daily_box_claims').select('created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1).maybeSingle();
+ if(q.error)throw q.error;const last=q.data?.created_at?new Date(q.data.created_at).getTime():0;if(!last||Date.now()-last>=86400000)$('dailyBoxModal').classList.remove('hidden');
  }catch(e){console.warn('daily reward check',e)}
 }
 async function claimDailyBox(index){
