@@ -1358,17 +1358,34 @@ async function messengerReactPost(messageId,reaction){
  finally{messengerReactionLocks.delete(lock)}
 }
 async function messengerAddPostComment(e,messageId){
- e.preventDefault();const form=e.currentTarget;if(!messengerUserId){toast('برای دیدگاه گذاشتن باید وارد حسابت شوی.');return}
- const input=form?.querySelector('input'),body=(input?.value||'').trim();if(!body)return;
+ if(e?.preventDefault)e.preventDefault();
+ const form=e?.currentTarget;
+ if(!messengerUserId){toast('برای دیدگاه گذاشتن باید وارد حسابت شوی.');return}
+ if(!messageId||!form){toast('فرم دیدگاه معتبر نیست؛ صفحه را دوباره باز کن.');return}
+ const input=form.querySelector('input[type="text"],input:not([type]),textarea');
+ const body=(input?.value||'').trim();
+ if(!body){toast('متن دیدگاه را بنویس.');input?.focus();return}
  if(body.length>1000){toast('دیدگاه حداکثر ۱۰۰۰ نویسه است.');return}
- const lock=messageId+':'+messengerUserId;if(messengerCommentLocks.has(lock))return;messengerCommentLocks.add(lock);
- const btn=form.querySelector('button');if(btn)btn.disabled=true;
+ const lock=messageId+':'+messengerUserId;
+ if(messengerCommentLocks.has(lock))return;
+ messengerCommentLocks.add(lock);
+ const btn=form.querySelector('button[type="submit"],button');
+ if(btn){btn.disabled=true;btn.textContent='در حال ارسال…'}
  try{
-  const r=await sb.from('messenger_post_comments').insert({message_id:messageId,user_id:messengerUserId,body}).select('id').single();
-  if(r.error)throw r.error;
-  input.value='';await messengerOpen(messengerActiveId,false);toast('دیدگاهت ثبت شد.');
- }catch(err){console.error('messenger comment failed',err);toast('ارسال دیدگاه ناموفق بود: '+(err.message||'خطای دسترسی یا اتصال'))}
- finally{messengerCommentLocks.delete(lock);if(btn)btn.disabled=false}
+  // Do not request a returned row here: INSERT is authorized independently by RLS.
+  const result=await sb.from('messenger_post_comments').insert({message_id:messageId,user_id:messengerUserId,body});
+  if(result.error)throw result.error;
+  input.value='';
+  await messengerOpen(messengerActiveId,false);
+  toast('دیدگاهت ثبت شد.');
+ }catch(err){
+  console.error('messenger comment failed',err);
+  const detail=[err?.message,err?.details,err?.hint].filter(Boolean).join(' · ');
+  toast('ارسال دیدگاه ناموفق بود'+(detail?': '+detail:'؛ اتصال یا دسترسی را بررسی کن.'));
+ }finally{
+  messengerCommentLocks.delete(lock);
+  if(btn){btn.disabled=false;btn.textContent='ارسال'}
+ }
 }
 async function messengerOpen(id,show=true){
  const row=messengerRows.find(r=>r.id===id);if(!row)return;
