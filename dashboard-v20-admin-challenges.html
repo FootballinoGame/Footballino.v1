@@ -1217,7 +1217,8 @@ async function messengerRenderOfficialPosts(posts){
   sb.from('messenger_post_entries').select('message_id,user_id,entry_kind,tickets_count').in('message_id',ids),
   sb.from('messenger_challenge_votes').select('message_id,voter_id,candidate_id').in('message_id',ids)
  ]);
- if(rr.error)throw rr.error;if(cc.error)throw cc.error;if(vv.error)throw vv.error;if(pv.error)throw pv.error;if(ee.error)throw ee.error;if(cv.error)throw cv.error;
+ // Optional engagement tables must not prevent official posts or the comment form from rendering.
+ for(const [name,result] of [['reactions',rr],['comments',cc],['views',vv],['poll votes',pv],['entries',ee],['challenge votes',cv]])if(result.error)console.warn('official post '+name+' unavailable',result.error);
  const reactions=rr.data||[],comments=cc.data||[],views=vv.data||[],pollVotes=pv.data||[],entries=ee.data||[],challengeVotes=cv.data||[];
  const unseen=ids.filter(id=>!views.some(v=>v.message_id===id&&v.user_id===messengerUserId));
  if(unseen.length){const ins=await sb.from('messenger_post_views').upsert(unseen.map(message_id=>({message_id,user_id:messengerUserId})),{onConflict:'message_id,user_id',ignoreDuplicates:true});if(ins.error)console.warn('view tracking',ins.error)}
