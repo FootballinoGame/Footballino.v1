@@ -976,7 +976,6 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
 </section>
 
 </main>
-<script src="./assets/vendor/supabase.js"></script>
 <script>
 (()=>{'use strict';
 const loading=document.getElementById('loading'),auth=document.getElementById('auth'),fill=document.getElementById('loadfill'),percent=document.getElementById('loadpct'),status=document.getElementById('loadstage'),loadText=document.getElementById('loadtext');
@@ -1117,7 +1116,41 @@ const verifyPanel=document.getElementById('emailVerify'),emailCode=document.getE
 const SUPABASE_URL='https://mstifsraunfsnuxyhgpi.supabase.co';
 const SUPABASE_KEY='sb_publishable_W5ndTOeNJYI3PfSKk81Sgw_CVYuG3l4';
 const authHeaders={'apikey':SUPABASE_KEY,'Content-Type':'application/json'};
-const authClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});
+// Lightweight Supabase Auth client: this project does not ship assets/vendor/supabase.js.
+const authStorageKey='sb-mstifsraunfsnuxyhgpi-auth-token';
+const authListeners=new Set();
+function readStoredSession(){try{return JSON.parse(localStorage.getItem(authStorageKey)||'null')}catch(_){return null}}
+function writeStoredSession(session){try{if(session)localStorage.setItem(authStorageKey,JSON.stringify(session));else localStorage.removeItem(authStorageKey)}catch(_){}}
+function emitAuth(event,session){for(const fn of authListeners){try{fn(event,session)}catch(err){console.warn('Auth listener error',err)}}}
+async function refreshStoredSession(session){
+ if(!session?.refresh_token)return null;
+ const data=await api('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token});
+ const next={...data,expires_at:data.expires_at||Math.floor(Date.now()/1000)+(data.expires_in||3600)};
+ writeStoredSession(next);emitAuth('TOKEN_REFRESHED',next);return next;
+}
+const authClient={auth:{
+ async setSession(tokens){
+  try{
+   const session={...tokens,expires_at:tokens.expires_at||Math.floor(Date.now()/1000)+(tokens.expires_in||3600)};
+   writeStoredSession(session);emitAuth('SIGNED_IN',session);return {data:{session,user:session.user||null},error:null};
+  }catch(error){return {data:{session:null},error}}
+ },
+ async getSession(){
+  try{
+   let session=readStoredSession();
+   if(session?.refresh_token&&(!session.expires_at||session.expires_at*1000<Date.now()+60000))session=await refreshStoredSession(session);
+   return {data:{session},error:null};
+  }catch(error){return {data:{session:null},error}}
+ },
+ async getUser(){
+  try{
+   const session=readStoredSession();if(!session?.access_token)throw new Error('نشست فعالی وجود ندارد.');
+   const user=await api('/auth/v1/user',null,session.access_token);return {data:{user},error:null};
+  }catch(error){return {data:{user:null},error}}
+ },
+ onAuthStateChange(callback){authListeners.add(callback);return {data:{subscription:{unsubscribe:()=>authListeners.delete(callback)}}}
+ }
+}};
 let pendingEmail='',activeAccessToken='',activeUser=null,recoveryMode=false;
 function translateError(value){
  const raw=String(value?.message||value||'').trim(),m=raw.toLowerCase();
