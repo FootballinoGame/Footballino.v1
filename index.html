@@ -1043,7 +1043,7 @@ async function boot(){
 }
 retryLoad.addEventListener('click',boot);
 window.addEventListener('online',()=>{if(loadError.style.display==='block'&&!retryLoad.disabled)boot()});
-boot();
+// Auth UI is not gated by the optional loading animation or network checks.
 const loginTab=document.getElementById('loginTab'),registerTab=document.getElementById('registerTab'),title=document.getElementById('formTitle'),subtitle=document.getElementById('formSubtitle'),submit=document.getElementById('submitBtn'),options=document.getElementById('loginOptions'),password=document.getElementById('password'),message=document.getElementById('message');let mode='login';
 const teamNameField=document.getElementById('teamNameField'),teamName=document.getElementById('teamName');
 const emblemArea=document.getElementById('emblemArea'),emblemGrid=document.getElementById('emblemGrid'),emblemPreview=document.getElementById('emblemPreview'),confirmField=document.getElementById('confirmField'),confirmPassword=document.getElementById('confirmPassword');
@@ -1336,6 +1336,8 @@ resendBtn.addEventListener('click',async()=>{
  try{await api('/auth/v1/resend',{type:'signup',email});msg('درخواست ارسال دوباره ایمیل تأیید ثبت شد.')}
  catch(err){msg(err.message)}
 });
+// Reveal the login/register screen immediately; session restoration continues in background.
+showAuth();
 
 })();
 </script>
