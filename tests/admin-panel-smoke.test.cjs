@@ -54,7 +54,7 @@ test('messenger dashboard JavaScript parses', () => {
 
 test('messenger reactions are unique per user and updated with upsert', () => {
   const dashboard = fs.readFileSync('dashboard-v20-admin-challenges.html', 'utf8');
-  assert.match(dashboard, /onConflict:\\s*'message_id,user_id'/);
+  assert.match(dashboard, /onConflict:\s*'message_id,user_id'/);
   assert.match(dashboard, /messenger_post_reactions/);
   assert.match(dashboard, /messengerReactionLocks/);
   assert.match(dashboard, /messengerReactPost/);
