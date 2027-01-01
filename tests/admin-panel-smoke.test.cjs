@@ -36,3 +36,19 @@ test('critical admin sections and handlers are present', () => {
 test('admin panel does not expose match score editing controls', () => {
   assert.doesNotMatch(html, /(?:home_score|away_score|editMatchResult|setMatchScore)/i);
 });
+
+test('challenge dashboard uses Jalali date parsing and display', () => {
+  const dashboard = fs.readFileSync('dashboard-v20-admin-challenges.html', 'utf8');
+  assert.match(dashboard, /footballinoAdminParseJalaliInput/);
+  assert.match(dashboard, /footballinoAdminJalaliDate\(c\.starts_at\)/);
+  assert.match(dashboard, /inputmode="numeric" placeholder="۱۴۰۵/);
+});
+
+test('challenge types have distinct guidance and winner defaults', () => {
+  const dashboard = fs.readFileSync('dashboard-v20-admin-challenges.html', 'utf8');
+  assert.match(dashboard, /footballinoChallengeGuides/);
+  assert.match(dashboard, /adminChallengeTypeGuide/);
+  assert.match(dashboard, /dataset\.userChanged/);
+  assert.match(dashboard, /invite_members:'روش اجرا:/);
+  assert.match(dashboard, /raffle:'روش اجرا:/);
+});
