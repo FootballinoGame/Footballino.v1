@@ -903,7 +903,7 @@ async function messengerRenderOfficialPosts(posts){
  if(unseen.length){const ins=await sb.from('messenger_post_views').upsert(unseen.map(message_id=>({message_id,user_id:messengerUserId})),{onConflict:'message_id,user_id',ignoreDuplicates:true});if(ins.error)console.warn('view tracking',ins.error)}
  const commenters=[...new Set(comments.map(x=>x.user_id))];let clubNames={};
  if(commenters.length){const cr=await sb.from('clubs').select('owner_id,name').in('owner_id',commenters);if(!cr.error)clubNames=Object.fromEntries((cr.data||[]).map(x=>[x.owner_id,x.name]))}
- const ordered=[...posts].sort((a,b)=>Number(!!b.is_pinned)-Number(!!a.is_pinned)||new Date(b.created_at)-new Date(a.created_at));
+ const ordered=[...posts].sort((a,b)=>Number(!!b.is_pinned)-Number(!!a.is_pinned)||new Date(a.created_at)-new Date(b.created_at));
  box.innerHTML=ordered.map(m=>{
   const rs=reactions.filter(x=>x.message_id===m.id),cs=comments.filter(x=>x.message_id===m.id);
   const likes=rs.filter(x=>x.reaction==='like').length,dislikes=rs.filter(x=>x.reaction==='dislike').length,mine=rs.find(x=>x.user_id===messengerUserId)?.reaction||'';
@@ -914,7 +914,7 @@ async function messengerRenderOfficialPosts(posts){
  }).join('');
 }
 async function messengerReactPost(messageId,reaction){
- if(!messengerUserId||!['like','dislike'].includes(reaction))return;
+ if(!messengerUserId||!['like','dislike','love','laugh','wow','sad','fire','football'].includes(reaction))return;
  const old=await sb.from('messenger_post_reactions').select('id,reaction').eq('message_id',messageId).eq('user_id',messengerUserId).maybeSingle();if(old.error){toast('دریافت واکنش ناموفق بود.');return}
  let r;if(old.data?.reaction===reaction)r=await sb.from('messenger_post_reactions').delete().eq('id',old.data.id);else if(old.data)r=await sb.from('messenger_post_reactions').update({reaction}).eq('id',old.data.id);else r=await sb.from('messenger_post_reactions').insert({message_id:messageId,user_id:messengerUserId,reaction});
  if(r.error){console.error(r.error);toast('ثبت واکنش انجام نشد.');return}await messengerOpen(messengerActiveId,false);
