@@ -665,6 +665,98 @@ main#game>#profile.page.active{display:grid!important}
 #messages .messenger-empty{color:#e1f4df;background:#084426bb;border:1px solid #b2e3a444;border-radius:15px;padding:25px 12px}
 @media(min-width:700px){#messages.messenger-page{border-radius:22px}#messages .messenger-list{gap:10px}}
 
+
+/* Footballino messenger visual refresh — grass / club green reference */
+#messages.messenger-page{
+ --fm-ink:#f2fff4;--fm-muted:#a8c5ac;--fm-green:#0d3d25;--fm-deep:#062b1b;
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:14px 12px 22px!important;
+ background:
+  radial-gradient(ellipse at 18% 12%,rgba(62,142,36,.48),transparent 38%),
+  radial-gradient(ellipse at 88% 55%,rgba(33,105,34,.34),transparent 42%),
+  repeating-linear-gradient(118deg,rgba(100,166,45,.11) 0 17px,rgba(5,70,26,.1) 17px 36px),
+  linear-gradient(145deg,#14552a 0%,#07391f 48%,#0d4b25 100%)!important;
+ color:var(--fm-ink)!important;
+}
+#messages.messenger-page:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+ background:repeating-linear-gradient(0deg,transparent 0 52px,rgba(190,255,170,.08) 53px 54px),linear-gradient(90deg,transparent 49.8%,rgba(190,255,170,.12) 50%,transparent 50.2%);
+}
+#messages .messenger-head{padding:7px 5px 13px;margin-bottom:8px!important;border-bottom:1px solid rgba(200,255,205,.18)}
+#messages .messenger-head .eyebrow{color:#8ce4a0;letter-spacing:1.6px;font-weight:900}
+#messages .messenger-head h2{color:#f4fff5;font-size:22px;text-shadow:0 2px 8px #001c0d}
+#messages .messenger-head p{color:#b4d2b8}
+#messages .messenger-new{background:linear-gradient(145deg,#ffd52b,#e6a900)!important;border:1px solid #ffe77a!important;color:#16351d!important;border-radius:12px!important;box-shadow:0 4px 0 #9c7100,0 8px 18px #001c0d66;font-weight:900}
+#messages .messenger-list-toolbar{padding:14px 13px 10px}
+#messages .messenger-list-toolbar b{color:#effff0;font-size:15px}
+#messages .messenger-list-toolbar small{color:#b7d5bb}
+#messages .messenger-count{background:#092d1c;color:#b8f5c2;border:1px solid #6fbd7955}
+#messages .messenger-filter{background:rgba(4,39,23,.82)!important;border:1px solid #9de5a055!important;color:#fff!important;box-shadow:inset 0 2px 8px #00190b66}
+#messages .messenger-filter::placeholder{color:#a7c7ad}
+#messages .messenger-list{gap:9px!important;padding:5px 2px 14px}
+#messages .messenger-item{
+ min-height:86px!important;padding:12px 13px!important;gap:12px!important;
+ border:1px solid rgba(145,224,151,.34)!important;border-radius:16px!important;
+ background:linear-gradient(112deg,rgba(6,54,30,.97),rgba(17,70,39,.96))!important;
+ box-shadow:0 4px 0 rgba(0,20,8,.35),0 8px 17px rgba(0,20,8,.24)!important;
+ color:#f2fff3!important;
+}
+#messages .messenger-item:active{background:#1b6738!important;transform:scale(.99)}
+#messages .messenger-avatar{width:55px!important;height:55px!important;border-radius:12px!important;flex:none;background:linear-gradient(145deg,#1d6539,#082c1b)!important;border:1px solid #8bd89a66!important;box-shadow:0 3px 8px #001b0c66;font-size:25px}
+#messages .messenger-item-copy{min-width:0}
+#messages .messenger-item-top b{font-size:14px!important;color:#f5fff5}
+#messages .messenger-item-top time{font-size:10px!important;color:#b4d0b8!important}
+#messages .messenger-item-copy>small{color:#82d8ed!important;font-size:10px!important;line-height:1.7}
+#messages .messenger-preview{font-size:11px!important;color:#b4cdb8!important;margin-top:5px}
+#messages .messenger-unread{background:#ffd12b!important;color:#17341c!important;min-width:23px;height:23px;font-size:11px}
+#messages .messenger-empty{color:#d1e8d4!important}
+#messages .messenger-chat-view,#messages .messenger-new-view{
+ background:linear-gradient(160deg,rgba(5,48,27,.98),rgba(7,35,23,.98))!important;
+ border:1px solid #91d69a55!important;border-radius:18px!important;box-shadow:0 12px 32px #001b0b66!important
+}
+#messages .messenger-chat-head{background:linear-gradient(100deg,#0b4828,#092f1e)!important;border-bottom:1px solid #9adba344!important}
+#messages .messenger-chat-title b{color:#f4fff4;font-size:14px}
+#messages .messenger-chat-title small{color:#b4d4ba}
+#messages .messenger-back{background:#ffffff18!important;color:#fff!important}
+#messages .messenger-messages{
+ background:
+  radial-gradient(ellipse at 20% 5%,rgba(67,145,54,.22),transparent 45%),
+  repeating-linear-gradient(115deg,rgba(113,169,66,.055) 0 18px,transparent 18px 37px),
+  linear-gradient(160deg,#0b4828,#062e1d)!important;
+ gap:12px!important;padding:13px 9px!important
+}
+#messages .messenger-bubble{background:linear-gradient(145deg,#145735,#0c432a)!important;border:1px solid #8bd69b55!important;color:#f2fff3!important;border-radius:16px 16px 5px 16px!important;box-shadow:0 5px 14px #001b0b55!important;font-size:12px!important}
+#messages .messenger-bubble.mine{background:linear-gradient(145deg,#17617a,#0c4855)!important;border-color:#70dbe7!important;border-radius:16px 16px 16px 5px!important}
+#messages .messenger-bubble time{color:#c0ddc4!important}
+#messages .messenger-compose{background:rgba(4,37,22,.98)!important;border-top:1px solid #a1e2a544!important}
+#messages .messenger-compose textarea{background:#082c1b!important;border:1px solid #8bcf9855!important;color:#fff!important}
+#messages .messenger-compose button{background:linear-gradient(145deg,#ffdb35,#e9ad00)!important;color:#17351b!important;border:0!important;border-radius:12px!important;min-width:44px;min-height:42px;font-weight:900}
+#messages .official-composer{background:linear-gradient(145deg,#0c4b2a,#082e1d)!important;border:1px solid #8ed99b66!important;box-shadow:0 10px 24px #001b0b66!important}
+#messages .official-composer-head{color:#f5fff5}
+#messages .official-composer-head small{color:#7fdcf0}
+#messages .official-composer textarea,#messages .official-composer>input,#messages .official-composer input:not([type=file]){background:#062b1a!important;border:1px solid #8bd69b55!important;color:#fff!important}
+#messages .official-post{
+ margin:12px 4px!important;padding:16px!important;border-radius:19px!important;
+ background:linear-gradient(155deg,rgba(8,77,65,.98),rgba(4,55,49,.98) 72%)!important;
+ border:1px solid rgba(93,220,192,.38)!important;
+ box-shadow:0 5px 0 rgba(0,25,18,.5),0 12px 24px rgba(0,20,12,.3)!important
+}
+#messages .official-post-brand{color:#25a9ff!important;border-bottom:1px solid #a2e8d52c!important;font-size:13px!important}
+#messages .official-post-body{color:#effff8!important;font-size:14px!important;line-height:2.05!important}
+#messages .official-post-media{max-height:390px!important;object-fit:contain!important;background:#05291f;border-radius:14px!important}
+#messages .official-post-footer{color:#a8d7c6!important;border-top:1px solid #a5e8d42b;margin-top:12px;padding-top:10px}
+#messages .official-post-actions{border-top:1px solid #a5e8d42b!important;gap:7px!important}
+#messages .official-reaction{background:rgba(4,40,35,.55)!important;border:1px solid #a5e8d455!important;color:#ffe05a!important;border-radius:13px!important;padding:8px 10px!important}
+#messages .official-reaction.active{background:#176a59!important;border-color:#ffe05a!important;color:#fff!important}
+#messages .official-comment{background:rgba(3,39,32,.65)!important;border:1px solid #9de2d044!important;color:#effff8!important}
+#messages .official-comment b{color:#72d7ff}
+#messages .official-comment-form input{background:#062c20!important;border:1px solid #8bd8c355!important;color:#fff!important}
+#messages .official-comment-form button{background:linear-gradient(145deg,#ffd83c,#e8aa00)!important;color:#17351c!important}
+#messages .official-poll,#messages .official-activity{background:rgba(3,49,43,.75)!important;border:1px solid #85d9c477!important;color:#effff8!important;border-radius:15px!important}
+#messages .official-poll-option{background:rgba(20,88,79,.75)!important;border:1px solid #8bd8ca66!important;color:#f5fff8!important;border-radius:13px!important}
+#messages .official-poll-option.active{background:#16745f!important;border-color:#ffe05a!important}
+@media(min-width:700px){#messages .messenger-list{max-width:760px;margin:0 auto}#messages .official-post{max-width:760px;margin:14px auto!important}}
+
 </style></head><body>
 <div id="loading"><div class="loadbg"></div><div class="beams"></div><div class="loadbox"><div class="ball">⚽</div><div class="brand">FOOTBALLINO</div><div class="brandtag">FOOTBALL MANAGEMENT</div><p id="loadtext" style="font-size:12px;color:#d9edf0;margin:20px 0 0">ورود به دنیای فوتبالینو...</p><div class="loadline"><div class="loadfill" id="loadfill"></div></div><div class="loadmeta"><span id="loadstage">آماده‌سازی استادیوم</span><b id="loadpct">۰٪</b></div><div class="loadsteps"><span>استادیوم</span><span>مدیریت باشگاه</span><span>شروع رقابت</span></div></div></div>
 <div id="auth"><div class="authcard"><div class="authbrand">FOOTBALLINO</div><div class="authsub">BUILD YOUR LEGACY</div><h2 id="authtitle" style="font-size:19px;margin:0">به فوتبالینو خوش آمدی</h2><p class="muted" id="authdesc">وارد حساب خودت شو یا باشگاهت را بساز.</p><div class="tabs"><button class="active" id="loginTab" onclick="authMode('login')">ورود</button><button id="registerTab" onclick="authMode('register')">ساخت باشگاه</button></div>
