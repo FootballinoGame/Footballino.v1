@@ -1648,7 +1648,7 @@ function footballinoAdminParseJalaliInput(value){
  if(jm<1||jm>12||jd<1||jd>31||hh>23||mm>59)return new Date(NaN);
  const fmt=new Intl.DateTimeFormat('en-US-u-ca-persian',{calendar:'persian',year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});
  let found=null;const start=Date.UTC(jy+621,2,18);
- for(let i=0;i<20;i++){const d=new Date(start+i*86400000),parts=fmt.formatToParts(d),get=t=>Number(parts.find(x=>x.type===t)?.value);if(get('year')===jy&&get('month')===jm&&get('day')===jd){found=d;break}}
+ for(let i=0;i<380;i++){const d=new Date(start+i*86400000),parts=fmt.formatToParts(d),get=t=>Number(parts.find(x=>x.type===t)?.value);if(get('year')===jy&&get('month')===jm&&get('day')===jd){found=d;break}}
  if(!found)return new Date(NaN);
  return new Date(found.getUTCFullYear(),found.getUTCMonth(),found.getUTCDate(),hh,mm,0,0);
 }
