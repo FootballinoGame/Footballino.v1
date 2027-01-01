@@ -19,6 +19,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Download Supabase client locally
+        run: |
+          mkdir -p assets/vendor /tmp/supabase-package
+          npm pack @supabase/supabase-js@2 --pack-destination /tmp
+          TARBALL=$(find /tmp -maxdepth 1 -name 'supabase-supabase-js-*.tgz' -o -name 'supabase-js-*.tgz' | head -n 1)
+          test -n "$TARBALL"
+          tar -xzf "$TARBALL" -C /tmp/supabase-package
+          test -s /tmp/supabase-package/package/dist/umd/supabase.js
+          cp /tmp/supabase-package/package/dist/umd/supabase.js assets/vendor/supabase.js
+          test -s assets/vendor/supabase.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
