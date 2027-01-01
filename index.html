@@ -1154,7 +1154,7 @@ function translateError(value){
  const raw=String(value?.message||value||'').trim(),m=raw.toLowerCase();
  if(!raw)return 'عملیات انجام نشد؛ دوباره تلاش کن.';
  if(/could not find the table|schema cache|pgrst205|pgrst204|could not find the .* column/.test(m))return 'ارتباط با اطلاعات باشگاه برقرار نشد. لطفاً چند لحظه بعد دوباره تلاش کن؛ اگر مشکل ادامه داشت با پشتیبانی تماس بگیر.';
- if(/invalid login credentials|invalid password|wrong password|user not found/.test(m))return 'ایمیل یا رمز عبور درست نیست.';
+ if(/invalid[_\\s-]*credentials|invalid[_\\s-]*grant|invalid login credentials|invalid password|wrong password|user not found/.test(m))return 'ایمیل یا رمز عبور درست نیست. اگر رمز را فراموش کرده‌ای، از گزینه «فراموشی رمز عبور» استفاده کن.';
  if(/email not confirmed|email_not_confirmed/.test(m))return 'ابتدا ایمیلت را تأیید کن؛ سپس دوباره وارد شو.';
  if(/already registered|user already exists|already been registered/.test(m))return 'این ایمیل قبلاً ثبت شده است؛ از بخش ورود استفاده کن.';
  if(/too many requests|rate limit|request rate/.test(m))return 'تعداد تلاش‌ها زیاد است؛ کمی بعد دوباره امتحان کن.';
