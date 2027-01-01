@@ -1,16 +1,14 @@
 -- Footballino v20 admin challenge console
--- Requires the v19 footballino_challenges and messenger schema.
-
+-- Requires v19 footballino_challenges, messenger and wallet tables.
 create table if not exists public.footballino_challenge_awards (
  id uuid primary key default gen_random_uuid(),
  challenge_id uuid not null references public.footballino_challenges(id) on delete cascade,
  user_id uuid not null references auth.users(id) on delete cascade,
- rank integer not null check (rank between 1 and 1000),
- coins bigint not null default 0 check (coins >= 0),
- diamonds integer not null default 0 check (diamonds >= 0),
+ rank integer not null check(rank between 1 and 1000),
+ coins bigint not null default 0 check(coins>=0),
+ diamonds integer not null default 0 check(diamonds>=0),
  created_at timestamptz not null default now(),
- unique(challenge_id,user_id),
- unique(challenge_id,rank)
+ unique(challenge_id,user_id),unique(challenge_id,rank)
 );
 create index if not exists footballino_challenge_awards_user_idx on public.footballino_challenge_awards(user_id,created_at desc);
 alter table public.footballino_challenge_awards enable row level security;
@@ -22,18 +20,12 @@ using(user_id=(select auth.uid()) or (auth.jwt()->'app_metadata'->>'role')='admi
 create unique index if not exists footballino_wallet_transactions_challenge_once
 on public.footballino_wallet_transactions(user_id,source,source_id)
 where source in ('challenge','channel_challenge') and source_id is not null;
-
 drop policy if exists "users join active app challenges" on public.footballino_challenge_entries;
 create policy "users join active app challenges" on public.footballino_challenge_entries for insert to authenticated
-with check(user_id=(select auth.uid()) and exists(
- select 1 from public.footballino_challenges c where c.id=challenge_id and c.scope='app'
- and c.status in ('scheduled','active') and now() between c.starts_at and c.ends_at
-));
-
+with check(user_id=(select auth.uid()) and exists(select 1 from public.footballino_challenges c where c.id=challenge_id and c.scope='app' and c.status in ('scheduled','active') and now() between c.starts_at and c.ends_at));
 create schema if not exists private;
 revoke all on schema private from public,anon;
 grant usage on schema private to authenticated;
-
 CREATE OR REPLACE FUNCTION private.footballino_admin_finalize_challenge(p_challenge_id uuid, p_winner_user_ids uuid[] DEFAULT NULL::uuid[])
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -198,16 +190,102 @@ begin
 end;
 $function$
 
-
 revoke all on function private.footballino_admin_finalize_challenge(uuid,uuid[]) from public,anon;
 grant execute on function private.footballino_admin_finalize_challenge(uuid,uuid[]) to authenticated;
-drop function if exists public.footballino_admin_finalize_challenge(uuid,uuid[]);
-create function public.footballino_admin_finalize_challenge(p_challenge_id uuid,p_winner_user_ids uuid[] default null)
-returns jsonb language sql security invoker set search_path=pg_catalog,public,private
-as $$ select private.footballino_admin_finalize_challenge(p_challenge_id,p_winner_user_ids); $$;
+CREATE OR REPLACE FUNCTION public.footballino_admin_finalize_challenge(p_challenge_id uuid, p_winner_user_ids uuid[] DEFAULT NULL::uuid[])
+ RETURNS jsonb
+ LANGUAGE sql
+ SET search_path TO 'pg_catalog', 'public', 'private'
+AS $function$
+  select private.footballino_admin_finalize_challenge(p_challenge_id,p_winner_user_ids);
+$function$
+
 revoke all on function public.footballino_admin_finalize_challenge(uuid,uuid[]) from public,anon;
 grant execute on function public.footballino_admin_finalize_challenge(uuid,uuid[]) to authenticated;
+CREATE OR REPLACE FUNCTION private.footballino_admin_update_channel_challenge(p_challenge_id uuid, p_title text, p_description text, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_scoring_rules jsonb, p_prize_rules jsonb, p_winners_count integer, p_ticket_cost integer DEFAULT 0, p_max_tickets integer DEFAULT 1)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'pg_catalog', 'public', 'auth'
+AS $function$
+declare v_challenge public.footballino_challenges%rowtype; v_status text; v_total_diamonds integer; v_body text;
+begin
+ if auth.uid() is null or lower(coalesce(auth.jwt()->>'email',''))<>'alireza84kurd@gmail.com'
+   or coalesce(auth.jwt()->'app_metadata'->>'role','')<>'admin'
+   or coalesce(auth.jwt()->'app_metadata'->>'is_admin','false')<>'true' then
+   raise exception 'فقط مدیر اصلی فوتبالینو اجازه ویرایش این چالش را دارد';
+ end if;
+ if char_length(btrim(coalesce(p_title,''))) not between 3 and 100 then raise exception 'عنوان چالش معتبر نیست'; end if;
+ if p_starts_at is null or p_ends_at is null or p_ends_at<=p_starts_at then raise exception 'زمان چالش معتبر نیست'; end if;
+ if p_winners_count not between 1 and 100 then raise exception 'تعداد برندگان معتبر نیست'; end if;
+ if jsonb_typeof(coalesce(p_prize_rules,'[]'::jsonb))<>'array' or jsonb_array_length(coalesce(p_prize_rules,'[]'::jsonb))<p_winners_count then raise exception 'برای همه رتبه‌ها باید جایزه تعریف شود'; end if;
+ select * into v_challenge from public.footballino_challenges where id=p_challenge_id for update;
+ if not found or v_challenge.scope<>'channel' or v_challenge.channel_message_id is null then raise exception 'چالش کانال پیدا نشد'; end if;
+ if v_challenge.status in ('completed','cancelled','paused') then raise exception 'برای ویرایش، ابتدا چالش را ادامه بده'; end if;
+ v_status:=case when p_starts_at>now() then 'scheduled' else 'active' end;
+ v_total_diamonds:=coalesce((select sum((p->>'diamonds')::integer) from jsonb_array_elements(p_prize_rules) p),0);
+ v_body:='🏆 '||btrim(p_title)||E'\n\n'||coalesce(p_description,'')||E'\n\nمهلت شرکت: '||to_char(p_ends_at,'YYYY-MM-DD HH24:MI')||E'\n\nجوایز: '||
+ coalesce((select string_agg('رتبه '||(p->>'rank')||': '||(p->>'diamonds')||' الماس + '||(p->>'coins')||' سکه',' | ' order by (p->>'rank')::integer) from jsonb_array_elements(p_prize_rules) p),'');
+ update public.footballino_challenges set title=btrim(p_title),description=coalesce(p_description,''),starts_at=p_starts_at,ends_at=p_ends_at,
+ status=v_status,scoring_rules=coalesce(p_scoring_rules,'{}'::jsonb),prize_rules=p_prize_rules,winners_count=p_winners_count,updated_at=now()
+ where id=p_challenge_id;
+ update public.messenger_messages set body=v_body,payload=coalesce(payload,'{}'::jsonb)||jsonb_build_object(
+ 'status','open','starts_at',p_starts_at,'ends_at',p_ends_at,'winner_count',p_winners_count,'prize_diamonds',v_total_diamonds,
+ 'winner_mode',coalesce(p_scoring_rules->>'winner_mode','score'),'footballino_prize_rules',p_prize_rules,
+ 'ticket_cost',greatest(0,coalesce(p_ticket_cost,0)),'max_tickets_per_user',greatest(1,least(100,coalesce(p_max_tickets,1)))
+ ) where id=v_challenge.channel_message_id;
+ return jsonb_build_object('challenge_id',p_challenge_id,'status',v_status);
+end;
+$function$
 
+revoke all on function private.footballino_admin_update_channel_challenge(uuid,text,text,timestamptz,timestamptz,jsonb,jsonb,integer,integer,integer) from public,anon;
+grant execute on function private.footballino_admin_update_channel_challenge(uuid,text,text,timestamptz,timestamptz,jsonb,jsonb,integer,integer,integer) to authenticated;
+CREATE OR REPLACE FUNCTION public.footballino_admin_update_channel_challenge(p_challenge_id uuid, p_title text, p_description text, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_scoring_rules jsonb, p_prize_rules jsonb, p_winners_count integer, p_ticket_cost integer DEFAULT 0, p_max_tickets integer DEFAULT 1)
+ RETURNS jsonb
+ LANGUAGE sql
+ SET search_path TO 'pg_catalog', 'public', 'private'
+AS $function$ select private.footballino_admin_update_channel_challenge($1,$2,$3,$4,$5,$6,$7,$8,$9,$10); $function$
+
+revoke all on function public.footballino_admin_update_channel_challenge(uuid,text,text,timestamptz,timestamptz,jsonb,jsonb,integer,integer,integer) from public,anon;
+grant execute on function public.footballino_admin_update_channel_challenge(uuid,text,text,timestamptz,timestamptz,jsonb,jsonb,integer,integer,integer) to authenticated;
+CREATE OR REPLACE FUNCTION private.footballino_admin_set_challenge_status(p_challenge_id uuid, p_status text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'pg_catalog', 'public', 'auth'
+AS $function$
+declare v_challenge public.footballino_challenges%rowtype; v_message_status text;
+begin
+ if auth.uid() is null
+   or lower(coalesce(auth.jwt()->>'email',''))<>'alireza84kurd@gmail.com'
+   or coalesce(auth.jwt()->'app_metadata'->>'role','')<>'admin'
+   or coalesce(auth.jwt()->'app_metadata'->>'is_admin','false')<>'true' then
+   raise exception 'فقط مدیر اصلی فوتبالینو اجازه تغییر وضعیت چالش را دارد';
+ end if;
+ if p_status not in ('active','scheduled','paused','cancelled') then raise exception 'وضعیت جدید معتبر نیست'; end if;
+ select * into v_challenge from public.footballino_challenges where id=p_challenge_id for update;
+ if not found then raise exception 'چالش پیدا نشد'; end if;
+ if v_challenge.status in ('completed','cancelled') then raise exception 'چالش پایان‌یافته یا لغوشده قابل تغییر نیست'; end if;
+ update public.footballino_challenges set status=p_status,updated_at=now() where id=p_challenge_id;
+ if v_challenge.scope='channel' and v_challenge.channel_message_id is not null then
+   v_message_status:=case when p_status in ('active','scheduled') then 'open' else p_status end;
+   update public.messenger_messages set payload=coalesce(payload,'{}'::jsonb)||jsonb_build_object('status',v_message_status)
+   where id=v_challenge.channel_message_id;
+ end if;
+ return jsonb_build_object('challenge_id',p_challenge_id,'status',p_status);
+end;
+$function$
+
+revoke all on function private.footballino_admin_set_challenge_status(uuid,text) from public,anon;
+grant execute on function private.footballino_admin_set_challenge_status(uuid,text) to authenticated;
+CREATE OR REPLACE FUNCTION public.footballino_admin_set_challenge_status(p_challenge_id uuid, p_status text)
+ RETURNS jsonb
+ LANGUAGE sql
+ SET search_path TO 'pg_catalog', 'public', 'private'
+AS $function$ select private.footballino_admin_set_challenge_status($1,$2); $function$
+
+revoke all on function public.footballino_admin_set_challenge_status(uuid,text) from public,anon;
+grant execute on function public.footballino_admin_set_challenge_status(uuid,text) to authenticated;
 CREATE OR REPLACE FUNCTION public.messenger_join_challenge(p_message_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -222,6 +300,9 @@ begin
  if not found or coalesce(v_msg.payload->>'status','open')<>'open' then raise exception 'چالش فعال نیست'; end if;
  if nullif(v_msg.payload->>'starts_at','') is not null and (v_msg.payload->>'starts_at')::timestamptz>now() then raise exception 'هنوز زمان شروع چالش نرسیده'; end if;
  if nullif(v_msg.payload->>'ends_at','') is not null and (v_msg.payload->>'ends_at')::timestamptz<=now() then raise exception 'مهلت چالش تمام شده'; end if;
+ if exists(select 1 from public.footballino_challenges fc where fc.channel_message_id=p_message_id)
+   and not exists(select 1 from public.footballino_challenges fc where fc.channel_message_id=p_message_id and fc.status in ('scheduled','active') and now() between fc.starts_at and fc.ends_at)
+ then raise exception 'این چالش متوقف یا لغو شده است'; end if;
  select count(*) into v_count from public.messenger_post_entries where message_id=p_message_id and entry_kind='challenge';
  v_cap:=coalesce(nullif(v_msg.payload->>'max_participants','')::integer,0);
  if v_cap>0 and v_count>=v_cap and not exists(select 1 from public.messenger_post_entries where message_id=p_message_id and user_id=v_uid) then raise exception 'ظرفیت چالش تکمیل شده'; end if;
@@ -230,7 +311,6 @@ begin
  return jsonb_build_object('joined',true,'participants',v_count+1);
 end;
 $function$
-
 
 CREATE OR REPLACE FUNCTION public.buy_raffle_tickets(p_message_id uuid, p_ticket_count integer DEFAULT 1)
  RETURNS jsonb
@@ -247,6 +327,9 @@ begin
  if not found or coalesce(v_msg.payload->>'status','open')<>'open' then raise exception 'قرعه‌کشی فعال نیست'; end if;
  if nullif(v_msg.payload->>'starts_at','') is not null and (v_msg.payload->>'starts_at')::timestamptz>now() then raise exception 'هنوز زمان شروع قرعه‌کشی نرسیده'; end if;
  if nullif(v_msg.payload->>'ends_at','') is not null and (v_msg.payload->>'ends_at')::timestamptz<=now() then raise exception 'مهلت قرعه‌کشی تمام شده'; end if;
+ if exists(select 1 from public.footballino_challenges fc where fc.channel_message_id=p_message_id)
+   and not exists(select 1 from public.footballino_challenges fc where fc.channel_message_id=p_message_id and fc.status in ('scheduled','active') and now() between fc.starts_at and fc.ends_at)
+ then raise exception 'این قرعه‌کشی متوقف یا لغو شده است'; end if;
  v_cost:=greatest(0,coalesce((v_msg.payload->>'ticket_cost')::integer,0));
  v_cap:=coalesce((v_msg.payload->>'max_tickets_per_user')::integer,100);
  select coalesce(tickets_count,0) into v_total from public.messenger_post_entries where message_id=p_message_id and user_id=v_uid for update;
@@ -263,7 +346,6 @@ begin
  return jsonb_build_object('tickets',v_total+p_ticket_count,'diamonds_left',v_wallet);
 end;
 $function$
-
 
 CREATE OR REPLACE FUNCTION public.messenger_auto_finalize_expired()
  RETURNS integer
