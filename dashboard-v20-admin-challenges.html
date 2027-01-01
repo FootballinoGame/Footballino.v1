@@ -1675,8 +1675,14 @@ async function footballinoAdminSaveChallenge(e){
  const row={scope,challenge_type:type,title,description,starts_at:starts.toISOString(),ends_at:ends.toISOString(),status,scoring_rules:payload,prize_rules:prizes,winners_count:winners,created_by:user.id,updated_at:new Date().toISOString()};
  try{
   if(id){
-   const {error}=await sb.from('footballino_challenges').update({challenge_type:row.challenge_type,title:row.title,description:row.description,starts_at:row.starts_at,ends_at:row.ends_at,status:row.status,scoring_rules:row.scoring_rules,prize_rules:row.prize_rules,winners_count:row.winners_count,updated_at:row.updated_at}).eq('id',id);
-   if(error)throw error;msg.textContent='تغییرات چالش ذخیره شد.';
+   if(scope==='channel'){
+    const {error}=await sb.rpc('footballino_admin_update_channel_challenge',{p_challenge_id:id,p_title:title,p_description:description,p_starts_at:starts.toISOString(),p_ends_at:ends.toISOString(),p_scoring_rules:payload,p_prize_rules:prizes,p_winners_count:winners,p_ticket_cost:type==='raffle'?Math.max(0,Number($('adminRaffleTicketCost').value||0)):0,p_max_tickets:type==='raffle'?Math.max(1,Math.min(100,Number($('adminRaffleMaxTickets').value||1))):1});
+    if(error)throw error;
+   }else{
+    const {error}=await sb.from('footballino_challenges').update({challenge_type:row.challenge_type,title:row.title,description:row.description,starts_at:row.starts_at,ends_at:row.ends_at,status:row.status,scoring_rules:row.scoring_rules,prize_rules:row.prize_rules,winners_count:row.winners_count,updated_at:row.updated_at}).eq('id',id);
+    if(error)throw error;
+   }
+   msg.textContent='تغییرات چالش ذخیره شد.';
   }else{
    let channelMessageId=null;
    if(scope==='channel'){
