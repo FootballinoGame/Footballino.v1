@@ -47,7 +47,7 @@ test('challenge dashboard uses Jalali date parsing and display', () => {
 
 test('messenger dashboard JavaScript parses', () => {
   const dashboard = fs.readFileSync('dashboard-v20-admin-challenges.html', 'utf8');
-  const blocks = [...dashboard.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).filter(x => x.trim());
+  const blocks = [...dashboard.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(x => x.trim());
   assert.ok(blocks.length > 0);
   for (const block of blocks) new vm.Script(block);
 });
