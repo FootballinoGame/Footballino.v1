@@ -1127,7 +1127,7 @@ async function messengerRenderOfficialPosts(posts){
   sb.from('messenger_post_comments').select('id,message_id,user_id,body,created_at').in('message_id',ids).order('created_at',{ascending:true}),
   sb.from('messenger_post_views').select('message_id,user_id').in('message_id',ids),
   sb.from('messenger_poll_votes').select('message_id,user_id,option_index').in('message_id',ids),
-  sb.from('messenger_post_entries').select('message_id,user_id,entry_kind').in('message_id',ids)
+  sb.from('messenger_post_entries').select('message_id,user_id,entry_kind,tickets_count').in('message_id',ids)
  ]);
  if(rr.error)throw rr.error;if(cc.error)throw cc.error;if(vv.error)throw vv.error;if(pv.error)throw pv.error;if(ee.error)throw ee.error;
  const reactions=rr.data||[],comments=cc.data||[],views=vv.data||[],pollVotes=pv.data||[],entries=ee.data||[];
@@ -1173,21 +1173,25 @@ async function messengerVotePoll(messageId,optionIndex){
 }
 
 async function messengerJoinActivity(messageId,kind){
- if(!messengerUserId)return;
+ if(!messengerUserId||kind!=='challenge')return;
  const q=await sb.from('messenger_post_entries').select('id').eq('message_id',messageId).eq('user_id',messengerUserId).maybeSingle();
- if(q.error){toast('وضعیت شرکت دریافت نشد.');return}
- let r;
- if(q.data)r=await sb.from('messenger_post_entries').delete().eq('id',q.data.id);
- else r=await sb.from('messenger_post_entries').insert({message_id:messageId,user_id:messengerUserId,entry_kind:kind});
- if(r.error){toast('ثبت شرکت انجام نشد.');return}
+ if(q.error){toast('وضعیت شرکت دریافت نشد: '+q.error.message);return}
+ if(q.data){const r=await sb.from('messenger_post_entries').delete().eq('id',q.data.id);if(r.error){toast('لغو شرکت ناموفق بود.');return}}
+ else{const r=await sb.rpc('messenger_join_challenge',{p_message_id:messageId});if(r.error){toast('ثبت شرکت ناموفق بود: '+r.error.message);return}}
  await messengerOpen(messengerActiveId,false);
 }
-async function messengerDrawRaffle(messageId){
- if(!messengerIsAdmin){toast('فقط مدیریت می‌تواند قرعه‌کشی کند.');return}
- if(!confirm('قرعه‌کشی انجام شود؟ این کار فقط یک‌بار قابل انجام است.'))return;
- const r=await sb.rpc('messenger_draw_raffle',{p_message_id:messageId});
- if(r.error){toast('انتخاب برنده ناموفق بود: '+r.error.message);return}
- toast('برنده قرعه‌کشی انتخاب شد.');await messengerOpen(messengerActiveId,false);
+async function messengerBuyRaffleTickets(messageId){
+ const count=Math.max(1,Math.min(100,Number($('tickets-'+messageId)?.value||1)));
+ const r=await sb.rpc('buy_raffle_tickets',{p_message_id:messageId,p_ticket_count:count});
+ if(r.error){toast('خرید بلیت ناموفق بود: '+r.error.message);return}
+ toast('بلیت ثبت شد. موجودی الماس: '+r.data.diamonds_left);await messengerOpen(messengerActiveId,false);
+}
+async function messengerFinalizeEvent(messageId,kind){
+ if(!messengerIsAdmin)return;
+ if(!confirm('رویداد بسته و برندگان به‌صورت تصادفی انتخاب شوند؟'))return;
+ const r=await sb.rpc(kind==='raffle'?'messenger_draw_raffle':'messenger_finalize_challenge',{p_message_id:messageId});
+ if(r.error){toast('انتخاب برندگان ناموفق بود: '+r.error.message);return}
+ toast('برندگان انتخاب شدند و جایزه ثبت شد.');await messengerOpen(messengerActiveId,false);
 }
 
 function messengerRenderReactionButtons(m,rs,mine){
