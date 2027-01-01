@@ -49,14 +49,15 @@
 <script>
 const SUPABASE_URL='https://mstifsraunfsnuxyhgpi.supabase.co';
 const SUPABASE_KEY='sb_publishable_W5ndTOeNJYI3PfSKk81Sgw_CVYuG3l4';
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let sb=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+function ensureSupabase(){if(!sb&&window.supabase?.createClient)sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});return sb}
 const ADMIN_EMAIL='alireza84kurd@gmail.com';let currentUser=null,allPlayers=[];
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fa=n=>Number(n||0).toLocaleString('fa-IR');
 function showLogin(msg=''){$('app').classList.add('hidden');$('loginView').classList.remove('hidden');$('loginError').textContent=msg}
 function showApp(){$('loginView').classList.add('hidden');$('app').classList.remove('hidden')}
-async function verifyAdmin(){const {data,error}=await sb.auth.getUser();if(error)throw error;const u=data.user;if(!u)throw new Error('ابتدا وارد حساب مدیریت شو.');if(u.email?.toLowerCase()!==ADMIN_EMAIL||u.app_metadata?.role!=='admin'||u.app_metadata?.is_admin!==true)throw new Error('این حساب دسترسی مدیریت فوتبالینو را ندارد.');currentUser=u;return u}
+async function verifyAdmin(){if(!ensureSupabase())throw new Error('کتابخانه اتصال امن بارگذاری نشد؛ اتصال اینترنت را بررسی و صفحه را دوباره باز کن.');const {data,error}=await sb.auth.getUser();if(error)throw error;const u=data.user;if(!u)throw new Error('ابتدا وارد حساب مدیریت شو.');if(u.email?.toLowerCase()!==ADMIN_EMAIL||u.app_metadata?.role!=='admin'||u.app_metadata?.is_admin!==true)throw new Error('این حساب دسترسی مدیریت فوتبالینو را ندارد.');currentUser=u;return u}
 async function boot(){try{const u=await verifyAdmin();showApp();$('adminIdentity').textContent='تیم پشتیبانی · '+u.email;$('connectionInfo').innerHTML='احراز هویت: <b style="color:var(--green)">تأیید شد</b><br>نقش مدیریتی: <b style="color:var(--green)">فعال</b><br>اتصال پایگاه داده: <b style="color:var(--green)">متصل</b>';await refreshAll()}catch(e){showLogin(e.message||'ورود به پنل ناموفق بود.')}}
 async function refreshAll(){ $('syncState').textContent='در حال بروزرسانی…';try{await Promise.all([loadStats(),loadPlayers()]);$('syncState').textContent='همگام‌سازی شد'}catch(e){$('syncState').textContent='خطا در دریافت داده';console.error(e)}}
 async function loadStats(){const [clubs,challenges,entries,active]=await Promise.all([sb.from('clubs').select('id',{count:'exact',head:true}),sb.from('footballino_challenges').select('id',{count:'exact',head:true}),sb.from('footballino_challenge_entries').select('id',{count:'exact',head:true}),sb.from('footballino_challenges').select('id',{count:'exact',head:true}).eq('status','active')]);for(const x of [clubs,challenges,entries,active])if(x.error)throw x.error;$('statClubs').textContent=fa(clubs.count);$('statChallenges').textContent=fa(challenges.count);$('statEntries').textContent=fa(entries.count);$('statActive').textContent=fa(active.count)}
@@ -75,12 +76,12 @@ async function loadMessengerAudit(){const box=$('messengerAuditList');if(!box)re
 function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='players')renderPlayers();if(page==='messenger')loadAdminChannels();if(page==='gameSettings')loadGameSettings();if(page==='economy')loadEconomy();if(page==='audit')loadAdminAudit()}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-$('loginBtn').addEventListener('click',async()=>{const email=$('email').value.trim().toLowerCase(),password=$('password').value;$('loginBtn').disabled=true;try{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;await boot()}catch(e){$('loginError').textContent=e.message||'ورود ناموفق بود.'}finally{$('loginBtn').disabled=false}});
+$('loginBtn').addEventListener('click',async()=>{if(!ensureSupabase()){$('loginError').textContent='اتصال امن بارگذاری نشده است؛ صفحه را تازه‌سازی کن.';return}const email=$('email').value.trim().toLowerCase(),password=$('password').value;$('loginBtn').disabled=true;try{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;await boot()}catch(e){$('loginError').textContent=e.message||'ورود ناموفق بود.'}finally{$('loginBtn').disabled=false}});
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
 $('logoutBtn').addEventListener('click',async()=>{await sb.auth.signOut();showLogin('از حساب خارج شدی.')});
 $('createChannelBtn').addEventListener('click',createAdminChannel);$('createGroupBtn').addEventListener('click',createAdminGroup);$('refreshBtn').addEventListener('click',refreshAll);$('playersReload').addEventListener('click',loadPlayers);$('playerSearch').addEventListener('input',renderPlayers);$('saveGameSettings').addEventListener('click',saveGameSettings);$('reloadAudit').addEventListener('click',loadAdminAudit);
 function setChallengeScope(scope){const frame=$('challengeManagerFrame');if(!frame)return;const app=scope==='app';$('challengeAppTab').className='btn'+(app?' primary':'');$('challengeChannelTab').className='btn'+(!app?' primary':'');const url='dashboard-v20-admin-challenges.html?embeddedAdmin=1&scope='+scope+'#adminChallenges';if(!frame.src.includes('scope='+scope))frame.src=url;}
 $('openChallengeManager2').onclick=()=>go('challenges');
 $('openAppMessenger').onclick=()=>location.href='dashboard-v20-admin-challenges.html?open=messages&release=admin-challenges-v20-20270101';
-boot();
+if(sb){boot()}else{showLogin('در حال بارگذاری اتصال امن…');const fallback=document.createElement('script');fallback.src='https://unpkg.com/@supabase/supabase-js@2';fallback.onload=()=>{ensureSupabase();boot()};fallback.onerror=()=>showLogin('اتصال امن بارگذاری نشد. اینترنت را بررسی و دوباره تلاش کن.');document.head.appendChild(fallback)}
 </script></body></html>
