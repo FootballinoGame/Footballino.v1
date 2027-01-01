@@ -1366,35 +1366,35 @@ async function messengerReactPost(messageId,reaction){
 }
 async function messengerAddPostComment(e,messageId){
  if(e?.preventDefault)e.preventDefault();
- const form=e?.currentTarget;
- if(!messengerUserId){toast('برای دیدگاه گذاشتن باید وارد حسابت شوی.');return}
- if(!messageId||!form){toast('فرم دیدگاه معتبر نیست؛ صفحه را دوباره باز کن.');return}
- const input=form.querySelector('input[type="text"],input:not([type]),textarea');
- const body=(input?.value||'').trim();
+ const form=e?.currentTarget||e?.target?.closest?.('form.official-comment-form');
+ if(!form||!messageId){toast('فرم دیدگاه معتبر نیست؛ کانال را دوباره باز کن.');return}
+ const input=form.querySelector('input,textarea');
+ const body=String(input?.value||'').trim();
  if(!body){toast('متن دیدگاه را بنویس.');input?.focus();return}
  if(body.length>1000){toast('دیدگاه حداکثر ۱۰۰۰ نویسه است.');return}
- const lock=messageId+':'+messengerUserId;
+ let activeUserId=messengerUserId;
+ try{
+  const sessionResult=await sb.auth.getSession();
+  if(sessionResult.error)throw sessionResult.error;
+  activeUserId=sessionResult.data?.session?.user?.id||activeUserId;
+ }catch(sessionError){console.warn('comment session check',sessionError)}
+ if(!activeUserId){toast('نشست ورود پیدا نشد؛ یک‌بار خارج و دوباره وارد شو.');return}
+ const lock=messageId+':'+activeUserId;
  if(messengerCommentLocks.has(lock))return;
  messengerCommentLocks.add(lock);
- const btn=form.querySelector('button[type="submit"],button');
+ const btn=form.querySelector('button');
  if(btn){btn.disabled=true;btn.textContent='در حال ارسال…'}
  let inserted=false;
  try{
-  const result=await withTimeout(
-   sb.from('messenger_post_comments').insert({message_id:messageId,user_id:messengerUserId,body}),
-   12000,'سرور ثبت دیدگاه در ۱۲ ثانیه پاسخ نداد'
-  );
+  const request=sb.from('messenger_post_comments').insert({message_id:messageId,user_id:activeUserId,body});
+  const result=await Promise.race([request,new Promise((_,reject)=>setTimeout(()=>reject(new Error('پاسخی از سرور دریافت نشد؛ اتصال اینترنت را بررسی کن.')),15000))]);
   if(result.error)throw result.error;
-  inserted=true;
-  input.value='';
-  toast('دیدگاهت ثبت شد.');
-  // A refresh failure must never be reported as a failed insert (which caused
-  // users to retry and create duplicate comments).
+  inserted=true;input.value='';toast('دیدگاهت ثبت شد.');
   try{await messengerOpen(messengerActiveId,false)}
-  catch(refreshError){console.warn('comment saved but post refresh failed',refreshError);toast('دیدگاه ثبت شد؛ برای تازه‌سازی فهرست دوباره وارد کانال شو.')}
+  catch(refreshError){console.warn('comment saved but post refresh failed',refreshError);toast('دیدگاه ثبت شد؛ فهرست را دوباره تازه کن.')}
  }catch(err){
   console.error('messenger comment failed',err);
-  const detail=[err?.message,err?.details,err?.hint].filter(Boolean).join(' · ');
+  const detail=[err?.message,err?.details,err?.hint,err?.code].filter(Boolean).join(' · ');
   toast((inserted?'دیدگاه ثبت شد، اما تازه‌سازی ناموفق بود':'ارسال دیدگاه ناموفق بود')+(detail?': '+detail:'؛ اتصال یا دسترسی را بررسی کن.'));
  }finally{
   messengerCommentLocks.delete(lock);
