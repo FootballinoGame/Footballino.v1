@@ -926,7 +926,7 @@ async function messengerRenderOfficialPosts(posts){
   const viewCount=views.filter(x=>x.message_id===m.id).length+(unseen.includes(m.id)?1:0);
   const commentHtml=cs.map(c=>'<div class="official-comment"><b>'+messengerEscape(clubNames[c.user_id]||'مدیر باشگاه')+' · '+messengerTime(c.created_at)+'</b>'+messengerEscape(c.body).replace(/\\n/g,'<br>')+'</div>').join('');
   const media=messengerRenderMedia(m),poll=messengerRenderPollCard(m,pollVotes),activity=messengerRenderActivityCard(m,entries);
-  return '<article class="messenger-bubble official-post" id="official-post-'+m.id+'"><div class="official-post-brand"><span>📣 کانال رسمی Footballino</span><span style="color:#72d9e8;font-size:10px">✓ رسمی</span></div>'+(m.is_pinned?'<div class="official-post-pin">📌 پست سنجاق‌شده</div>':'')+'<div class="official-post-body">'+messengerEscape(m.body).replace(/\\n/g,'<br>')+'</div>'+media+poll+activity+'<footer class="official-post-footer"><b>تیم پشتیبانی</b><time>'+messengerTime(m.created_at)+'</time></footer><div class="official-post-stats"><span>👁 '+viewCount+' بازدید</span><span>💬 '+cs.length+' دیدگاه</span></div><div class="official-post-actions"><button class="official-reaction '+(mine==='like'?'active':'')+'" onclick="messengerReactPost(\''+m.id+'\',\'like\')">👍 لایک <b>'+likes+'</b></button><button class="official-reaction '+(mine==='dislike'?'active':'')+'" onclick="messengerReactPost(\''+m.id+'\',\'dislike\')">👎 دیسلایک <b>'+dislikes+'</b></button><span style="font-size:10px;opacity:.7">💬 '+cs.length+' نظر</span></div><section class="official-comments"><div class="official-comments-title">دیدگاه‌ها</div><div>'+commentHtml+'</div><form class="official-comment-form" onsubmit="messengerAddPostComment(event,\''+m.id+'\')"><input maxlength="1000" placeholder="دیدگاهت را بنویس…" required><button type="submit">ارسال</button></form></section></article>';
+  return '<article class="messenger-bubble official-post" id="official-post-'+m.id+'"><div class="official-post-brand"><span>📣 کانال رسمی Footballino</span><span style="color:#72d9e8;font-size:10px">✓ رسمی</span></div>'+(m.is_pinned?'<div class="official-post-pin">📌 پست سنجاق‌شده</div>':'')+'<div class="official-post-body">'+messengerEscape(m.body).replace(/\\n/g,'<br>')+'</div>'+media+poll+activity+'<footer class="official-post-footer"><b>تیم پشتیبانی</b><time>'+messengerTime(m.created_at)+'</time></footer><div class="official-post-stats"><span>👁 '+viewCount+' بازدید</span><span>💬 '+cs.length+' دیدگاه</span></div>'+messengerRenderReactionButtons(m,rs,mine)+'<section class="official-comments"><div class="official-comments-title">دیدگاه‌ها</div><div>'+commentHtml+'</div><form class="official-comment-form" onsubmit="messengerAddPostComment(event,\''+m.id+'\')"><input maxlength="1000" placeholder="دیدگاهت را بنویس…" required><button type="submit">ارسال</button></form></section></article>';
  }).join('');
 }
 
@@ -958,6 +958,10 @@ async function messengerDrawRaffle(messageId){
  toast('برنده قرعه‌کشی انتخاب شد.');await messengerOpen(messengerActiveId,false);
 }
 
+function messengerRenderReactionButtons(m,rs,mine){
+ const items=[['like','👍'],['dislike','👎'],['love','❤️'],['laugh','😂'],['wow','😮'],['sad','😢'],['fire','🔥'],['football','⚽']];
+ return '<div class="official-post-actions">'+items.map(([key,emoji])=>'<button class="official-reaction '+(mine===key?'active':'')+'" data-mid="'+m.id+'" data-reaction="'+key+'" onclick="messengerReactPost(this.dataset.mid,this.dataset.reaction)">'+emoji+' <b>'+rs.filter(x=>x.reaction===key).length+'</b></button>').join('')+'</div>';
+}
 function messengerRenderPollCard(m,votes){
  if(m.content_type!=='poll'||!Array.isArray(m.payload?.options))return '';
  const total=votes.filter(v=>v.message_id===m.id).length;
