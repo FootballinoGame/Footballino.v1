@@ -939,6 +939,7 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
     <div class="tabs"><button class="tab active" id="loginTab" type="button">ورود</button><button class="tab" id="registerTab" type="button">ساخت تیم</button></div>
     <form id="authForm" novalidate>
      <div class="field" id="teamNameField" style="display:none"><label for="teamName">نام باشگاه <span>فقط فارسی</span></label><input id="teamName" type="text" autocomplete="organization" maxlength="32" placeholder="نام اختصاصی باشگاه"></div>
+     <div class="field" id="inviteCodeField" style="display:none"><label for="inviteCode">کد دعوت دوستت <span>اختیاری</span></label><input id="inviteCode" type="text" maxlength="16" autocomplete="off" placeholder="مثلاً FTB8K29X" style="direction:ltr;text-align:left;text-transform:uppercase"></div>
      <div id="emblemArea" class="crest-picker" style="display:none;margin:0 0 15px">
       <label class="crest-picker-label">نشان اختصاصی باشگاه</label>
       <div class="crest-selected"><span id="emblemPreview" aria-label="نشان انتخاب‌شده"></span><div class="crest-selected-copy"><strong id="crestSelectedName">اژدهای آذرخش · ۰۰۱</strong><small>نشان منتخب باشگاه تو</small></div><button type="button" id="openEmblems" class="text-btn">انتخاب نشان</button></div>
@@ -1152,7 +1153,7 @@ function setMode(next){
  title.textContent=login?'ورود':'ساخت تیم';
  subtitle.textContent=login?'برای ادامه، اطلاعات حساب خود را وارد کن.':'ایمیل، رمز عبور و نام فارسی باشگاهت را وارد کن.';
  submit.innerHTML=login?'ورود به فوتبالینو <span aria-hidden="true">←</span>':'ساخت تیم <span aria-hidden="true">←</span>';
- options.style.display=login?'flex':'none';teamNameField.style.display=login?'none':'block';emblemArea.style.display=login?'none':'block';confirmField.style.display=login?'none':'block';teamName.required=!login;confirmPassword.required=!login;strengthWrap.style.display=login?'none':'block';
+ options.style.display=login?'flex':'none';teamNameField.style.display=login?'none':'block';document.getElementById('inviteCodeField').style.display=mode==='register'?'block':'none';emblemArea.style.display=login?'none':'block';confirmField.style.display=login?'none':'block';teamName.required=!login;confirmPassword.required=!login;strengthWrap.style.display=login?'none':'block';
  password.autocomplete=login?'current-password':'new-password';verifyPanel.style.display='none';msg('');
 }
 loginTab.addEventListener('click',()=>setMode('login'));
@@ -1196,7 +1197,7 @@ document.getElementById('confirmRecoveryBtn').addEventListener('click',async()=>
 });
 document.getElementById('cancelRecoveryBtn').addEventListener('click',()=>{recoveryPanel.style.display='none';recoveryCode.value='';msg('بازیابی رمز لغو شد.')});
 function pendingStore(){return {email:pendingEmail,club:teamName.value.trim()}}
-function enterGame(){msg('ورود موفق بود؛ در حال انتقال به داشبورد فوتبالینو...');setTimeout(()=>location.replace(new URL('dashboard-v18-loader-fix.html?release=messenger-stage-fix-20270101-6',location.href).href),450)}
+function enterGame(){msg('ورود موفق بود؛ در حال انتقال به داشبورد فوتبالینو...');setTimeout(()=>location.replace(new URL('dashboard-v20-admin-challenges.html?release=admin-challenges-v20-20270101',location.href).href),450)}
 async function createClub(accessToken,user){
  const name=(localStorage.getItem('footballino_pending_club')||user?.user_metadata?.club_name||'').trim();
  if(!name)throw new Error('ایمیل تأیید شد؛ برای تکمیل ساخت باشگاه، دوباره با همین حساب وارد شو و نام باشگاه را ثبت کن.');
@@ -1227,9 +1228,9 @@ document.getElementById('authForm').addEventListener('submit',async e=>{
   const name=teamName.value.trim();
   if(pass!==confirmPassword.value){msg('رمز عبور و تأیید آن یکسان نیستند.');return}
   if(!/^[\u0600-\u06FF\u200c\s]{3,32}$/.test(name)){msg('نام باشگاه باید ۳ تا ۳۲ نویسه و فقط شامل حروف فارسی باشد.');return}
-  pendingEmail=email;localStorage.setItem('footballino_pending_club',name);setBusy(true,'در حال ساخت حساب...');
+  const inviteCode=(document.getElementById('inviteCode')?.value||'').trim().toUpperCase();if(inviteCode&&!/^[A-Z0-9-]{6,16}$/.test(inviteCode)){msg('کد دعوت باید بین ۶ تا ۱۶ حرف یا عدد باشد.');return}pendingEmail=email;localStorage.setItem('footballino_pending_club',name);setBusy(true,'در حال ساخت حساب...');
   try{
-   const data=await api('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email,password:pass,data:{club_name:name}});
+   const data=await api('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email,password:pass,data:{club_name:name,invite_code:inviteCode}});
    if(data.session?.access_token){const {error:sessionError}=await authClient.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});if(sessionError)throw sessionError;activeAccessToken=data.session.access_token;activeUser=data.user;await createClub(data.session.access_token,data.user);return}
    verifyPanel.style.display='block';emailCode.focus();msg('حساب اولیه ایجاد شد. کد تأیید ارسال‌شده به ایمیلت را وارد کن.');
   }catch(err){msg(err.message);localStorage.removeItem('footballino_pending_club')}
