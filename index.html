@@ -1343,4 +1343,19 @@ showAuth();
 
 })();
 </script>
+<script>
+/* Last-resort UI recovery: keep auth accessible even if optional startup code fails. */
+(function(){
+ function reveal(){
+  var auth=document.getElementById('auth');
+  var loading=document.getElementById('loading');
+  var error=document.getElementById('loadError');
+  if(auth){auth.style.setProperty('display','grid','important');auth.style.setProperty('visibility','visible','important');auth.style.setProperty('opacity','1','important');}
+  if(loading){loading.style.setProperty('display','none','important');loading.style.setProperty('visibility','hidden','important');loading.style.setProperty('pointer-events','none','important');}
+  if(error)error.style.setProperty('display','none','important');
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reveal,{once:true});else reveal();
+ window.addEventListener('pageshow',reveal);
+})();
+</script>
 </body></html>
