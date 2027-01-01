@@ -1,0 +1,21 @@
+name: Admin panel smoke tests
+on:
+  push:
+    paths:
+      - 'admin-panel-v1.html'
+      - 'tests/admin-panel-smoke.test.cjs'
+      - '.github/workflows/admin-panel-smoke.yml'
+  pull_request:
+    paths:
+      - 'admin-panel-v1.html'
+      - 'tests/admin-panel-smoke.test.cjs'
+      - '.github/workflows/admin-panel-smoke.yml'
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test tests/admin-panel-smoke.test.cjs
