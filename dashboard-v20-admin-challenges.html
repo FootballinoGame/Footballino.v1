@@ -1769,7 +1769,7 @@ function footballinoAdminEditChallenge(id){
  $('adminChallengeId').value=c.id;$('adminFormTitle').textContent='ویرایش چالش';$('adminChallengeSaveBtn').textContent='ذخیره تغییرات';
  $('adminChallengeScope').value=c.scope;$('adminChallengeScope').disabled=true;$('adminChallengeType').value=c.challenge_type;$('adminChallengeType').disabled=c.scope==='channel';
  $('adminChallengeTitle').value=c.title;$('adminChallengeDescription').value=c.description||'';
- $('adminChallengeStarts').value=footballinoAdminLocalInput(c.starts_at);$('adminChallengeEnds').value=footballinoAdminLocalInput(c.ends_at);footballinoLastSuggestedDescription=c.description||'';footballinoAdminRefreshDateHints();
+ $('adminChallengeStarts').value=footballinoAdminLocalInput(c.starts_at);$('adminChallengeEnds').value=footballinoAdminLocalInput(c.ends_at);footballinoLastSuggestedDescription='';footballinoAdminRefreshDateHints();
  $('adminChallengeWinnersCount').value=c.winners_count;$('adminChallengeWinnerMode').value=c.scoring_rules?.winner_mode||'score';footballinoAdminTypeChanged();
  $('adminPrizeRows').innerHTML='';(c.prize_rules||[]).forEach(p=>footballinoAdminAddPrizeRow(p.rank,p.diamonds,p.coins));
  $('adminChallengeScope').scrollIntoView({behavior:'smooth',block:'center'});
