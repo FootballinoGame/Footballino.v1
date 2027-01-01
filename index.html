@@ -914,6 +914,8 @@ main{display:grid;place-items:center;padding:18px 12px;min-height:100svh}
 #auth #emblemGrid .badge-tools{grid-column:1/-1;width:100%;margin:0 0 5px!important}
 #auth #emblemGrid .badge-tools input,#auth #emblemGrid .badge-tools select{height:42px!important;font-size:11px!important}
 </style>
+<!-- Emergency fail-open: never let the optional network loader cover the authentication UI. -->
+<style id="footballino-auth-failsafe">#loading{display:none!important;visibility:hidden!important;pointer-events:none!important}#auth{display:grid!important;visibility:visible!important}</style>
 </head>
 <body>
 <div class="scene" aria-hidden="true"><div class="beam left"></div><div class="beam right"></div><div class="stands"></div><div class="pitch"></div><div class="noise"></div></div>
