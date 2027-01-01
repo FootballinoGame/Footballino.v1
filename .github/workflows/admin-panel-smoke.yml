@@ -3,11 +3,13 @@ on:
   push:
     paths:
       - 'admin-panel-v1.html'
+      - 'dashboard-v20-admin-challenges.html'
       - 'tests/admin-panel-smoke.test.cjs'
       - '.github/workflows/admin-panel-smoke.yml'
   pull_request:
     paths:
       - 'admin-panel-v1.html'
+      - 'dashboard-v20-admin-challenges.html'
       - 'tests/admin-panel-smoke.test.cjs'
       - '.github/workflows/admin-panel-smoke.yml'
 jobs:
