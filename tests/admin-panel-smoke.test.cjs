@@ -66,4 +66,7 @@ test('messenger comments validate and insert under signed-in user', () => {
   assert.match(dashboard, /body.length>1000/);
   assert.match(dashboard, /user_id:messengerUserId,body/);
   assert.match(dashboard, /messengerCommentLocks/);
+  const handler = dashboard.match(/async function messengerAddPostComment\(e,messageId\)\{[\s\S]*?\n\}/)?.[0] || '';
+  assert.match(handler, /\.insert\(\{message_id:messageId,user_id:messengerUserId,body\}\)/);
+  assert.doesNotMatch(handler, /\.select\(['"]id['"]\)\.single\(\)/);
 });
