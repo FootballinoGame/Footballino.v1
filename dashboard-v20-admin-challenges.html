@@ -1626,6 +1626,7 @@ function footballinoAdminEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({
 function footballinoAdminStatus(v){return ({draft:'پیش‌نویس',scheduled:'زمان‌بندی‌شده',active:'در حال اجرا',paused:'متوقف',completed:'پایان‌یافته',cancelled:'لغوشده'})[v]||v}
 function footballinoAdminType(v){return ({quick_answer:'پاسخ سریع',knowledge:'دانشی',participation:'مشارکتی',voting:'رأی‌گیری',image_guess:'حدس تصویر',audio_guess:'حدس صدا',prediction:'پیش‌بینی',elimination:'حذفی',multi_stage:'چندمرحله‌ای',team:'تیمی',invite_members:'دعوت عضو',raffle:'قرعه‌کشی',custom:'ویژه'})[v]||v}
 function footballinoAdminLocalInput(v){if(!v)return '';const d=new Date(v);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+window.addEventListener('load',()=>{if(new URLSearchParams(location.search).get('embeddedAdmin')==='1'){const openEmbedded=()=>{if(!footballinoAdminAccess)return;openPage('adminChallenges');$('adminChallenges')?.scrollIntoView({block:'start'});};setTimeout(openEmbedded,1800);setTimeout(openEmbedded,4500);}});
 async function footballinoCheckAdminAccess(){
  try{
   const {data:{user},error}=await sb.auth.getUser();if(error)throw error;
