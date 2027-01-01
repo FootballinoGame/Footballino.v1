@@ -1068,7 +1068,8 @@ window.updateAboutCounter=function(){
 </script>
 <script>
 const $=id=>document.getElementById(id);let selectedBadge=0,attempts=0;
-if(new URLSearchParams(location.search).get('embeddedAdmin')==='1')document.body.classList.add('embedded-admin');
+const footballinoEmbeddedScope=new URLSearchParams(location.search).get('scope');
+if(new URLSearchParams(location.search).get('embeddedAdmin')==='1'){document.body.classList.add('embedded-admin');if(footballinoEmbeddedScope==='app'||footballinoEmbeddedScope==='channel'){const applyScope=()=>{const el=document.getElementById('adminChallengeScope');if(el){el.value=footballinoEmbeddedScope;el.disabled=true;}};setTimeout(applyScope,500);setTimeout(applyScope,1800);}}
 function toast(m){let t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
 function showGame(){ $('auth').style.display='none';$('game').style.display='block';$('bottom').style.display='grid';openPage('dashboard');loadSettingsAccountEmail();setTimeout(()=>footballinoCheckAdminAccess(),0);}
 function openPage(id){
@@ -1671,7 +1672,7 @@ function footballinoAdminResetForm(){
 async function footballinoAdminSaveChallenge(e){
  e.preventDefault();if(!footballinoAdminAccess)return;
  const msg=$('footballinoAdminMessage');msg.textContent='';
- const id=$('adminChallengeId').value,scope=$('adminChallengeScope').value,type=$('adminChallengeType').value;
+ const id=$('adminChallengeId').value,scope=(footballinoEmbeddedScope==='app'||footballinoEmbeddedScope==='channel')?footballinoEmbeddedScope:$('adminChallengeScope').value,type=$('adminChallengeType').value;
  const title=$('adminChallengeTitle').value.trim(),description=$('adminChallengeDescription').value.trim();
  const starts=new Date($('adminChallengeStarts').value),ends=new Date($('adminChallengeEnds').value);
  const winners=Math.max(1,Math.min(100,Number($('adminChallengeWinnersCount').value||1)));
@@ -1722,7 +1723,7 @@ async function footballinoAdminLoadChallenges(){
    sb.from('footballino_challenge_awards').select('id,challenge_id,user_id,rank,coins,diamonds')
   ]);
   if(challenges.error)throw challenges.error;if(awards.error)throw awards.error;
-  footballinoAdminChallenges=challenges.data||[];
+  footballinoAdminChallenges=(challenges.data||[]).filter(c=>!['app','channel'].includes(footballinoEmbeddedScope)||c.scope===footballinoEmbeddedScope);
   $('adminChallengeTotal').textContent=footballinoAdminChallenges.length.toLocaleString('fa-IR');
   $('adminChallengeActive').textContent=footballinoAdminChallenges.filter(c=>['active','scheduled','paused'].includes(c.status)).length.toLocaleString('fa-IR');
   $('adminChallengeWinners').textContent=(awards.data||[]).length.toLocaleString('fa-IR');
