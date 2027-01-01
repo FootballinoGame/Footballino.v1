@@ -820,16 +820,22 @@ function messengerTime(v){if(!v)return '';return new Intl.DateTimeFormat('fa-IR'
 function messengerShow(view){$('messengerListView').classList.toggle('hidden',view!=='list');$('messengerChatView').classList.toggle('hidden',view!=='chat');$('messengerNewView').classList.toggle('hidden',view!=='new')}
 async function messengerInit(){
  if(!sb)throw new Error('اتصال Supabase آماده نیست');
- const {data:{user},error}=await sb.auth.getUser();if(error)throw error;if(!user)throw new Error('نشست کاربری پیدا نشد؛ دوباره وارد حساب شو');
+ const stage=(v)=>{const x=$('messengerCount');if(x)x.textContent=v};
+ stage('بررسی نشست…');
+ const auth=await withTimeout(sb.auth.getUser(),7000,'پاسخ احراز هویت Supabase دریافت نشد');
+ const user=auth.data?.user;if(auth.error)throw auth.error;if(!user)throw new Error('نشست کاربری پیدا نشد؛ دوباره وارد حساب شو');
  messengerUserId=user.id;messengerIsAdmin=user.email?.toLowerCase()==='alireza84kurd@gmail.com'&&user.app_metadata?.role==='admin'&&user.app_metadata?.is_admin===true;
  const notifyBtn=$('messengerNotifyBtn');if(notifyBtn)notifyBtn.textContent=('Notification' in window&&Notification.permission==='granted')?'🔔 اعلان‌ها روشن':'🔔 فعال‌سازی اعلان گوشی';
- const {data:sys,error:sysErr}=await sb.from('messenger_conversations').select('id').eq('kind','system').eq('participant_a',user.id).maybeSingle();
- if(sysErr)throw sysErr;
- if(!sys){const made=await sb.from('messenger_conversations').insert({kind:'system',participant_a:user.id,title:'Footballino'}).select('id').single();if(made.error)throw made.error;}
- // The official channel is a single shared conversation. Signup never creates user-specific copies.
- await messengerLoadList();
+ stage('دریافت صندوق سیستمی…');
+ const sys=await withTimeout(sb.from('messenger_conversations').select('id').eq('kind','system').eq('participant_a',user.id).maybeSingle(),7000,'دریافت صندوق سیستمی از دیتابیس پاسخ نداد');
+ if(sys.error)throw sys.error;
+ if(!sys.data){const made=await withTimeout(sb.from('messenger_conversations').insert({kind:'system',participant_a:user.id,title:'Footballino'}).select('id').single(),7000,'ساخت صندوق سیستمی پاسخ نداد');if(made.error)throw made.error;}
+ stage('دریافت فهرست گفتگوها…');
+ await withTimeout(messengerLoadList(),14000,'دریافت فهرست پیام‌رسان بیش از ۱۴ ثانیه طول کشید');
  if(messengerRealtime)sb.removeChannel(messengerRealtime);
+ stage('اتصال اعلان‌های زنده…');
  messengerRealtime=sb.channel('footballino-messenger-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messenger_messages'},payload=>{messengerHandleIncoming(payload.new).catch(e=>console.warn('notification',e));messengerLoadList().catch(()=>{})}).on('postgres_changes',{event:'*',schema:'public',table:'messenger_post_reactions'},()=>{if(messengerActiveId)messengerOpen(messengerActiveId,false).catch(console.warn)}).on('postgres_changes',{event:'*',schema:'public',table:'messenger_post_comments'},()=>{if(messengerActiveId)messengerOpen(messengerActiveId,false).catch(console.warn)}).subscribe();
+ stage(messengerRows.length+' گفتگو');
 }
 async function messengerEnableNotifications(){
  if(!('Notification' in window)){toast('این مرورگر اعلان گوشی را پشتیبانی نمی‌کند.');return}
@@ -857,17 +863,17 @@ async function messengerPublishChannelPost(){
 }
 async function messengerLoadList(){
  if(!messengerUserId)throw new Error('شناسه کاربر برای دریافت گفتگوها موجود نیست');
- const q=await sb.from('messenger_conversations').select('id,kind,participant_a,participant_b,title,last_message_at').order('last_message_at',{ascending:false});
+ const q=await withTimeout(sb.from('messenger_conversations').select('id,kind,participant_a,participant_b,title,last_message_at').order('last_message_at',{ascending:false}),7000,'خواندن فهرست گفتگوها از دیتابیس پاسخ نداد');
  if(q.error)throw q.error;
  const rows=q.data||[];
  const ids=rows.map(x=>x.id);
  let messages=[];
- if(ids.length){const m=await sb.from('messenger_messages').select('id,conversation_id,sender_id,body,created_at,read_at').in('conversation_id',ids).order('created_at',{ascending:false}).limit(500);if(m.error)throw m.error;messages=m.data||[]}
+ if(ids.length){const m=await withTimeout(sb.from('messenger_messages').select('id,conversation_id,sender_id,body,created_at,read_at').in('conversation_id',ids).order('created_at',{ascending:false}).limit(500),7000,'خواندن پیام‌های گفتگو پاسخ نداد');if(m.error)throw m.error;messages=m.data||[]}
  const latest=new Map(),unread=new Map();
  for(const m of messages){if(!latest.has(m.conversation_id))latest.set(m.conversation_id,m);if(m.sender_id!==messengerUserId&&!m.read_at)unread.set(m.conversation_id,(unread.get(m.conversation_id)||0)+1)}
  const directIds=[...new Set(rows.filter(r=>r.kind==='direct').map(r=>r.participant_a===messengerUserId?r.participant_b:r.participant_a))];
  let clubs=[];
- if(directIds.length){const c=await sb.from('clubs').select('owner_id,name,emblem').in('owner_id',directIds);if(!c.error)clubs=c.data||[]}
+ if(directIds.length){const c=await withTimeout(sb.from('clubs').select('owner_id,name,emblem').in('owner_id',directIds),7000,'دریافت نام باشگاه‌ها پاسخ نداد');if(!c.error)clubs=c.data||[]}
  messengerClubCache=clubs;
  messengerRows=rows.map(r=>{const peer=r.participant_a===messengerUserId?r.participant_b:r.participant_a;const club=clubs.find(c=>c.owner_id===peer);return {...r,displayTitle:r.kind==='system'?'Footballino':r.kind==='official'?'کانال رسمی Footballino':club?.name||'مدیر باشگاه',avatar:r.kind==='system'?'⚙️':r.kind==='official'?'📣':club?.emblem||'⚽',last:latest.get(r.id),unread:unread.get(r.id)||0}}).sort((a,b)=>new Date(b.last?.created_at||b.last_message_at)-new Date(a.last?.created_at||a.last_message_at));
  messengerRenderList();
