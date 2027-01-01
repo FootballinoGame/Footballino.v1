@@ -940,8 +940,8 @@ body.embedded-admin #adminChallenges{display:block!important;margin:0!important}
      </select></label>
      <label class="admin-wide">عنوان چالش<input id="adminChallengeTitle" maxlength="100" minlength="3" required placeholder="مثلاً چالش دعوت هفتگی فوتبالینو"></label>
      <label class="admin-wide">توضیحات<textarea id="adminChallengeDescription" rows="3" maxlength="2000" placeholder="قوانین و توضیحات شرکت در چالش…"></textarea></label>
-     <label>شروع مسابقه (نمایش معادل شمسی زیر فیلد)<input id="adminChallengeStarts" type="datetime-local" required><small id="adminChallengeStartsJalali" class="muted"></small></label>
-     <label>پایان مسابقه (نمایش معادل شمسی زیر فیلد)<input id="adminChallengeEnds" type="datetime-local" required><small id="adminChallengeEndsJalali" class="muted"></small></label>
+     <label>شروع مسابقه (نمایش معادل شمسی زیر فیلد)<input id="adminChallengeStarts" type="text" inputmode="numeric" placeholder="۱۴۰۵/۱۰/۱۱ ۱۸:۳۰" required><small id="adminChallengeStartsJalali" class="muted"></small></label>
+     <label>پایان مسابقه (نمایش معادل شمسی زیر فیلد)<input id="adminChallengeEnds" type="text" inputmode="numeric" placeholder="۱۴۰۵/۱۰/۱۸ ۲۱:۰۰" required><small id="adminChallengeEndsJalali" class="muted"></small></label>
      <label>تعداد برندگان<input id="adminChallengeWinnersCount" type="number" min="1" max="100" value="3" required></label>
      <label>نحوه انتخاب برنده<select id="adminChallengeWinnerMode"><option value="score">بیشترین امتیاز</option><option value="first">اولویت با زمان ثبت</option><option value="vote">بیشترین رأی</option><option value="random">قرعه‌کشی تصادفی</option><option value="manual">انتخاب دستی مدیر</option></select></label>
     </div>
@@ -1634,7 +1634,24 @@ let footballinoAdminAccess=false,footballinoAdminCurrentChallenge=null,footballi
 function footballinoAdminEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function footballinoAdminStatus(v){return ({draft:'پیش‌نویس',scheduled:'زمان‌بندی‌شده',active:'در حال اجرا',paused:'متوقف',completed:'پایان‌یافته',cancelled:'لغوشده'})[v]||v}
 function footballinoAdminType(v){return ({quick_answer:'پاسخ سریع',knowledge:'دانشی',participation:'مشارکتی',voting:'رأی‌گیری',image_guess:'حدس تصویر',audio_guess:'حدس صدا',prediction:'پیش‌بینی',elimination:'حذفی',multi_stage:'چندمرحله‌ای',team:'تیمی',invite_members:'دعوت عضو',raffle:'قرعه‌کشی',custom:'ویژه'})[v]||v}
-function footballinoAdminLocalInput(v){if(!v)return '';const d=new Date(v);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+function footballinoAdminLocalInput(v){
+ if(!v)return '';const d=new Date(v);if(!Number.isFinite(d.getTime()))return '';
+ const p=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{calendar:'persian',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d);
+ const get=t=>p.find(x=>x.type===t)?.value||'';
+ return get('year')+'/'+get('month')+'/'+get('day')+' '+get('hour')+':'+get('minute');
+}
+function footballinoAdminParseJalaliInput(value){
+ const normalized=String(value||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+ const m=normalized.match(/^(\\d{4})[\\/.-](\\d{1,2})[\\/.-](\\d{1,2})(?:[ T، ]+(\\d{1,2}):(\\d{2}))?$/);
+ if(!m)return new Date(NaN);
+ const jy=+m[1],jm=+m[2],jd=+m[3],hh=+(m[4]||0),mm=+(m[5]||0);
+ if(jm<1||jm>12||jd<1||jd>31||hh>23||mm>59)return new Date(NaN);
+ const fmt=new Intl.DateTimeFormat('en-US-u-ca-persian',{calendar:'persian',year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});
+ let found=null;const start=Date.UTC(jy+621,2,18);
+ for(let i=0;i<20;i++){const d=new Date(start+i*86400000),parts=fmt.formatToParts(d),get=t=>Number(parts.find(x=>x.type===t)?.value);if(get('year')===jy&&get('month')===jm&&get('day')===jd){found=d;break}}
+ if(!found)return new Date(NaN);
+ return new Date(found.getUTCFullYear(),found.getUTCMonth(),found.getUTCDate(),hh,mm,0,0);
+}
 window.addEventListener('load',()=>{if(new URLSearchParams(location.search).get('embeddedAdmin')==='1'){const openEmbedded=()=>{if(!footballinoAdminAccess)return;openPage('adminChallenges');$('adminChallenges')?.scrollIntoView({block:'start'});};setTimeout(openEmbedded,1800);setTimeout(openEmbedded,4500);}});
 async function footballinoCheckAdminAccess(){
  try{
@@ -1704,7 +1721,7 @@ async function footballinoAdminSaveChallenge(e){
  const msg=$('footballinoAdminMessage');msg.textContent='';
  const id=$('adminChallengeId').value,scope=(footballinoEmbeddedScope==='app'||footballinoEmbeddedScope==='channel')?footballinoEmbeddedScope:$('adminChallengeScope').value,type=$('adminChallengeType').value;
  const title=$('adminChallengeTitle').value.trim(),description=$('adminChallengeDescription').value.trim();
- const starts=new Date($('adminChallengeStarts').value),ends=new Date($('adminChallengeEnds').value);
+ const starts=footballinoAdminParseJalaliInput($('adminChallengeStarts').value),ends=footballinoAdminParseJalaliInput($('adminChallengeEnds').value);
  const winners=Math.max(1,Math.min(100,Number($('adminChallengeWinnersCount').value||1)));
  const prizes=footballinoAdminPrizeData(),mode=$('adminChallengeWinnerMode').value;
  if(!title||!Number.isFinite(starts.getTime())||!Number.isFinite(ends.getTime())||ends<=starts){msg.textContent='عنوان و زمان شروع و پایان معتبر وارد کن.';return}
