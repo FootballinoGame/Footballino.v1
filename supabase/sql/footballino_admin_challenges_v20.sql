@@ -1,31 +1,20 @@
--- Footballino v20 admin challenge console
--- Requires v19 footballino_challenges, messenger and wallet tables.
+-- Footballino v20 admin challenge console. Requires the v19 referral/challenge and messenger schema.
 create table if not exists public.footballino_challenge_awards (
- id uuid primary key default gen_random_uuid(),
- challenge_id uuid not null references public.footballino_challenges(id) on delete cascade,
- user_id uuid not null references auth.users(id) on delete cascade,
- rank integer not null check(rank between 1 and 1000),
- coins bigint not null default 0 check(coins>=0),
- diamonds integer not null default 0 check(diamonds>=0),
- created_at timestamptz not null default now(),
- unique(challenge_id,user_id),unique(challenge_id,rank)
+ id uuid primary key default gen_random_uuid(), challenge_id uuid not null references public.footballino_challenges(id) on delete cascade,
+ user_id uuid not null references auth.users(id) on delete cascade, rank integer not null check(rank between 1 and 1000),
+ coins bigint not null default 0 check(coins>=0), diamonds integer not null default 0 check(diamonds>=0),
+ created_at timestamptz not null default now(), unique(challenge_id,user_id), unique(challenge_id,rank)
 );
 create index if not exists footballino_challenge_awards_user_idx on public.footballino_challenge_awards(user_id,created_at desc);
 alter table public.footballino_challenge_awards enable row level security;
 revoke all on public.footballino_challenge_awards from anon,authenticated;
 grant select on public.footballino_challenge_awards to authenticated;
 drop policy if exists "users read own challenge awards" on public.footballino_challenge_awards;
-create policy "users read own challenge awards" on public.footballino_challenge_awards for select to authenticated
-using(user_id=(select auth.uid()) or (auth.jwt()->'app_metadata'->>'role')='admin');
-create unique index if not exists footballino_wallet_transactions_challenge_once
-on public.footballino_wallet_transactions(user_id,source,source_id)
-where source in ('challenge','channel_challenge') and source_id is not null;
+create policy "users read own challenge awards" on public.footballino_challenge_awards for select to authenticated using(user_id=(select auth.uid()) or (auth.jwt()->'app_metadata'->>'role')='admin');
+create unique index if not exists footballino_wallet_transactions_challenge_once on public.footballino_wallet_transactions(user_id,source,source_id) where source in ('challenge','channel_challenge') and source_id is not null;
 drop policy if exists "users join active app challenges" on public.footballino_challenge_entries;
-create policy "users join active app challenges" on public.footballino_challenge_entries for insert to authenticated
-with check(user_id=(select auth.uid()) and exists(select 1 from public.footballino_challenges c where c.id=challenge_id and c.scope='app' and c.status in ('scheduled','active') and now() between c.starts_at and c.ends_at));
-create schema if not exists private;
-revoke all on schema private from public,anon;
-grant usage on schema private to authenticated;
+create policy "users join active app challenges" on public.footballino_challenge_entries for insert to authenticated with check(user_id=(select auth.uid()) and exists(select 1 from public.footballino_challenges c where c.id=challenge_id and c.scope='app' and c.status in ('scheduled','active') and now() between c.starts_at and c.ends_at));
+create schema if not exists private; revoke all on schema private from public,anon; grant usage on schema private to authenticated;
 CREATE OR REPLACE FUNCTION private.footballino_admin_finalize_challenge(p_challenge_id uuid, p_winner_user_ids uuid[] DEFAULT NULL::uuid[])
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -190,8 +179,7 @@ begin
 end;
 $function$
 
-revoke all on function private.footballino_admin_finalize_challenge(uuid,uuid[]) from public,anon;
-grant execute on function private.footballino_admin_finalize_challenge(uuid,uuid[]) to authenticated;
+revoke all on function private.footballino_admin_finalize_challenge(uuid,uuid[]) from public,anon; grant execute on function private.footballino_admin_finalize_challenge(uuid,uuid[]) to authenticated;
 CREATE OR REPLACE FUNCTION public.footballino_admin_finalize_challenge(p_challenge_id uuid, p_winner_user_ids uuid[] DEFAULT NULL::uuid[])
  RETURNS jsonb
  LANGUAGE sql
@@ -200,8 +188,7 @@ AS $function$
   select private.footballino_admin_finalize_challenge(p_challenge_id,p_winner_user_ids);
 $function$
 
-revoke all on function public.footballino_admin_finalize_challenge(uuid,uuid[]) from public,anon;
-grant execute on function public.footballino_admin_finalize_challenge(uuid,uuid[]) to authenticated;
+revoke all on function public.footballino_admin_finalize_challenge(uuid,uuid[]) from public,anon; grant execute on function public.footballino_admin_finalize_challenge(uuid,uuid[]) to authenticated;
 CREATE OR REPLACE FUNCTION private.footballino_admin_update_channel_challenge(p_challenge_id uuid, p_title text, p_description text, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_scoring_rules jsonb, p_prize_rules jsonb, p_winners_count integer, p_ticket_cost integer DEFAULT 0, p_max_tickets integer DEFAULT 1)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -238,26 +225,23 @@ begin
 end;
 $function$
 
-revoke all on function private.footballino_admin_update_channel_challenge(uuid,text,text,timestamptz,timestamptz,jsonb,jsonb,integer,integer,integer) from public,anon;
-grant execute on function private.footballino_admin_update_channel_challenge(uuid,text,text,timestamptz,timestamptz,jsonb,jsonb,integer,integer,integer) to authenticated;
+revoke all on function private.footballino_admin_update_channel_challenge(uuid,text,text,timestamptz,timestamptz,jsonb,jsonb,integer,integer,integer) from public,anon; grant execute on function private.footballino_admin_update_channel_challenge(uuid,text,text,timestamptz,timestamptz,jsonb,jsonb,integer,integer,integer) to authenticated;
 CREATE OR REPLACE FUNCTION public.footballino_admin_update_channel_challenge(p_challenge_id uuid, p_title text, p_description text, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_scoring_rules jsonb, p_prize_rules jsonb, p_winners_count integer, p_ticket_cost integer DEFAULT 0, p_max_tickets integer DEFAULT 1)
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'private'
 AS $function$ select private.footballino_admin_update_channel_challenge($1,$2,$3,$4,$5,$6,$7,$8,$9,$10); $function$
 
-revoke all on function public.footballino_admin_update_channel_challenge(uuid,text,text,timestamptz,timestamptz,jsonb,jsonb,integer,integer,integer) from public,anon;
-grant execute on function public.footballino_admin_update_channel_challenge(uuid,text,text,timestamptz,timestamptz,jsonb,jsonb,integer,integer,integer) to authenticated;
+revoke all on function public.footballino_admin_update_channel_challenge(uuid,text,text,timestamptz,timestamptz,jsonb,jsonb,integer,integer,integer) from public,anon; grant execute on function public.footballino_admin_update_channel_challenge(uuid,text,text,timestamptz,timestamptz,jsonb,jsonb,integer,integer,integer) to authenticated;
 CREATE OR REPLACE FUNCTION private.footballino_admin_set_challenge_status(p_challenge_id uuid, p_status text)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'pg_catalog', 'public', 'auth'
 AS $function$
-declare v_challenge public.footballino_challenges%rowtype; v_message_status text;
+declare v_challenge public.footballino_challenges%rowtype; v_message_status text; v_effective_status text;
 begin
- if auth.uid() is null
-   or lower(coalesce(auth.jwt()->>'email',''))<>'alireza84kurd@gmail.com'
+ if auth.uid() is null or lower(coalesce(auth.jwt()->>'email',''))<>'alireza84kurd@gmail.com'
    or coalesce(auth.jwt()->'app_metadata'->>'role','')<>'admin'
    or coalesce(auth.jwt()->'app_metadata'->>'is_admin','false')<>'true' then
    raise exception 'فقط مدیر اصلی فوتبالینو اجازه تغییر وضعیت چالش را دارد';
@@ -266,26 +250,25 @@ begin
  select * into v_challenge from public.footballino_challenges where id=p_challenge_id for update;
  if not found then raise exception 'چالش پیدا نشد'; end if;
  if v_challenge.status in ('completed','cancelled') then raise exception 'چالش پایان‌یافته یا لغوشده قابل تغییر نیست'; end if;
- update public.footballino_challenges set status=p_status,updated_at=now() where id=p_challenge_id;
+ v_effective_status:=case when p_status='active' and v_challenge.starts_at>now() then 'scheduled' else p_status end;
+ update public.footballino_challenges set status=v_effective_status,updated_at=now() where id=p_challenge_id;
  if v_challenge.scope='channel' and v_challenge.channel_message_id is not null then
-   v_message_status:=case when p_status in ('active','scheduled') then 'open' else p_status end;
+   v_message_status:=case when v_effective_status in ('active','scheduled') then 'open' else v_effective_status end;
    update public.messenger_messages set payload=coalesce(payload,'{}'::jsonb)||jsonb_build_object('status',v_message_status)
    where id=v_challenge.channel_message_id;
  end if;
- return jsonb_build_object('challenge_id',p_challenge_id,'status',p_status);
+ return jsonb_build_object('challenge_id',p_challenge_id,'status',v_effective_status);
 end;
 $function$
 
-revoke all on function private.footballino_admin_set_challenge_status(uuid,text) from public,anon;
-grant execute on function private.footballino_admin_set_challenge_status(uuid,text) to authenticated;
+revoke all on function private.footballino_admin_set_challenge_status(uuid,text) from public,anon; grant execute on function private.footballino_admin_set_challenge_status(uuid,text) to authenticated;
 CREATE OR REPLACE FUNCTION public.footballino_admin_set_challenge_status(p_challenge_id uuid, p_status text)
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'private'
 AS $function$ select private.footballino_admin_set_challenge_status($1,$2); $function$
 
-revoke all on function public.footballino_admin_set_challenge_status(uuid,text) from public,anon;
-grant execute on function public.footballino_admin_set_challenge_status(uuid,text) to authenticated;
+revoke all on function public.footballino_admin_set_challenge_status(uuid,text) from public,anon; grant execute on function public.footballino_admin_set_challenge_status(uuid,text) to authenticated;
 CREATE OR REPLACE FUNCTION public.messenger_join_challenge(p_message_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
