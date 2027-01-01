@@ -1702,8 +1702,8 @@ function footballinoAdminJalaliDate(v,withTime=false){
 }
 function footballinoAdminRefreshDateHints(){
  const a=$('adminChallengeStarts'),b=$('adminChallengeEnds');
- if(a&&$('adminChallengeStartsJalali'))$('adminChallengeStartsJalali').textContent='معادل شمسی: '+footballinoAdminJalaliDate(a.value,true);
- if(b&&$('adminChallengeEndsJalali'))$('adminChallengeEndsJalali').textContent='معادل شمسی: '+footballinoAdminJalaliDate(b.value,true);
+ if(a&&$('adminChallengeStartsJalali'))$('adminChallengeStartsJalali').textContent='زمان شمسی: '+(Number.isFinite(footballinoAdminParseJalaliInput(a.value).getTime())?a.value:'تاریخ را به شکل سال/ماه/روز ساعت:دقیقه وارد کن');
+ if(b&&$('adminChallengeEndsJalali'))$('adminChallengeEndsJalali').textContent='زمان شمسی: '+(Number.isFinite(footballinoAdminParseJalaliInput(b.value).getTime())?b.value:'تاریخ را به شکل سال/ماه/روز ساعت:دقیقه وارد کن');
 }
 function footballinoAdminResetForm(){
  const form=$('footballinoAdminChallengeForm');if(!form)return;form.reset();
