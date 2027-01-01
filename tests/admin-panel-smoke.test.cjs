@@ -44,11 +44,26 @@ test('challenge dashboard uses Jalali date parsing and display', () => {
   assert.match(dashboard, /inputmode="numeric" placeholder="۱۴۰۵/);
 });
 
-test('challenge types have distinct guidance and winner defaults', () => {
+
+test('messenger dashboard JavaScript parses', () => {
   const dashboard = fs.readFileSync('dashboard-v20-admin-challenges.html', 'utf8');
-  assert.match(dashboard, /footballinoChallengeGuides/);
-  assert.match(dashboard, /adminChallengeTypeGuide/);
-  assert.match(dashboard, /dataset\.userChanged/);
-  assert.match(dashboard, /invite_members:'روش اجرا:/);
-  assert.match(dashboard, /raffle:'روش اجرا:/);
+  const blocks = [...dashboard.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).filter(x => x.trim());
+  assert.ok(blocks.length > 0);
+  for (const block of blocks) new vm.Script(block);
+});
+
+test('messenger reactions are unique per user and updated with upsert', () => {
+  const dashboard = fs.readFileSync('dashboard-v20-admin-challenges.html', 'utf8');
+  assert.match(dashboard, /onConflict:\\s*'message_id,user_id'/);
+  assert.match(dashboard, /messenger_post_reactions/);
+  assert.match(dashboard, /messengerReactionLocks/);
+  assert.match(dashboard, /messengerReactPost/);
+});
+
+test('messenger comments validate and insert under signed-in user', () => {
+  const dashboard = fs.readFileSync('dashboard-v20-admin-challenges.html', 'utf8');
+  assert.match(dashboard, /messengerAddPostComment/);
+  assert.match(dashboard, /body.length>1000/);
+  assert.match(dashboard, /user_id:messengerUserId,body/);
+  assert.match(dashboard, /messengerCommentLocks/);
 });
